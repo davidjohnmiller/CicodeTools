@@ -24,6 +24,7 @@ type Symbol struct {
 	Kind  SymbolKind
 	Span  Span
 	Scope string
+	Type  string
 }
 
 type Reference struct {
@@ -41,6 +42,7 @@ type DottedIdentifier struct {
 type FunctionDeclaration struct {
 	Name               string
 	Span               Span
+	Type               string
 	Parameters         int
 	RequiredParameters int
 	ParameterLabels    []string
@@ -187,6 +189,15 @@ func parseFunctionDeclaration(tokens []token, nameSpan Span) FunctionDeclaration
 		return FunctionDeclaration{}
 	}
 	function := FunctionDeclaration{Name: tokens[nameIndex].text, Span: nameSpan}
+	for index := nameIndex - 1; index >= 0; index-- {
+		if isTypeName(toUpperASCII(tokens[index].text)) {
+			function.Type = toUpperASCII(tokens[index].text)
+			break
+		}
+		if tokens[index].text == ";" {
+			break
+		}
+	}
 	openIndex := nameIndex + 1
 	if openIndex >= len(tokens) || tokens[openIndex].text != "(" {
 		return function
@@ -361,6 +372,7 @@ func functionNameIndex(tokens []token, index int) (int, bool) {
 }
 
 func declareTypedVariables(source string, tokens []token, typeIndex int, currentScope string, document *Document, declared map[int]struct{}) {
+	variableType := toUpperASCII(tokens[typeIndex].text)
 	nameIndex := typeIndex + 1
 	if nameIndex < len(tokens) && tokens[nameIndex].text == "*" {
 		nameIndex++
@@ -377,7 +389,7 @@ func declareTypedVariables(source string, tokens []token, typeIndex int, current
 			return
 		}
 		document.Symbols = append(document.Symbols, Symbol{
-			Name: item.text, Kind: Variable, Span: item.span, Scope: currentScope,
+			Name: item.text, Kind: Variable, Span: item.span, Scope: currentScope, Type: variableType,
 		})
 		declared[nameIndex] = struct{}{}
 		nameIndex = skipInitializer(tokens, skipArrayBounds(tokens, nameIndex+1), source)

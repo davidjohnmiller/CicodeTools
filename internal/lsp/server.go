@@ -37,6 +37,7 @@ type Server struct {
 	projectMasterPaths map[string]string
 	watchFiles         bool
 	undeclaredNames    bool
+	typeChecking       bool
 	allDocsCache       []*sourceDocument
 }
 
@@ -121,6 +122,11 @@ func (s *Server) applyInitializationOptions(options any) {
 		s.undeclaredNames = enabled
 		s.mu.Unlock()
 	}
+	if enabled, ok := root["typeChecking"].(bool); ok {
+		s.mu.Lock()
+		s.typeChecking = enabled
+		s.mu.Unlock()
+	}
 }
 
 func (s *Server) didChangeConfiguration(ctx *glsp.Context, params *protocol.DidChangeConfigurationParams) error {
@@ -131,6 +137,12 @@ func (s *Server) didChangeConfiguration(ctx *glsp.Context, params *protocol.DidC
 				if enabled, ok := diagnostics["undeclaredNames"].(bool); ok {
 					s.mu.Lock()
 					s.undeclaredNames = enabled
+					s.mu.Unlock()
+					s.publishWorkspaceDiagnostics(ctx)
+				}
+				if enabled, ok := diagnostics["typeChecking"].(bool); ok {
+					s.mu.Lock()
+					s.typeChecking = enabled
 					s.mu.Unlock()
 					s.publishWorkspaceDiagnostics(ctx)
 				}
@@ -1002,6 +1014,7 @@ func (s *Server) diagnosticsForDocument(document *sourceDocument) []cicode.Diagn
 	}
 	s.mu.RLock()
 	undeclaredNames := s.undeclaredNames
+	typeChecking := s.typeChecking
 	s.mu.RUnlock()
 	return cicode.ValidateWithOptions(document.text, cicode.ValidationOptions{
 		ProjectFunctions:  projectFunctions,
@@ -1009,6 +1022,7 @@ func (s *Server) diagnosticsForDocument(document *sourceDocument) []cicode.Diagn
 		KnownNames:        knownNames,
 		UnusedVariables:   true,
 		UndeclaredNames:   undeclaredNames,
+		TypeChecking:      typeChecking,
 	})
 }
 

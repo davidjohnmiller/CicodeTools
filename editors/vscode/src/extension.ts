@@ -45,6 +45,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     documentSelector: [{ scheme: 'file', language: 'cicode' }],
     initializationOptions: {
       undeclaredNames: configuration.get<boolean>('diagnostics.undeclaredNames', false),
+      typeChecking: configuration.get<boolean>('diagnostics.typeChecking', false),
     },
   };
 
@@ -78,10 +79,28 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         const undeclaredNames = vscode.workspace
           .getConfiguration('cicode')
           .get<boolean>('diagnostics.undeclaredNames', false);
+        const typeChecking = vscode.workspace
+          .getConfiguration('cicode')
+          .get<boolean>('diagnostics.typeChecking', false);
         void client.sendNotification('workspace/didChangeConfiguration', {
           settings: {
             cicode: {
-              diagnostics: { undeclaredNames },
+              diagnostics: { undeclaredNames, typeChecking },
+            },
+          },
+        });
+      }
+      if (event.affectsConfiguration('cicode.diagnostics.typeChecking') && client) {
+        const undeclaredNames = vscode.workspace
+          .getConfiguration('cicode')
+          .get<boolean>('diagnostics.undeclaredNames', false);
+        const typeChecking = vscode.workspace
+          .getConfiguration('cicode')
+          .get<boolean>('diagnostics.typeChecking', false);
+        void client.sendNotification('workspace/didChangeConfiguration', {
+          settings: {
+            cicode: {
+              diagnostics: { undeclaredNames, typeChecking },
             },
           },
         });

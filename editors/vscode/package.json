@@ -76,6 +76,11 @@
           "type": "boolean",
           "default": false,
           "description": "Warn about identifier references that cannot be resolved to a source declaration, standard function, or visible project metadata."
+        },
+        "cicode.diagnostics.typeChecking": {
+          "type": "boolean",
+          "default": false,
+          "description": "Warn about clearly incompatible Cicode assignment types."
         }
       }
     },

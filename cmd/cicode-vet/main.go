@@ -24,6 +24,7 @@ type sourceFile struct {
 func main() {
 	unmatched := flag.Bool("unmatched", false, "list references without a matching parsed declaration")
 	undeclared := flag.Bool("undeclared", false, "warn about references not resolved to declarations or project metadata")
+	typeChecking := flag.Bool("types", false, "warn about clearly incompatible assignment types")
 	styleChecks := flag.Bool("style", false, "enable optional style diagnostics")
 	strictTypes := flag.Bool("strict-types", false, "warn about unrecognized declaration types")
 	maxLineLength := flag.Int("max-line-length", 120, "maximum line length when -style is enabled")
@@ -41,6 +42,7 @@ func main() {
 		StrictTypes:     *strictTypes,
 		UnusedVariables: true,
 		UndeclaredNames: *undeclared,
+		TypeChecking:    *typeChecking,
 		MaxLineLength:   *maxLineLength,
 		MaxNestingDepth: *maxNestingDepth,
 	}))

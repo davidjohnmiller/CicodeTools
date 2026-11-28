@@ -335,6 +335,23 @@ func TestValidateChecksELSIFCondition(t *testing.T) {
 	}
 }
 
+func TestValidateAssignmentTypesReportsClearMismatches(t *testing.T) {
+	source := `FUNCTION Main()
+STRING text = 42;
+INT count = "four";
+STRING okay = "ready";
+count = 3;
+END`
+	diagnostics := ValidateWithOptions(source, ValidationOptions{TypeChecking: true})
+	if len(diagnostics) != 2 {
+		t.Fatalf("got %#v, want two assignment type warnings", diagnostics)
+	}
+	if !hasDiagnostic(diagnostics, "cannot assign NUMBER expression to STRING variable text") ||
+		!hasDiagnostic(diagnostics, "cannot assign STRING expression to INT variable count") {
+		t.Fatalf("missing assignment type diagnostics: %#v", diagnostics)
+	}
+}
+
 func TestValidateUndeclaredNamesUsesLocalProjectAndDottedScope(t *testing.T) {
 	source := `FUNCTION Main()
 INT localValue;
