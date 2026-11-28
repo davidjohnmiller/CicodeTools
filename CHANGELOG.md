@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Added opt-in undeclared-name diagnostics for Cicode source in `cicode-vet`
+  (`-undeclared`) and the VS Code language server
+  (`cicode.diagnostics.undeclaredNames`). Resolution includes source
+  declarations, standard functions, and visible project DBF metadata while
+  preserving dotted equipment/tag chains.
 - Added LSP call hierarchy for prepared function declarations, incoming callers,
   and outgoing callee groups based on parsed project source references. Call
   results are scoped to the current project's visible include closure and

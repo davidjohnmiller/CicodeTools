@@ -335,6 +335,32 @@ func TestValidateChecksELSIFCondition(t *testing.T) {
 	}
 }
 
+func TestValidateUndeclaredNamesUsesLocalProjectAndDottedScope(t *testing.T) {
+	source := `FUNCTION Main()
+INT localValue;
+localValue;
+ProjectTag.v;
+KnownCall();
+END
+`
+	options := ValidationOptions{
+		UndeclaredNames: true,
+		KnownNames: map[string]struct{}{
+			"PROJECTTAG": {},
+			"KNOWNCALL":  {},
+		},
+	}
+	diagnostics := ValidateWithOptions(source, options)
+	if hasDiagnostic(diagnostics, "undeclared identifier") {
+		t.Fatalf("known local or dotted names were reported as undeclared: %#v", diagnostics)
+	}
+
+	diagnostics = ValidateWithOptions("FUNCTION Main()\nMissingName;\nEND\n", options)
+	if !hasDiagnostic(diagnostics, "undeclared identifier MissingName") {
+		t.Fatalf("missing undeclared-name diagnostic: %#v", diagnostics)
+	}
+}
+
 func hasDiagnostic(diagnostics []Diagnostic, message string) bool {
 	for _, diagnostic := range diagnostics {
 		if strings.Contains(diagnostic.Message, message) {

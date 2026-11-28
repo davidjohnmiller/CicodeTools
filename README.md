@@ -58,6 +58,7 @@ go run ./cmd/cicode-vet path\to\project
 go run ./cmd/cicode-vet Main.ci Library.ci
 go run ./cmd/cicode-vet -unmatched samples
 go run ./cmd/cicode-vet -style -strict-types path\to\project
+go run ./cmd/cicode-vet -undeclared path\to\project
 ```
 
 Directory scans skip hidden directories, `bin`, and `obj`, matching workspace
@@ -68,7 +69,11 @@ in the current project's visible DBF metadata, including variables, labels,
 equipment names, and equipment items. It remains an exploratory diagnostic,
 not a validation failure; unmatched names may still be supplied by libraries
 or runtime systems outside the indexed source and project metadata.
-Unused local-variable warnings are enabled by default. `-style` enables optional
+Unused local-variable warnings are enabled by default. `-undeclared` enables
+conservative identifier diagnostics for names not resolved to source declarations,
+standard functions, or visible project DBF metadata. Dotted chains are treated as
+metadata/property paths and are not split into independent undeclared names.
+`-style` enables optional
 warnings for mixed indentation, overlong lines, keyword case, and nesting
 depth; use `-max-line-length` and `-max-nesting-depth` to adjust their limits.
 `-strict-types` opts into heuristic warnings for unrecognized declaration

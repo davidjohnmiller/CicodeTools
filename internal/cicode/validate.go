@@ -24,7 +24,9 @@ const (
 type ValidationOptions struct {
 	ProjectFunctions  []FunctionDeclaration
 	ObsoleteFunctions map[string]string
+	KnownNames        map[string]struct{}
 	UnusedVariables   bool
+	UndeclaredNames   bool
 	StrictTypes       bool
 	StyleChecks       bool
 	MaxLineLength     int
@@ -198,6 +200,9 @@ func ValidateWithOptions(source string, options ValidationOptions) []Diagnostic 
 	diagnostics = append(diagnostics, validateDuplicateVariables(document)...)
 	diagnostics = append(diagnostics, validateDuplicateFunctions(document, options.ProjectFunctions)...)
 	diagnostics = append(diagnostics, validateFunctionCalls(document, tokens, options)...)
+	if options.UndeclaredNames {
+		diagnostics = append(diagnostics, validateUndeclaredNames(source, document, options)...)
+	}
 	if options.StrictTypes {
 		diagnostics = append(diagnostics, validateUnknownDeclarationTypes(source, tokens)...)
 	}
@@ -296,6 +301,79 @@ func validateFunctionCalls(document Document, tokens []token, options Validation
 			Message:  fmt.Sprintf("call to %s has %d arguments; function accepts %s", function.Name, argumentCount, expectation),
 			Span:     item.span,
 			Code:     "cicode.call.argument-count",
+			Severity: DiagnosticWarning,
+		})
+	}
+	return diagnostics
+}
+
+func validateUndeclaredNames(source string, document Document, options ValidationOptions) []Diagnostic {
+	known := make(map[string]struct{}, len(options.KnownNames)+len(document.Symbols)+len(document.Functions)+len(options.ProjectFunctions))
+	for name := range options.KnownNames {
+		known[toUpperASCII(name)] = struct{}{}
+	}
+	for _, function := range document.Functions {
+		known[toUpperASCII(function.Name)] = struct{}{}
+	}
+	for _, function := range options.ProjectFunctions {
+		known[toUpperASCII(function.Name)] = struct{}{}
+	}
+	globals := make(map[string]struct{})
+	locals := make(map[string]map[string]struct{})
+	for _, symbol := range document.Symbols {
+		if symbol.Kind != Variable {
+			continue
+		}
+		name := toUpperASCII(symbol.Name)
+		if symbol.Scope == "" {
+			globals[name] = struct{}{}
+		} else {
+			scope := toUpperASCII(symbol.Scope)
+			if locals[scope] == nil {
+				locals[scope] = make(map[string]struct{})
+			}
+			locals[scope][name] = struct{}{}
+		}
+	}
+
+	dotted := make([]DottedIdentifier, 0)
+	for _, identifier := range DottedIdentifiers(source) {
+		dotted = append(dotted, identifier)
+	}
+
+	diagnostics := make([]Diagnostic, 0)
+	seen := make(map[Span]struct{})
+	for _, reference := range document.References {
+		if _, duplicate := seen[reference.Span]; duplicate {
+			continue
+		}
+		seen[reference.Span] = struct{}{}
+		insideDottedChain := false
+		for _, identifier := range dotted {
+			if reference.Span.Start >= identifier.Span.Start && reference.Span.End <= identifier.Span.End {
+				insideDottedChain = true
+				break
+			}
+		}
+		if insideDottedChain {
+			continue
+		}
+		name := toUpperASCII(reference.Name)
+		if _, found := known[name]; found {
+			continue
+		}
+		if _, found := globals[name]; found {
+			continue
+		}
+		if reference.Scope != "" {
+			if _, found := locals[toUpperASCII(reference.Scope)][name]; found {
+				continue
+			}
+		}
+		diagnostics = append(diagnostics, Diagnostic{
+			Message:  "undeclared identifier " + reference.Name,
+			Span:     reference.Span,
+			Code:     "cicode.symbol.undeclared",
 			Severity: DiagnosticWarning,
 		})
 	}

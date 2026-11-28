@@ -111,6 +111,28 @@ END`
 	}
 }
 
+func TestRunOptionalUndeclaredNameCheck(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "Main.ci")
+	source := "FUNCTION Main()\nINT localValue;\nlocalValue;\nMissingName;\nEND\n"
+	if err := os.WriteFile(path, []byte(source), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	var stdout, stderr bytes.Buffer
+	status := runWithOptions([]string{path}, &stdout, &stderr, cicode.ValidationOptions{
+		UnusedVariables: true,
+		UndeclaredNames: true,
+	})
+	if status == 0 {
+		t.Fatal("runWithOptions() returned success for an undeclared identifier")
+	}
+	if !strings.Contains(stdout.String(), "undeclared identifier MissingName") {
+		t.Fatalf("missing undeclared-name diagnostic: %q", stdout.String())
+	}
+	if strings.Contains(stdout.String(), "undeclared identifier localValue") {
+		t.Fatalf("function-local variable was reported undeclared: %q", stdout.String())
+	}
+}
+
 func TestRunEnablesOptionalStrictTypeAndStyleChecks(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "Main.ci")
 	source := "FUNCTION Main()\nMYSTERY value;\nif ready then\nEND\nEND\n"

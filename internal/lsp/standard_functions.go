@@ -55,6 +55,15 @@ func IsStandardFunction(name string) bool {
 	return ok
 }
 
+// StandardFunctionNames returns the names in the offline standard-function catalog.
+func StandardFunctionNames() map[string]struct{} {
+	names := make(map[string]struct{}, len(cicodeFunctionNames))
+	for name := range cicodeFunctionNames {
+		names[name] = struct{}{}
+	}
+	return names
+}
+
 // ObsoleteStandardFunctions returns the offline metadata for obsolete built-ins.
 func ObsoleteStandardFunctions() map[string]string {
 	functions := make(map[string]string, len(obsoleteCicodeFunctionDetails))
