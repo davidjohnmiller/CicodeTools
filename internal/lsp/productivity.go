@@ -176,7 +176,7 @@ func commentFoldingRanges(source string, tokens []cicode.LexicalToken) []protoco
 			ranges = append(ranges, protocol.FoldingRange{
 				StartLine: protocol.UInteger(startLine),
 				EndLine:   protocol.UInteger(endLine),
-				Kind:      stringPointer(string(protocol.FoldingRangeKindComment)),
+				Kind:      new(string(protocol.FoldingRangeKindComment)),
 			})
 		}
 	}

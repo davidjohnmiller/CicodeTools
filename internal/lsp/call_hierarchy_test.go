@@ -33,10 +33,8 @@ func TestPrepareCallHierarchyFindsFunctionDeclaration(t *testing.T) {
 	}
 	position := positionAt(source, helperOffset)
 	items, err := server.prepareCallHierarchy(nil, &protocol.CallHierarchyPrepareParams{
-		TextDocumentPositionParams: protocol.TextDocumentPositionParams{
-			TextDocument: protocol.TextDocumentIdentifier{URI: protocol.DocumentUri(doc.uri)},
-			Position:     position,
-		},
+		TextDocument: protocol.TextDocumentIdentifier{URI: protocol.DocumentUri(doc.uri)},
+		Position:     position,
 	})
 	if err != nil {
 		t.Fatalf("prepareCallHierarchy returned error: %v", err)
