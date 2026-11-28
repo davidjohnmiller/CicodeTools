@@ -1,0 +1,31 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "go",
+			"label": "go: build workspace",
+			"command": "build",
+			"args": [
+				"./..."
+			],
+			"problemMatcher": [
+				"$go"
+			],
+			"group": "build",
+			"detail": "cd c:\\Users\\david\\Projects\\CicodeTools; go build ./..."
+		},
+		{
+			"type": "shell",
+			"label": "vsce: build VSIX",
+			"command": "vsce",
+			"args": [
+				"./..."
+			],
+			"problemMatcher": [
+				"$go"
+			],
+			"group": "build",
+			"detail": "cd c:\\Users\\david\\Projects\\CicodeTools\\editors\\vscode; vsce package -o C:\\Users\\david\\Projects\\CicodeTools\\publish\\CicodeTools.vsix --pre-release --no-update-package-json"
+		}
+	]
+}

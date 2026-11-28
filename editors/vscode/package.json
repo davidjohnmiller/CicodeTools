@@ -1,0 +1,96 @@
+{
+  "name": "cicode-tools",
+  "displayName": "Cicode Tools",
+  "description": "Language support and formatting for Cicode.",
+  "version": "0.3.0",
+  "publisher": "cicode-tools",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Formatters"
+  ],
+  "activationEvents": [
+    "onLanguage:cicode"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cicode.insertDocComment",
+        "title": "Cicode: Insert Function Documentation Comment"
+      },
+      {
+        "command": "cicode.openFunctionHelp",
+        "title": "Cicode: Open Standard Function Help"
+      }
+    ],
+    "languages": [
+      {
+        "id": "cicode",
+        "aliases": [
+          "Cicode",
+          "cicode"
+        ],
+        "extensions": [
+          ".ci"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "cicode",
+        "scopeName": "source.cicode",
+        "path": "./syntaxes/cicode.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "Cicode Tools",
+      "properties": {
+        "cicode.languageServer.path": {
+          "type": "string",
+          "default": "cicode-lsp",
+          "description": "Path or command name for the cicode-lsp executable."
+        },
+        "cicode.languageServer.args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Arguments passed to cicode-lsp."
+        },
+        "cicode.inlayHints.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show parameter-name inlay hints for unambiguous parsed project functions."
+        },
+        "cicode.documentation.template": {
+          "type": "string",
+          "default": "/**\n * ${function}\n *\n * ${parameters}\n */",
+          "description": "Template for generated function documentation comments. Supports ${function} and ${parameters} placeholders."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "[cicode]": {
+        "editor.defaultFormatter": "cicode-tools.cicode-tools"
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.6.3"
+  }
+}

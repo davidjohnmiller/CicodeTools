@@ -1,0 +1,152 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Cicode",
+  "scopeName": "source.cicode",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#function-definition" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#constants" },
+    { "include": "#function-call" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.cicode",
+          "begin": "/\\*",
+          "end": "\\*/"
+        },
+        {
+          "name": "comment.line.double-slash.cicode",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.line.exclamation.cicode",
+          "match": "!.*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.cicode",
+          "begin": "\"",
+          "end": "(?<!\\^)\"(?!\")",
+          "patterns": [
+            {
+              "name": "constant.character.escape.cicode",
+              "match": "\\^.|\"\""
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.cicode",
+          "begin": "'",
+          "end": "(?<![\\\\^])'(?!')",
+          "patterns": [
+            {
+              "name": "constant.character.escape.cicode",
+              "match": "[\\\\^].|''"
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.cicode",
+          "match": "\\b0[xX][0-9A-Fa-f]+\\b"
+        },
+        {
+          "name": "constant.numeric.float.cicode",
+          "match": "\\b\\d+\\.\\d+(?:[eE][+-]?\\d+)?\\b"
+        },
+        {
+          "name": "constant.numeric.float.cicode",
+          "match": "\\b\\d+[eE][+-]?\\d+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.cicode",
+          "match": "\\b\\d+\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "storage.modifier.cicode",
+          "match": "(?i)\\b(PRIVATE|PUBLIC|GLOBAL|MODULE)\\b"
+        },
+        {
+          "name": "keyword.control.cicode",
+          "match": "(?i)\\b(FUNCTION|ENDFUNCTION|IF|THEN|ELSE|ELSIF|ENDIF|WHILE|DO|ENDWHILE|FOR|TO|ENDFOR|SELECT|CASE|ENDSELECT|ENDCASE|REPEAT|UNTIL|BEGIN|END|RETURN|BREAK|CONTINUE|GOTO)\\b"
+        },
+        {
+          "name": "keyword.operator.logical.cicode",
+          "match": "(?i)\\b(AND|OR|NOT|BITAND|BITOR|BITXOR|MOD)\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "storage.type.cicode",
+          "match": "(?i)\\b(BOOL|INT|LONG|REAL|STRING|TIME|UINT|ULONG|WORD|OBJECT|QUALITY|TIMESTAMP)\\b"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.cicode",
+          "match": "(?i)\\b(TRUE|FALSE)\\b"
+        }
+      ]
+    },
+    "function-definition": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(FUNCTION)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.control.cicode" },
+            "2": { "name": "entity.name.function.cicode" }
+          }
+        }
+      ]
+    },
+    "function-call": {
+      "patterns": [
+        {
+          "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+          "name": "entity.name.function.cicode"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.assignment.cicode",
+          "match": ":=|\\+=|-=|\\*=|/=|="
+        },
+        {
+          "name": "keyword.operator.comparison.cicode",
+          "match": "<>|<=|>=|==|!=|<|>"
+        },
+        {
+          "name": "keyword.operator.logical.cicode",
+          "match": "&&|\\|\\|"
+        },
+        {
+          "name": "keyword.operator.arithmetic.cicode",
+          "match": "[+\\-*/%]"
+        }
+      ]
+    }
+  }
+}

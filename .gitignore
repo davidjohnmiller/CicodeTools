@@ -1,0 +1,6 @@
+/samples/**
+plan.md
+*.exe
+*.vsix
+*.code-workspace
+*.backup

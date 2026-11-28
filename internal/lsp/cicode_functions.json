@@ -1,0 +1,5007 @@
+{
+  "source": "https://docs.aveva.com/bundle/plant-scada/page/1060491.html",
+  "categories": [
+    {
+      "category": ".Net Functions",
+      "page": "1188706",
+      "functions": [
+        {
+          "name": "DllClassDispose",
+          "page": "1188707"
+        },
+        {
+          "name": "DllClassCreate",
+          "page": "1188708"
+        },
+        {
+          "name": "DllClassGetProperty",
+          "page": "1188711"
+        },
+        {
+          "name": "DllClassIsValid",
+          "page": "1188709"
+        },
+        {
+          "name": "DllClassCallMethod",
+          "page": "1188712"
+        },
+        {
+          "name": "DllClassSetProperty",
+          "page": "1188710"
+        }
+      ]
+    },
+    {
+      "category": "Accumulator Functions",
+      "page": "1026234",
+      "functions": [
+        {
+          "name": "AccControl",
+          "page": "1026235"
+        },
+        {
+          "name": "AccumBrowseClose",
+          "page": "1026236"
+        },
+        {
+          "name": "AccumBrowseFirst",
+          "page": "1026237"
+        },
+        {
+          "name": "AccumBrowseGetField",
+          "page": "1026238"
+        },
+        {
+          "name": "AccumBrowseNext",
+          "page": "1026239"
+        },
+        {
+          "name": "AccumBrowseNumRecords",
+          "page": "1026240"
+        },
+        {
+          "name": "AccumBrowseOpen",
+          "page": "1026241"
+        },
+        {
+          "name": "AccumBrowsePrev",
+          "page": "1026242"
+        }
+      ]
+    },
+    {
+      "category": "ActiveX Functions",
+      "page": "1030947",
+      "functions": [
+        {
+          "name": "_ObjectCallMethod",
+          "page": "1030948"
+        },
+        {
+          "name": "_ObjectGetProperty",
+          "page": "1030949"
+        },
+        {
+          "name": "_ObjectSetProperty",
+          "page": "1030950"
+        },
+        {
+          "name": "AnByName",
+          "page": "1030951"
+        },
+        {
+          "name": "CreateControlObject",
+          "page": "1030952"
+        },
+        {
+          "name": "CreateObject",
+          "page": "1030953"
+        },
+        {
+          "name": "ObjectAssociateEvents",
+          "page": "1030954"
+        },
+        {
+          "name": "ObjectAssociatePropertyWithTag",
+          "page": "1030955"
+        },
+        {
+          "name": "ObjectByName",
+          "page": "1030956"
+        },
+        {
+          "name": "ObjectHasInterface",
+          "page": "1030957"
+        },
+        {
+          "name": "ObjectIsValid",
+          "page": "1030958"
+        },
+        {
+          "name": "ObjectResetState",
+          "page": "1528984"
+        },
+        {
+          "name": "ObjectSetFocus",
+          "page": "1528983"
+        },
+        {
+          "name": "ObjectToStr",
+          "page": "1030959"
+        }
+      ]
+    },
+    {
+      "category": "Alarm Filter Functions",
+      "page": "1069678",
+      "functions": [
+        {
+          "name": "AlarmFilterClose",
+          "page": "1069679"
+        },
+        {
+          "name": "AlarmFilterEditAppend",
+          "page": "1069680"
+        },
+        {
+          "name": "AlarmFilterEditAppendEquipment",
+          "page": "1069681"
+        },
+        {
+          "name": "AlarmFilterEditClose",
+          "page": "1069682"
+        },
+        {
+          "name": "AlarmFilterEditCommit",
+          "page": "1069683"
+        },
+        {
+          "name": "AlarmFilterEditFirst",
+          "page": "1069684"
+        },
+        {
+          "name": "AlarmFilterEditLast",
+          "page": "1069685"
+        },
+        {
+          "name": "AlarmFilterEditNext",
+          "page": "1069686"
+        },
+        {
+          "name": "AlarmFilterEditOpen",
+          "page": "1069687"
+        },
+        {
+          "name": "AlarmFilterEditPrev",
+          "page": "1069713"
+        },
+        {
+          "name": "AlarmFilterEditSet",
+          "page": "1069688"
+        },
+        {
+          "name": "AlarmFilterEditHasField",
+          "page": "1069689"
+        },
+        {
+          "name": "AlarmFilterForm",
+          "page": "1069690"
+        },
+        {
+          "name": "AlarmFilterOpen",
+          "page": "1069691"
+        },
+        {
+          "name": "AlarmGetFilterName",
+          "page": "1069692"
+        },
+        {
+          "name": "AlarmResetQuery",
+          "page": "1069693"
+        },
+        {
+          "name": "LibAlarmFilterForm",
+          "page": "1069719"
+        }
+      ]
+    },
+    {
+      "category": "Alarm Functions",
+      "page": "1033444",
+      "functions": [
+        {
+          "name": "AlarmAck",
+          "page": "1033445"
+        },
+        {
+          "name": "AlarmAckRec",
+          "page": "1033446"
+        },
+        {
+          "name": "AlarmAckTag",
+          "page": "1033447"
+        },
+        {
+          "name": "AlarmActive",
+          "page": "1033448"
+        },
+        {
+          "name": "AlarmCatGetFormat",
+          "page": "1033449"
+        },
+        {
+          "name": "AlarmClear",
+          "page": "1033450"
+        },
+        {
+          "name": "AlarmClearRec",
+          "page": "1033451"
+        },
+        {
+          "name": "AlarmClearTag",
+          "page": "1033452"
+        },
+        {
+          "name": "AlarmComment",
+          "page": "1033453"
+        },
+        {
+          "name": "AlarmCommentRecID",
+          "page": "1033454"
+        },
+        {
+          "name": "AlarmCount",
+          "page": "1033455"
+        },
+        {
+          "name": "AlarmCountEquipment",
+          "page": "1033456"
+        },
+        {
+          "name": "AlarmCountList",
+          "page": "1033457"
+        },
+        {
+          "name": "AlarmDelete",
+          "page": "1033458"
+        },
+        {
+          "name": "AlarmDisable",
+          "page": "1033459"
+        },
+        {
+          "name": "AlarmDisableRec",
+          "page": "1033460"
+        },
+        {
+          "name": "AlarmDisableTag",
+          "page": "1033461"
+        },
+        {
+          "name": "AlarmDsp",
+          "page": "1033462"
+        },
+        {
+          "name": "AlarmDspClusterAdd",
+          "page": "1033463"
+        },
+        {
+          "name": "AlarmDspClusterInUse",
+          "page": "1033464"
+        },
+        {
+          "name": "AlarmDspClusterRemove",
+          "page": "1033465"
+        },
+        {
+          "name": "AlarmDspLast",
+          "page": "1033466"
+        },
+        {
+          "name": "AlarmDspNext",
+          "page": "1033467"
+        },
+        {
+          "name": "AlarmDspPrev",
+          "page": "1033468"
+        },
+        {
+          "name": "AlarmEnable",
+          "page": "1033469"
+        },
+        {
+          "name": "AlarmEnableRec",
+          "page": "1033470"
+        },
+        {
+          "name": "AlarmEnableTag",
+          "page": "1033471"
+        },
+        {
+          "name": "AlarmEventQue",
+          "page": "1033472"
+        },
+        {
+          "name": "AlarmFirstCatRec",
+          "page": "1033473"
+        },
+        {
+          "name": "AlarmFirstPriRec",
+          "page": "1033474"
+        },
+        {
+          "name": "AlarmFirstTagRec",
+          "page": "1033475"
+        },
+        {
+          "name": "AlarmGetDelay",
+          "page": "1033476"
+        },
+        {
+          "name": "AlarmGetDelayRec",
+          "page": "1033477"
+        },
+        {
+          "name": "AlarmGetDsp",
+          "page": "1033478"
+        },
+        {
+          "name": "AlarmGetFieldRec",
+          "page": "1033479"
+        },
+        {
+          "name": "AlarmGetInfo",
+          "page": "1033480"
+        },
+        {
+          "name": "AlarmGetOrderbyKey",
+          "page": "1033481"
+        },
+        {
+          "name": "AlarmGetThreshold",
+          "page": "1033482"
+        },
+        {
+          "name": "AlarmGetThresholdRec",
+          "page": "1033483"
+        },
+        {
+          "name": "AlarmHelp",
+          "page": "1033484"
+        },
+        {
+          "name": "AlarmHighestPriority",
+          "page": "1033485"
+        },
+        {
+          "name": "AlarmListCreate",
+          "page": "1033486"
+        },
+        {
+          "name": "AlarmListDestroy",
+          "page": "1033487"
+        },
+        {
+          "name": "AlarmListDisplay",
+          "page": "1033488"
+        },
+        {
+          "name": "AlarmListFill",
+          "page": "1033489"
+        },
+        {
+          "name": "AlarmNextCatRec",
+          "page": "1033490"
+        },
+        {
+          "name": "AlarmNextPriRec",
+          "page": "1033491"
+        },
+        {
+          "name": "AlarmNextTagRec",
+          "page": "1033492"
+        },
+        {
+          "name": "AlarmNotifyVarChange",
+          "page": "1033493"
+        },
+        {
+          "name": "AlarmQueryFirstRec",
+          "page": "1033494"
+        },
+        {
+          "name": "AlarmQueryNextRec",
+          "page": "1033495"
+        },
+        {
+          "name": "AlarmSetDelay",
+          "page": "1033496"
+        },
+        {
+          "name": "AlarmSetDelayRec",
+          "page": "1033497"
+        },
+        {
+          "name": "AlarmSetInfo",
+          "page": "1033498"
+        },
+        {
+          "name": "AlarmSetThreshold",
+          "page": "1033499"
+        },
+        {
+          "name": "AlarmSetThresholdRec",
+          "page": "1033500"
+        },
+        {
+          "name": "AlarmSplit",
+          "page": "1033501"
+        },
+        {
+          "name": "AlarmSumAppend",
+          "page": "1033502"
+        },
+        {
+          "name": "AlarmSumCommit",
+          "page": "1033503"
+        },
+        {
+          "name": "AlarmSumDelete",
+          "page": "1033504"
+        },
+        {
+          "name": "AlarmSumFind",
+          "page": "1033505"
+        },
+        {
+          "name": "AlarmSumFirst",
+          "page": "1033506"
+        },
+        {
+          "name": "AlarmSumGet",
+          "page": "1033507"
+        },
+        {
+          "name": "AlarmSumLast",
+          "page": "1033508"
+        },
+        {
+          "name": "AlarmSumNext",
+          "page": "1033509"
+        },
+        {
+          "name": "AlarmSumPrev",
+          "page": "1033510"
+        },
+        {
+          "name": "AlarmSumSet",
+          "page": "1033511"
+        },
+        {
+          "name": "AlarmSumSplit",
+          "page": "1033512"
+        },
+        {
+          "name": "AlarmSumType",
+          "page": "1033513"
+        },
+        {
+          "name": "AlarmTagFromEquipment",
+          "page": "1033514"
+        },
+        {
+          "name": "AlmBrowseAck",
+          "page": "1033515"
+        },
+        {
+          "name": "AlmBrowseClose",
+          "page": "1033516"
+        },
+        {
+          "name": "AlmBrowseClose",
+          "page": "1033516"
+        },
+        {
+          "name": "AlmBrowseDisable",
+          "page": "1033517"
+        },
+        {
+          "name": "AlmBrowseEnable",
+          "page": "1033518"
+        },
+        {
+          "name": "AlmBrowseFirst",
+          "page": "1033519"
+        },
+        {
+          "name": "AlmBrowseGetField",
+          "page": "1033520"
+        },
+        {
+          "name": "AlmBrowseNext",
+          "page": "1033521"
+        },
+        {
+          "name": "AlmBrowseNumRecords",
+          "page": "1033522"
+        },
+        {
+          "name": "AlmBrowseOpen",
+          "page": "1033523"
+        },
+        {
+          "name": "AlmBrowsePrev",
+          "page": "1033524"
+        },
+        {
+          "name": "AlmSummaryAck",
+          "page": "1033525"
+        },
+        {
+          "name": "AlmSummaryClear",
+          "page": "1033527"
+        },
+        {
+          "name": "AlmSummaryClose",
+          "page": "1033528"
+        },
+        {
+          "name": "AlmSummaryCommit",
+          "page": "1033526"
+        },
+        {
+          "name": "AlmSummaryDelete",
+          "page": "1033529"
+        },
+        {
+          "name": "AlmSummaryDeleteAll",
+          "page": "1033530"
+        },
+        {
+          "name": "AlmSummaryDisable",
+          "page": "1033531"
+        },
+        {
+          "name": "AlmSummaryEnable",
+          "page": "1033532"
+        },
+        {
+          "name": "AlmSummaryFirst",
+          "page": "1033533"
+        },
+        {
+          "name": "AlmSummaryGetField",
+          "page": "1033534"
+        },
+        {
+          "name": "AlmSummaryLast",
+          "page": "1033535"
+        },
+        {
+          "name": "AlmSummaryNext",
+          "page": "1033536"
+        },
+        {
+          "name": "AlmSummaryNumRecords",
+          "page": "1033537"
+        },
+        {
+          "name": "AlmSummaryOpen",
+          "page": "1033538"
+        },
+        {
+          "name": "AlmSummaryPrev",
+          "page": "1033539"
+        },
+        {
+          "name": "AlmSummarySetFieldValue",
+          "page": "1033540"
+        },
+        {
+          "name": "AlmTagsAck",
+          "page": "1033541"
+        },
+        {
+          "name": "AlmTagsClear",
+          "page": "1033542"
+        },
+        {
+          "name": "AlmTagsClose",
+          "page": "1033543"
+        },
+        {
+          "name": "AlmTagsDisable",
+          "page": "1033544"
+        },
+        {
+          "name": "AlmTagsEnable",
+          "page": "1033545"
+        },
+        {
+          "name": "AlmTagsFirst",
+          "page": "1033546"
+        },
+        {
+          "name": "AlmTagsGetField",
+          "page": "1033547"
+        },
+        {
+          "name": "AlmTagsNext",
+          "page": "1033548"
+        },
+        {
+          "name": "AlmTagsNumRecords",
+          "page": "1033549"
+        },
+        {
+          "name": "AlmTagsOpen",
+          "page": "1033550"
+        },
+        {
+          "name": "AlmTagsPrev",
+          "page": "1033551"
+        },
+        {
+          "name": "HwAlarmQue",
+          "page": "1033552"
+        }
+      ]
+    },
+    {
+      "category": "Array Functions",
+      "page": "1069785",
+      "functions": [
+        {
+          "name": "ArrayCopy",
+          "page": "1069786"
+        },
+        {
+          "name": "ArrayCreate",
+          "page": "1069787"
+        },
+        {
+          "name": "ArrayCreateByAn",
+          "page": "1069788"
+        },
+        {
+          "name": "ArrayDestroy",
+          "page": "1069789"
+        },
+        {
+          "name": "ArrayDestroyByAn",
+          "page": "1069790"
+        },
+        {
+          "name": "ArrayExists",
+          "page": "1069791"
+        },
+        {
+          "name": "ArrayExistsByAn",
+          "page": "1069792"
+        },
+        {
+          "name": "ArrayFillFromAlarmDataByAn",
+          "page": "1069793"
+        },
+        {
+          "name": "ArrayGetArrayByAn",
+          "page": "1069794"
+        },
+        {
+          "name": "ArrayGetInfo",
+          "page": "1069795"
+        },
+        {
+          "name": "ArrayGetInt",
+          "page": "1069796"
+        },
+        {
+          "name": "ArrayGetInt",
+          "page": "1069796"
+        },
+        {
+          "name": "ArrayGetMapName",
+          "page": "1069798"
+        },
+        {
+          "name": "ArrayGetMapNameByAn",
+          "page": "1069799"
+        },
+        {
+          "name": "ArrayGetString",
+          "page": "1069800"
+        },
+        {
+          "name": "ArrayGetStringByAn",
+          "page": "1069801"
+        },
+        {
+          "name": "ArrayGetIntByAn",
+          "page": "1069785"
+        },
+        {
+          "name": "ArrayIsDirty",
+          "page": "1069802"
+        },
+        {
+          "name": "ArraySetInt",
+          "page": "1069803"
+        },
+        {
+          "name": "ArraySetIntByAn",
+          "page": "1069804"
+        },
+        {
+          "name": "ArraySetIsDirty",
+          "page": "1069805"
+        },
+        {
+          "name": "ArraySetString",
+          "page": "1069806"
+        },
+        {
+          "name": "ArraySetStringByAn",
+          "page": "1069807"
+        },
+        {
+          "name": "ArraySwap",
+          "page": "1069808"
+        },
+        {
+          "name": "DspArrayByAn",
+          "page": "1069809"
+        }
+      ]
+    },
+    {
+      "category": "Clipboard Functions",
+      "page": "1069868",
+      "functions": [
+        {
+          "name": "ClipCopy",
+          "page": "1069869"
+        },
+        {
+          "name": "ClipPaste",
+          "page": "1069870"
+        },
+        {
+          "name": "ClipReadLn",
+          "page": "1069871"
+        },
+        {
+          "name": "ClipSetMode",
+          "page": "1069872"
+        },
+        {
+          "name": "ClipWriteLn",
+          "page": "1069873"
+        }
+      ]
+    },
+    {
+      "category": "Cluster Functions",
+      "page": "1070588",
+      "functions": [
+        {
+          "name": "ClusterActivate",
+          "page": "1070589"
+        },
+        {
+          "name": "ClusterDeactivate",
+          "page": "1070590"
+        },
+        {
+          "name": "ClusterFirst",
+          "page": "1070591"
+        },
+        {
+          "name": "ClusterGetName",
+          "page": "1070592"
+        },
+        {
+          "name": "ClusterIsActive",
+          "page": "1070593"
+        },
+        {
+          "name": "ClusterNext",
+          "page": "1070594"
+        },
+        {
+          "name": "ClusterServerTypes",
+          "page": "1070595"
+        },
+        {
+          "name": "ClusterSetName",
+          "page": "1070596"
+        },
+        {
+          "name": "ClusterStatus",
+          "page": "1070597"
+        },
+        {
+          "name": "ClusterSwapActive",
+          "page": "1070598"
+        }
+      ]
+    },
+    {
+      "category": "Color Functions",
+      "page": "1073022",
+      "functions": [
+        {
+          "name": "CitectColourToPackedRGB",
+          "page": "1073023"
+        },
+        {
+          "name": "GetBlueValue",
+          "page": "1073024"
+        },
+        {
+          "name": "GetGreenValue",
+          "page": "1073025"
+        },
+        {
+          "name": "GetRedValue",
+          "page": "1073026"
+        },
+        {
+          "name": "MakeColour",
+          "page": "1073027"
+        },
+        {
+          "name": "MakeCitectColour",
+          "page": "1073022"
+        },
+        {
+          "name": "PackedRGB",
+          "page": "1073028"
+        },
+        {
+          "name": "PackedRGBToCitectColour",
+          "page": "1073029"
+        }
+      ]
+    },
+    {
+      "category": "Communication Functions",
+      "page": "1073042",
+      "functions": [
+        {
+          "name": "ComClose",
+          "page": "1073043"
+        },
+        {
+          "name": "ComOpen",
+          "page": "1073044"
+        },
+        {
+          "name": "ComRead",
+          "page": "1073045"
+        },
+        {
+          "name": "ComReset",
+          "page": "1073046"
+        },
+        {
+          "name": "ComWrite",
+          "page": "1073047"
+        },
+        {
+          "name": "CAPIPost",
+          "page": "1073042"
+        },
+        {
+          "name": "SerialKey",
+          "page": "1073048"
+        }
+      ]
+    },
+    {
+      "category": "Device Functions",
+      "page": "1076373",
+      "functions": [
+        {
+          "name": "DevAppend",
+          "page": "1076374"
+        },
+        {
+          "name": "DevClose",
+          "page": "1076375"
+        },
+        {
+          "name": "DevControl",
+          "page": "1076376"
+        },
+        {
+          "name": "DevCurr",
+          "page": "1076377"
+        },
+        {
+          "name": "DevDelete",
+          "page": "1076378"
+        },
+        {
+          "name": "DevDisable",
+          "page": "1076379"
+        },
+        {
+          "name": "DevEOF",
+          "page": "1076380"
+        },
+        {
+          "name": "DevFind",
+          "page": "1076381"
+        },
+        {
+          "name": "DevFirst",
+          "page": "1076382"
+        },
+        {
+          "name": "DevFlush",
+          "page": "1076383"
+        },
+        {
+          "name": "DevGetField",
+          "page": "1076384"
+        },
+        {
+          "name": "DevHistory",
+          "page": "1076385"
+        },
+        {
+          "name": "DevInfo",
+          "page": "1076386"
+        },
+        {
+          "name": "DevModify",
+          "page": "1076387"
+        },
+        {
+          "name": "DevNext",
+          "page": "1076388"
+        },
+        {
+          "name": "DevOpen",
+          "page": "1076389"
+        },
+        {
+          "name": "DevPrev",
+          "page": "1076390"
+        },
+        {
+          "name": "DevPrint",
+          "page": "1076391"
+        },
+        {
+          "name": "DevRead",
+          "page": "1076392"
+        },
+        {
+          "name": "DevReadLn",
+          "page": "1076393"
+        },
+        {
+          "name": "DevRecNo",
+          "page": "1076394"
+        },
+        {
+          "name": "DevSeek",
+          "page": "1076395"
+        },
+        {
+          "name": "DevSetField",
+          "page": "1076396"
+        },
+        {
+          "name": "DevSize",
+          "page": "1076397"
+        },
+        {
+          "name": "DevWrite",
+          "page": "1076398"
+        },
+        {
+          "name": "DevWriteLn",
+          "page": "1076399"
+        },
+        {
+          "name": "DevZap",
+          "page": "1076400"
+        },
+        {
+          "name": "Print",
+          "page": "1076401"
+        },
+        {
+          "name": "PrintLn",
+          "page": "1076403"
+        },
+        {
+          "name": "PrintFont",
+          "page": "1076402"
+        }
+      ]
+    },
+    {
+      "category": "Display Functions",
+      "page": "1104633",
+      "functions": [
+        {
+          "name": "DspAnCreateControlObject",
+          "page": "1104634"
+        },
+        {
+          "name": "DspAnFree",
+          "page": "1104635"
+        },
+        {
+          "name": "DspAnGetArea",
+          "page": "1104636"
+        },
+        {
+          "name": "DspAnGetMetadata",
+          "page": "1104637"
+        },
+        {
+          "name": "DspAnGetMetadataAt",
+          "page": "1104638"
+        },
+        {
+          "name": "DspAnGetPos",
+          "page": "1104639"
+        },
+        {
+          "name": "DspAnGetPrivilege",
+          "page": "1104640"
+        },
+        {
+          "name": "DspAnInfo",
+          "page": "1104641"
+        },
+        {
+          "name": "DspAnInRgn",
+          "page": "1104642"
+        },
+        {
+          "name": "DspAnMove",
+          "page": "1104643"
+        },
+        {
+          "name": "DspAnMoveRel",
+          "page": "1104644"
+        },
+        {
+          "name": "DspAnSetName",
+          "page": "1104647"
+        },
+        {
+          "name": "DspAnNew",
+          "page": "1104645"
+        },
+        {
+          "name": "DspAnNewRel",
+          "page": "1104646"
+        },
+        {
+          "name": "DspAnSetMetadata",
+          "page": "1104648"
+        },
+        {
+          "name": "DspAnSetMetadataAt",
+          "page": "1104649"
+        },
+        {
+          "name": "DspBar",
+          "page": "1104650"
+        },
+        {
+          "name": "DspBmp",
+          "page": "1104651"
+        },
+        {
+          "name": "DspButton",
+          "page": "1104652"
+        },
+        {
+          "name": "DspButtonFn",
+          "page": "1104653"
+        },
+        {
+          "name": "DspClearClip",
+          "page": "1104655"
+        },
+        {
+          "name": "DspChart",
+          "page": "1104654"
+        },
+        {
+          "name": "DspCol",
+          "page": "1104656"
+        },
+        {
+          "name": "DspDel",
+          "page": "1104657"
+        },
+        {
+          "name": "DspDelayRenderBegin",
+          "page": "1104658"
+        },
+        {
+          "name": "DspDelayRenderEnd",
+          "page": "1104659"
+        },
+        {
+          "name": "DspDirty",
+          "page": "1104660"
+        },
+        {
+          "name": "DspError",
+          "page": "1104661"
+        },
+        {
+          "name": "DspFile",
+          "page": "1104662"
+        },
+        {
+          "name": "DspFileGetInfo",
+          "page": "1104663"
+        },
+        {
+          "name": "DspFileGetName",
+          "page": "1104664"
+        },
+        {
+          "name": "DspFileScroll",
+          "page": "1104665"
+        },
+        {
+          "name": "DspFileSetName",
+          "page": "1104666"
+        },
+        {
+          "name": "DspFont",
+          "page": "1104667"
+        },
+        {
+          "name": "DspFontHnd",
+          "page": "1104668"
+        },
+        {
+          "name": "DspFullScreen",
+          "page": "1104669"
+        },
+        {
+          "name": "DspGetAnBottom",
+          "page": "1104670"
+        },
+        {
+          "name": "DspGetAnCur",
+          "page": "1104671"
+        },
+        {
+          "name": "DspGetAnExtent",
+          "page": "1104672"
+        },
+        {
+          "name": "DspGetAnFirst",
+          "page": "1104674"
+        },
+        {
+          "name": "DspGetAnFromName",
+          "page": "1104675"
+        },
+        {
+          "name": "DspGetAnFromNameRelative",
+          "page": "1104676"
+        },
+        {
+          "name": "DspGetAnFromPoint",
+          "page": "1104677"
+        },
+        {
+          "name": "DspGetAnHeight",
+          "page": "1104678"
+        },
+        {
+          "name": "DspGetAnLeft",
+          "page": "1104679"
+        },
+        {
+          "name": "DspGetAnNext",
+          "page": "1104680"
+        },
+        {
+          "name": "DspGetAnRight",
+          "page": "1104681"
+        },
+        {
+          "name": "DspGetAnTop",
+          "page": "1104682"
+        },
+        {
+          "name": "DspGetAnWidth",
+          "page": "1104683"
+        },
+        {
+          "name": "DspGetEnv",
+          "page": "1104684"
+        },
+        {
+          "name": "DspGetMetadataFromName",
+          "page": "1104685"
+        },
+        {
+          "name": "DspGetMetadataFromNameRelative",
+          "page": "1104686"
+        },
+        {
+          "name": "DspGetMouse",
+          "page": "1104687"
+        },
+        {
+          "name": "DspGetMouseOver",
+          "page": "1104688"
+        },
+        {
+          "name": "DspGetNameFromAn",
+          "page": "1104689"
+        },
+        {
+          "name": "DspGetNearestAn",
+          "page": "1104690"
+        },
+        {
+          "name": "DspGetParentAn",
+          "page": "1104691"
+        },
+        {
+          "name": "DspGetSlider",
+          "page": "1104692"
+        },
+        {
+          "name": "DspGetTip",
+          "page": "1104693"
+        },
+        {
+          "name": "DspGrayButton",
+          "page": "1104694"
+        },
+        {
+          "name": "DspInfo",
+          "page": "1104695"
+        },
+        {
+          "name": "DspInfoDestroy",
+          "page": "1104696"
+        },
+        {
+          "name": "DspInfoField",
+          "page": "1104697"
+        },
+        {
+          "name": "DspInfoNew",
+          "page": "1104698"
+        },
+        {
+          "name": "DspInfoValid",
+          "page": "1104699"
+        },
+        {
+          "name": "DspIsButtonGray",
+          "page": "1104700"
+        },
+        {
+          "name": "DspKernel",
+          "page": "1104701"
+        },
+        {
+          "name": "DspMarkerMove",
+          "page": "1104702"
+        },
+        {
+          "name": "DspMarkerNew",
+          "page": "1104703"
+        },
+        {
+          "name": "DspMCI",
+          "page": "1104704"
+        },
+        {
+          "name": "DspPlaySound",
+          "page": "1104705"
+        },
+        {
+          "name": "DspPopupConfigMenu",
+          "page": "1104706"
+        },
+        {
+          "name": "DspPopupMenu",
+          "page": "1104707"
+        },
+        {
+          "name": "DspRichText",
+          "page": "1104708"
+        },
+        {
+          "name": "DspRichTextEdit",
+          "page": "1104709"
+        },
+        {
+          "name": "DspRichTextEnable",
+          "page": "1104710"
+        },
+        {
+          "name": "DspRichTextGetInfo",
+          "page": "1104711"
+        },
+        {
+          "name": "DspRichTextLoad",
+          "page": "1104712"
+        },
+        {
+          "name": "DspRichTextPgScroll",
+          "page": "1104713"
+        },
+        {
+          "name": "DspRichTextPrint",
+          "page": "1104714"
+        },
+        {
+          "name": "DspRichTextSave",
+          "page": "1104715"
+        },
+        {
+          "name": "DspRichTextScroll",
+          "page": "1104716"
+        },
+        {
+          "name": "DspRubEnd",
+          "page": "1104717"
+        },
+        {
+          "name": "DspRubMove",
+          "page": "1104718"
+        },
+        {
+          "name": "DspRubSetClip",
+          "page": "1104719"
+        },
+        {
+          "name": "DspRubSetColor",
+          "page": "1104720"
+        },
+        {
+          "name": "DspRubStart",
+          "page": "1104721"
+        },
+        {
+          "name": "DspSetClip",
+          "page": "1104722"
+        },
+        {
+          "name": "DspSetCurColor",
+          "page": "1104723"
+        },
+        {
+          "name": "DspSetMetadataFromName",
+          "page": "1104724"
+        },
+        {
+          "name": "DspSetMetadataFromNameRelative",
+          "page": "1104725"
+        },
+        {
+          "name": "DspSetPopupMenuFont",
+          "page": "1104726"
+        },
+        {
+          "name": "DspSetSlider",
+          "page": "1104727"
+        },
+        {
+          "name": "DspSetTip",
+          "page": "1104728"
+        },
+        {
+          "name": "DspSetTooltipFont",
+          "page": "1104729"
+        },
+        {
+          "name": "DspStatus",
+          "page": "1104730"
+        },
+        {
+          "name": "DspStr",
+          "page": "1104731"
+        },
+        {
+          "name": "DspSym",
+          "page": "1104732"
+        },
+        {
+          "name": "DspSymAnm",
+          "page": "1104733"
+        },
+        {
+          "name": "DspSymAnmEx",
+          "page": "1104734"
+        },
+        {
+          "name": "DspSymAtSize",
+          "page": "1104735"
+        },
+        {
+          "name": "DspText",
+          "page": "1104736"
+        },
+        {
+          "name": "DspTipMode",
+          "page": "1104737"
+        },
+        {
+          "name": "DspTrend",
+          "page": "1104738"
+        },
+        {
+          "name": "DspTrendInfo",
+          "page": "1104739"
+        },
+        {
+          "name": "DspWebContentGetURL",
+          "page": "1104740"
+        },
+        {
+          "name": "DspWebContentSetURL",
+          "page": "1104741"
+        },
+        {
+          "name": "DspFixedWidthText",
+          "page": "1104633"
+        },
+        {
+          "name": "DspGetAnRawExtent",
+          "page": "1104633"
+        },
+        {
+          "name": "DspIsVisible",
+          "page": "1104633"
+        }
+      ]
+    },
+    {
+      "category": "DLL Functions",
+      "page": "1105175",
+      "functions": [
+        {
+          "name": "DLLCall",
+          "page": "1105176"
+        },
+        {
+          "name": "DLLCallEx",
+          "page": "1105177"
+        },
+        {
+          "name": "DLLClose",
+          "page": "1105178"
+        },
+        {
+          "name": "DLLOpen",
+          "page": "1105179"
+        }
+      ]
+    },
+    {
+      "category": "Dynamic Data Exchange Functions",
+      "page": "1073071",
+      "functions": [
+        {
+          "name": "DDEExec",
+          "page": "1073072"
+        },
+        {
+          "name": "DDEPost",
+          "page": "1073082"
+        },
+        {
+          "name": "DDERead",
+          "page": "1073083"
+        },
+        {
+          "name": "DDEWrite",
+          "page": "1073084"
+        },
+        {
+          "name": "DDEhExecute",
+          "page": "1073073"
+        },
+        {
+          "name": "DDEhGetLastError",
+          "page": "1073074"
+        },
+        {
+          "name": "DDEhInitiate",
+          "page": "1073075"
+        },
+        {
+          "name": "DDEhPoke",
+          "page": "1073076"
+        },
+        {
+          "name": "DDEhReadLn",
+          "page": "1073077"
+        },
+        {
+          "name": "DDEhRequest",
+          "page": "1073078"
+        },
+        {
+          "name": "DDEhSetMode",
+          "page": "1073079"
+        },
+        {
+          "name": "DDEhTerminate",
+          "page": "1073080"
+        },
+        {
+          "name": "DDEhWriteLn",
+          "page": "1073081"
+        }
+      ]
+    },
+    {
+      "category": "Equipment Database Functions",
+      "page": "1105196",
+      "functions": [
+        {
+          "name": "EquipBrowseClose",
+          "page": "1105197"
+        },
+        {
+          "name": "EquipBrowseFirst",
+          "page": "1105198"
+        },
+        {
+          "name": "EquipBrowseGetField",
+          "page": "1105199"
+        },
+        {
+          "name": "EquipBrowseNext",
+          "page": "1105200"
+        },
+        {
+          "name": "EquipBrowseNumRecords",
+          "page": "1105201"
+        },
+        {
+          "name": "EquipBrowseOpen",
+          "page": "1105202"
+        },
+        {
+          "name": "EquipBrowsePrev",
+          "page": "1105203"
+        },
+        {
+          "name": "EquipCheckUpdate",
+          "page": "1105204"
+        },
+        {
+          "name": "EquipGetParameter",
+          "page": "1105205"
+        },
+        {
+          "name": "EquipGetProperty",
+          "page": "1105206"
+        },
+        {
+          "name": "EquipRefBrowseClose",
+          "page": "1105207"
+        },
+        {
+          "name": "EquipRefBrowseFirst",
+          "page": "1105208"
+        },
+        {
+          "name": "EquipRefBrowseGetField",
+          "page": "1105209"
+        },
+        {
+          "name": "EquipRefBrowseNext",
+          "page": "1105210"
+        },
+        {
+          "name": "EquipRefBrowseNumRecords",
+          "page": "1105211"
+        },
+        {
+          "name": "EquipRefBrowseOpen",
+          "page": "1105212"
+        },
+        {
+          "name": "EquipRefBrowsePrev",
+          "page": "1105213"
+        },
+        {
+          "name": "EquipSetProperty",
+          "page": "1105214"
+        },
+        {
+          "name": "EquipStateBrowseClose",
+          "page": "1105215"
+        },
+        {
+          "name": "EquipStateBrowseFirst",
+          "page": "1105216"
+        },
+        {
+          "name": "EquipStateBrowseGetField",
+          "page": "1105217"
+        },
+        {
+          "name": "EquipStateBrowseNext",
+          "page": "1105218"
+        },
+        {
+          "name": "EquipStateBrowseNumRecords",
+          "page": "1105219"
+        },
+        {
+          "name": "EquipStateBrowseOpen",
+          "page": "1105220"
+        },
+        {
+          "name": "EquipStateBrowsePrev",
+          "page": "1105221"
+        }
+      ]
+    },
+    {
+      "category": "Error Functions",
+      "page": "1105313",
+      "functions": [
+        {
+          "name": "ErrCom",
+          "page": "1105314"
+        },
+        {
+          "name": "ErrDrv",
+          "page": "1105315"
+        },
+        {
+          "name": "ErrGetHw",
+          "page": "1105316"
+        },
+        {
+          "name": "ErrInfo",
+          "page": "1105339"
+        },
+        {
+          "name": "ErrLog",
+          "page": "1105318"
+        },
+        {
+          "name": "ErrMsg",
+          "page": "1105319"
+        },
+        {
+          "name": "ErrSet",
+          "page": "1105320"
+        },
+        {
+          "name": "ErrSetHw",
+          "page": "1105321"
+        },
+        {
+          "name": "ErrSetLevel",
+          "page": "1105322"
+        },
+        {
+          "name": "ErrTrap",
+          "page": "1105323"
+        },
+        {
+          "name": "IsError",
+          "page": "1105324"
+        }
+      ]
+    },
+    {
+      "category": "Event Functions",
+      "page": "1105345",
+      "functions": [
+        {
+          "name": "CallEvent",
+          "page": "1105346"
+        },
+        {
+          "name": "ChainEvent",
+          "page": "1105347"
+        },
+        {
+          "name": "GetEvent",
+          "page": "1105348"
+        },
+        {
+          "name": "OnEvent",
+          "page": "1105349"
+        },
+        {
+          "name": "SetEvent",
+          "page": "1105350"
+        }
+      ]
+    },
+    {
+      "category": "File Functions",
+      "page": "1105360",
+      "functions": [
+        {
+          "name": "FileClose",
+          "page": "1105361"
+        },
+        {
+          "name": "FileCopy",
+          "page": "1105362"
+        },
+        {
+          "name": "FileDelete",
+          "page": "1105363"
+        },
+        {
+          "name": "FileEOF",
+          "page": "1105364"
+        },
+        {
+          "name": "FileExist",
+          "page": "1105365"
+        },
+        {
+          "name": "FileFind",
+          "page": "1105366"
+        },
+        {
+          "name": "FileFindClose",
+          "page": "1105367"
+        },
+        {
+          "name": "FileGetTime",
+          "page": "1105368"
+        },
+        {
+          "name": "FileMakePath",
+          "page": "1105369"
+        },
+        {
+          "name": "FileOpen",
+          "page": "1105370"
+        },
+        {
+          "name": "FilePrint",
+          "page": "1105371"
+        },
+        {
+          "name": "FileRead",
+          "page": "1105372"
+        },
+        {
+          "name": "FileReadBlock",
+          "page": "1105373"
+        },
+        {
+          "name": "FileReadLn",
+          "page": "1105374"
+        },
+        {
+          "name": "FileRename",
+          "page": "1105375"
+        },
+        {
+          "name": "FileRichTextPrint",
+          "page": "1105376"
+        },
+        {
+          "name": "FileSeek",
+          "page": "1105377"
+        },
+        {
+          "name": "FileSetTime",
+          "page": "1105378"
+        },
+        {
+          "name": "FileSize",
+          "page": "1105379"
+        },
+        {
+          "name": "FileSplitPath",
+          "page": "1105380"
+        },
+        {
+          "name": "FileWrite",
+          "page": "1105381"
+        },
+        {
+          "name": "FileWriteBlock",
+          "page": "1105382"
+        },
+        {
+          "name": "FileWriteLn",
+          "page": "1105383"
+        }
+      ]
+    },
+    {
+      "category": "Form Functions",
+      "page": "1106070",
+      "functions": [
+        {
+          "name": "FormActive",
+          "page": "1106071"
+        },
+        {
+          "name": "FormAddList",
+          "page": "1106072"
+        },
+        {
+          "name": "FormButton",
+          "page": "1106073"
+        },
+        {
+          "name": "FormCheckBox",
+          "page": "1106074"
+        },
+        {
+          "name": "FormComboBox",
+          "page": "1106075"
+        },
+        {
+          "name": "FormCurr",
+          "page": "1106076"
+        },
+        {
+          "name": "FormDestroy",
+          "page": "1106077"
+        },
+        {
+          "name": "FormEdit",
+          "page": "1106078"
+        },
+        {
+          "name": "FormField",
+          "page": "1106079"
+        },
+        {
+          "name": "FormGetCurrInst",
+          "page": "1106080"
+        },
+        {
+          "name": "FormGetData",
+          "page": "1106081"
+        },
+        {
+          "name": "FormGetInst",
+          "page": "1106082"
+        },
+        {
+          "name": "FormGetText",
+          "page": "1106083"
+        },
+        {
+          "name": "FormGoto",
+          "page": "1106084"
+        },
+        {
+          "name": "FormGroupBox",
+          "page": "1106085"
+        },
+        {
+          "name": "FormInput",
+          "page": "1106086"
+        },
+        {
+          "name": "FormListAddText",
+          "page": "1106087"
+        },
+        {
+          "name": "FormListBox",
+          "page": "1106088"
+        },
+        {
+          "name": "FormListDeleteText",
+          "page": "1106089"
+        },
+        {
+          "name": "FormListSelectText",
+          "page": "1106090"
+        },
+        {
+          "name": "FormNew",
+          "page": "1106091"
+        },
+        {
+          "name": "FormNumPad",
+          "page": "1106092"
+        },
+        {
+          "name": "FormOpenFile",
+          "page": "1106093"
+        },
+        {
+          "name": "FormPassword",
+          "page": "1106094"
+        },
+        {
+          "name": "FormSecurePassword",
+          "page": "1106100"
+        },
+        {
+          "name": "FormPosition",
+          "page": "1106095"
+        },
+        {
+          "name": "FormPrompt",
+          "page": "1106096"
+        },
+        {
+          "name": "FormRadioButton",
+          "page": "1106097"
+        },
+        {
+          "name": "FormRead",
+          "page": "1106098"
+        },
+        {
+          "name": "FormSaveAsFile",
+          "page": "1106099"
+        },
+        {
+          "name": "FormSelectPrinter",
+          "page": "1106101"
+        },
+        {
+          "name": "FormSetData",
+          "page": "1106102"
+        },
+        {
+          "name": "FormSetInst",
+          "page": "1106103"
+        },
+        {
+          "name": "FormSetText",
+          "page": "1106104"
+        },
+        {
+          "name": "FormWndHnd",
+          "page": "1106105"
+        }
+      ]
+    },
+    {
+      "category": "Format Functions",
+      "page": "1106147",
+      "functions": [
+        {
+          "name": "FmtClose",
+          "page": "1106148"
+        },
+        {
+          "name": "FmtFieldHnd",
+          "page": "1106149"
+        },
+        {
+          "name": "FmtGetField",
+          "page": "1106150"
+        },
+        {
+          "name": "FmtGetFieldCount",
+          "page": "1106151"
+        },
+        {
+          "name": "FmtGetFieldHnd",
+          "page": "1106152"
+        },
+        {
+          "name": "FmtGetFieldName",
+          "page": "1106153"
+        },
+        {
+          "name": "FmtGetFieldWidth",
+          "page": "1106154"
+        },
+        {
+          "name": "FmtOpen",
+          "page": "1106155"
+        },
+        {
+          "name": "FmtSetField",
+          "page": "1106156"
+        },
+        {
+          "name": "FmtSetFieldHnd",
+          "page": "1106157"
+        },
+        {
+          "name": "FmtToStr",
+          "page": "1106158"
+        }
+      ]
+    },
+    {
+      "category": "Fuzzy Logic Functions",
+      "page": "1106177",
+      "functions": [
+        {
+          "name": "FuzzyClose",
+          "page": "1106178"
+        },
+        {
+          "name": "FuzzyGetCodeValue",
+          "page": "1106179"
+        },
+        {
+          "name": "FuzzyGetShellValue",
+          "page": "1106180"
+        },
+        {
+          "name": "FuzzyOpen",
+          "page": "1106181"
+        },
+        {
+          "name": "FuzzySetCodeValue",
+          "page": "1106182"
+        },
+        {
+          "name": "FuzzySetShellValue",
+          "page": "1106183"
+        },
+        {
+          "name": "FuzzyTrace",
+          "page": "1106184"
+        }
+      ]
+    },
+    {
+      "category": "Group Functions",
+      "page": "1106196",
+      "functions": [
+        {
+          "name": "GrpClose",
+          "page": "1106197"
+        },
+        {
+          "name": "GrpDelete",
+          "page": "1106198"
+        },
+        {
+          "name": "GrpFirst",
+          "page": "1106199"
+        },
+        {
+          "name": "GrpIn",
+          "page": "1106200"
+        },
+        {
+          "name": "GrpInsert",
+          "page": "1106201"
+        },
+        {
+          "name": "GrpMath",
+          "page": "1106202"
+        },
+        {
+          "name": "GrpName",
+          "page": "1106203"
+        },
+        {
+          "name": "GrpNext",
+          "page": "1106204"
+        },
+        {
+          "name": "GrpOpen",
+          "page": "1106205"
+        },
+        {
+          "name": "GrpToStr",
+          "page": "1106206"
+        }
+      ]
+    },
+    {
+      "category": "I/O Device Functions",
+      "page": "1106221",
+      "functions": [
+        {
+          "name": "DriverInfo",
+          "page": "1106222"
+        },
+        {
+          "name": "IODeviceControl",
+          "page": "1106223"
+        },
+        {
+          "name": "IODeviceInfo",
+          "page": "1106224"
+        },
+        {
+          "name": "IODeviceStats",
+          "page": "1106225"
+        }
+      ]
+    },
+    {
+      "category": "Keyboard Functions",
+      "page": "1106236",
+      "functions": [
+        {
+          "name": "KeyAllowCursor",
+          "page": "1106237"
+        },
+        {
+          "name": "KeyBs",
+          "page": "1106238"
+        },
+        {
+          "name": "KeyDown",
+          "page": "1106239"
+        },
+        {
+          "name": "KeyGet",
+          "page": "1106240"
+        },
+        {
+          "name": "KeyGetCursor",
+          "page": "1106241"
+        },
+        {
+          "name": "KeyLeft",
+          "page": "1106242"
+        },
+        {
+          "name": "KeyMove",
+          "page": "1106243"
+        },
+        {
+          "name": "KeyPeek",
+          "page": "1106244"
+        },
+        {
+          "name": "KeyPut",
+          "page": "1106245"
+        },
+        {
+          "name": "KeyPutStr",
+          "page": "1106246"
+        },
+        {
+          "name": "KeyReplay",
+          "page": "1106247"
+        },
+        {
+          "name": "KeyReplayAll",
+          "page": "1106248"
+        },
+        {
+          "name": "KeyRight",
+          "page": "1106249"
+        },
+        {
+          "name": "KeySetCursor",
+          "page": "1106250"
+        },
+        {
+          "name": "KeySetSeq",
+          "page": "1106251"
+        },
+        {
+          "name": "KeyUp",
+          "page": "1106252"
+        },
+        {
+          "name": "SendKeys",
+          "page": "1106274"
+        }
+      ]
+    },
+    {
+      "category": "Mail Functions",
+      "page": "1106278",
+      "functions": [
+        {
+          "name": "MailError",
+          "page": "1106279"
+        },
+        {
+          "name": "MailLogoff",
+          "page": "1106280"
+        },
+        {
+          "name": "MailLogon",
+          "page": "1106281"
+        },
+        {
+          "name": "MailRead",
+          "page": "1106282"
+        },
+        {
+          "name": "MailSend",
+          "page": "1106283"
+        }
+      ]
+    },
+    {
+      "category": "Map Functions",
+      "page": "1106297",
+      "functions": [
+        {
+          "name": "MapOpen",
+          "page": "1106306"
+        },
+        {
+          "name": "MapClear",
+          "page": "1106298"
+        },
+        {
+          "name": "MapClose",
+          "page": "1106299"
+        },
+        {
+          "name": "MapExists",
+          "page": "1106300"
+        },
+        {
+          "name": "MapKeyCount",
+          "page": "1106301"
+        },
+        {
+          "name": "MapKeyDelete",
+          "page": "1106302"
+        },
+        {
+          "name": "MapKeyExists",
+          "page": "1106303"
+        },
+        {
+          "name": "MapKeyFirst",
+          "page": "1106304"
+        },
+        {
+          "name": "MapKeyNext",
+          "page": "1106305"
+        },
+        {
+          "name": "MapValueGet",
+          "page": "1106307"
+        },
+        {
+          "name": "MapValueSet",
+          "page": "1106308"
+        },
+        {
+          "name": "MapValueSetQuality",
+          "page": "1106309"
+        }
+      ]
+    },
+    {
+      "category": "Math and Trigonometry Functions",
+      "page": "1188467",
+      "functions": [
+        {
+          "name": "Abs",
+          "page": "1188468"
+        },
+        {
+          "name": "ArcCos",
+          "page": "1188469"
+        },
+        {
+          "name": "ArcSin",
+          "page": "1188470"
+        },
+        {
+          "name": "ArcTan",
+          "page": "1188471"
+        },
+        {
+          "name": "Cos",
+          "page": "1188472"
+        },
+        {
+          "name": "DegToRad",
+          "page": "1188473"
+        },
+        {
+          "name": "Exp",
+          "page": "1188474"
+        },
+        {
+          "name": "Fact",
+          "page": "1188475"
+        },
+        {
+          "name": "HighByte",
+          "page": "1188476"
+        },
+        {
+          "name": "HighWord",
+          "page": "1188477"
+        },
+        {
+          "name": "Ln",
+          "page": "1188478"
+        },
+        {
+          "name": "Log",
+          "page": "1188479"
+        },
+        {
+          "name": "LowByte",
+          "page": "1188480"
+        },
+        {
+          "name": "LowWord",
+          "page": "1188481"
+        },
+        {
+          "name": "Max",
+          "page": "1188482"
+        },
+        {
+          "name": "Min",
+          "page": "1188483"
+        },
+        {
+          "name": "Pi",
+          "page": "1188484"
+        },
+        {
+          "name": "Pow",
+          "page": "1188485"
+        },
+        {
+          "name": "RadToDeg",
+          "page": "1188486"
+        },
+        {
+          "name": "Rand",
+          "page": "1188487"
+        },
+        {
+          "name": "Round",
+          "page": "1188488"
+        },
+        {
+          "name": "Sign",
+          "page": "1188489"
+        },
+        {
+          "name": "Sin",
+          "page": "1188490"
+        },
+        {
+          "name": "Sqrt",
+          "page": "1188491"
+        },
+        {
+          "name": "Tan",
+          "page": "1188492"
+        }
+      ]
+    },
+    {
+      "category": "Menu Functions",
+      "page": "1188521",
+      "functions": [
+        {
+          "name": "MenuGetChild",
+          "page": "1188522"
+        },
+        {
+          "name": "MenuGetFirstChild",
+          "page": "1188523"
+        },
+        {
+          "name": "MenuGetGenericNode",
+          "page": "1188524"
+        },
+        {
+          "name": "MenuGetNextChild",
+          "page": "1188525"
+        },
+        {
+          "name": "MenuGetNodeByPath",
+          "page": "1188526"
+        },
+        {
+          "name": "MenuGetPageNode",
+          "page": "1188527"
+        },
+        {
+          "name": "MenuGetParent",
+          "page": "1188528"
+        },
+        {
+          "name": "MenuGetPrevChild",
+          "page": "1188529"
+        },
+        {
+          "name": "MenuGetWindowNode",
+          "page": "1188530"
+        },
+        {
+          "name": "MenuNodeAddChild",
+          "page": "1188531"
+        },
+        {
+          "name": "MenuNodeGetCurr",
+          "page": "1188532"
+        },
+        {
+          "name": "MenuNodeGetDepth",
+          "page": "1188533"
+        },
+        {
+          "name": "MenuNodeGetProperty",
+          "page": "1188534"
+        },
+        {
+          "name": "MenuNodeGetTargetPage",
+          "page": "1188535"
+        },
+        {
+          "name": "MenuNodeHasCommand",
+          "page": "1188536"
+        },
+        {
+          "name": "MenuNodeIsDisabled",
+          "page": "1188537"
+        },
+        {
+          "name": "MenuNodeGetExpanded",
+          "page": "1188538"
+        },
+        {
+          "name": "MenuNodeIsHidden",
+          "page": "1188539"
+        },
+        {
+          "name": "MenuNodeRemove",
+          "page": "1188540"
+        },
+        {
+          "name": "MenuNodeRunCommand",
+          "page": "1188541"
+        },
+        {
+          "name": "MenuNodeSetDisabledWhen",
+          "page": "1188542"
+        },
+        {
+          "name": "MenuNodeSetExpanded",
+          "page": "1188543"
+        },
+        {
+          "name": "MenuNodeSetHiddenWhen",
+          "page": "1188544"
+        },
+        {
+          "name": "MenuNodeSetProperty",
+          "page": "1188545"
+        },
+        {
+          "name": "MenuReload",
+          "page": "1188546"
+        }
+      ]
+    },
+    {
+      "category": "Miscellaneous Functions",
+      "page": "1188575",
+      "functions": [
+        {
+          "name": "AreaCheck",
+          "page": "1188576"
+        },
+        {
+          "name": "Assert",
+          "page": "1188577"
+        },
+        {
+          "name": "Beep",
+          "page": "1188578"
+        },
+        {
+          "name": "CitectInfo",
+          "page": "1188579"
+        },
+        {
+          "name": "CodeTrace",
+          "page": "1188580"
+        },
+        {
+          "name": "DebugBreak",
+          "page": "1188581"
+        },
+        {
+          "name": "DebugMsg",
+          "page": "1188582"
+        },
+        {
+          "name": "DebugMsgSet",
+          "page": "1188583"
+        },
+        {
+          "name": "DelayShutdown",
+          "page": "1188584"
+        },
+        {
+          "name": "DisplayRuntimeManager",
+          "page": "1188585"
+        },
+        {
+          "name": "DumpKernel",
+          "page": "1188586"
+        },
+        {
+          "name": "EngToGeneric",
+          "page": "1188587"
+        },
+        {
+          "name": "Exec",
+          "page": "1188588"
+        },
+        {
+          "name": "GetArea",
+          "page": "1188589"
+        },
+        {
+          "name": "GetEnv",
+          "page": "1188590"
+        },
+        {
+          "name": "GetLogging",
+          "page": "1188591"
+        },
+        {
+          "name": "InfoForm",
+          "page": "1188592"
+        },
+        {
+          "name": "InfoFormAn",
+          "page": "1188593"
+        },
+        {
+          "name": "Input",
+          "page": "1188594"
+        },
+        {
+          "name": "IntToReal",
+          "page": "1188595"
+        },
+        {
+          "name": "KerCmd",
+          "page": "1188596"
+        },
+        {
+          "name": "KernelQueueLength",
+          "page": "1188597"
+        },
+        {
+          "name": "KernelTableInfo",
+          "page": "1188598"
+        },
+        {
+          "name": "KernelTableItemCount",
+          "page": "1188599"
+        },
+        {
+          "name": "LanguageFileTranslate",
+          "page": "1188600"
+        },
+        {
+          "name": "Message",
+          "page": "1188601"
+        },
+        {
+          "name": "ParameterGet",
+          "page": "1188602"
+        },
+        {
+          "name": "ParameterPut",
+          "page": "1188603"
+        },
+        {
+          "name": "ProcessIsClient",
+          "page": "1188604"
+        },
+        {
+          "name": "ProcessIsServer",
+          "page": "1188605"
+        },
+        {
+          "name": "ProcessRestart",
+          "page": "1188606"
+        },
+        {
+          "name": "ProductInfo",
+          "page": "1188607"
+        },
+        {
+          "name": "ProjectInfo",
+          "page": "1188608"
+        },
+        {
+          "name": "ProjectRestartGet",
+          "page": "1188609"
+        },
+        {
+          "name": "ProjectRestartSet",
+          "page": "1188610"
+        },
+        {
+          "name": "ProjectSet",
+          "page": "1188611"
+        },
+        {
+          "name": "Prompt",
+          "page": "1188612"
+        },
+        {
+          "name": "Pulse",
+          "page": "1188613"
+        },
+        {
+          "name": "ServerDumpKernel",
+          "page": "1188614"
+        },
+        {
+          "name": "ServiceGetList",
+          "page": "1188615"
+        },
+        {
+          "name": "SetArea",
+          "page": "1188616"
+        },
+        {
+          "name": "SetLogging",
+          "page": "1188617"
+        },
+        {
+          "name": "Shutdown",
+          "page": "1188618"
+        },
+        {
+          "name": "ShutdownForm",
+          "page": "1188619"
+        },
+        {
+          "name": "ShutdownMode",
+          "page": "1188620"
+        },
+        {
+          "name": "SwitchConfig",
+          "page": "1188621"
+        },
+        {
+          "name": "TestRandomWave",
+          "page": "1188622"
+        },
+        {
+          "name": "TestSawWave",
+          "page": "1188623"
+        },
+        {
+          "name": "TestSinWave",
+          "page": "1188624"
+        },
+        {
+          "name": "TestSquareWave",
+          "page": "1188625"
+        },
+        {
+          "name": "TestTriangWave",
+          "page": "1188626"
+        },
+        {
+          "name": "RdbOpen",
+          "page": "1188575"
+        },
+        {
+          "name": "RdbClose",
+          "page": "1188575"
+        },
+        {
+          "name": "RdbGet",
+          "page": "1188575"
+        },
+        {
+          "name": "RdbFirstRec",
+          "page": "1188575"
+        },
+        {
+          "name": "RdbNextRec",
+          "page": "1188575"
+        },
+        {
+          "name": "RDBPrevRec",
+          "page": "1188575"
+        },
+        {
+          "name": "RDBLastRec",
+          "page": "1188575"
+        },
+        {
+          "name": "Toggle",
+          "page": "1188627"
+        },
+        {
+          "name": "TraceMsg",
+          "page": "1188628"
+        },
+        {
+          "name": "Version",
+          "page": "1188629"
+        }
+      ]
+    },
+    {
+      "category": "Page Functions",
+      "page": "1188737",
+      "functions": [
+        {
+          "name": "PageAlarm",
+          "page": "1188738"
+        },
+        {
+          "name": "PageBack",
+          "page": "1188739"
+        },
+        {
+          "name": "PageDisabled",
+          "page": "1188740"
+        },
+        {
+          "name": "PageDisplay",
+          "page": "1188741"
+        },
+        {
+          "name": "PageExists",
+          "page": "1188742"
+        },
+        {
+          "name": "PageFile",
+          "page": "1188743"
+        },
+        {
+          "name": "PageFileInfo",
+          "page": "1188744"
+        },
+        {
+          "name": "PageFileInfoEx",
+          "page": "1188745"
+        },
+        {
+          "name": "PageForward",
+          "page": "1188746"
+        },
+        {
+          "name": "PageGetInt",
+          "page": "1188747"
+        },
+        {
+          "name": "PageGetStr",
+          "page": "1188748"
+        },
+        {
+          "name": "PageGoto",
+          "page": "1188749"
+        },
+        {
+          "name": "PageHardware",
+          "page": "1188750"
+        },
+        {
+          "name": "PageHistoryDspMenu",
+          "page": "1188751"
+        },
+        {
+          "name": "PageHistoryEmpty",
+          "page": "1188752"
+        },
+        {
+          "name": "PageHome",
+          "page": "1188753"
+        },
+        {
+          "name": "PageInfo",
+          "page": "1188754"
+        },
+        {
+          "name": "PageLast",
+          "page": "1188756"
+        },
+        {
+          "name": "PageListCount",
+          "page": "1188757"
+        },
+        {
+          "name": "PageListCurrent",
+          "page": "1188758"
+        },
+        {
+          "name": "PageListInfo",
+          "page": "1188759"
+        },
+        {
+          "name": "PageListDisplay",
+          "page": "1188760"
+        },
+        {
+          "name": "PageListDelete",
+          "page": "1188761"
+        },
+        {
+          "name": "PageMenu",
+          "page": "1188762"
+        },
+        {
+          "name": "PageNext",
+          "page": "1188763"
+        },
+        {
+          "name": "PagePeekCurrent",
+          "page": "1188764"
+        },
+        {
+          "name": "PagePeekLast",
+          "page": "1188765"
+        },
+        {
+          "name": "PagePopLast",
+          "page": "1188766"
+        },
+        {
+          "name": "PagePopUp",
+          "page": "1188767"
+        },
+        {
+          "name": "PagePrev",
+          "page": "1188768"
+        },
+        {
+          "name": "PageProcessAnalyst",
+          "page": "1188769"
+        },
+        {
+          "name": "PageProcessAnalystPens",
+          "page": "1188770"
+        },
+        {
+          "name": "PagePushLast",
+          "page": "1188771"
+        },
+        {
+          "name": "PageRecall",
+          "page": "1188772"
+        },
+        {
+          "name": "PageRichTextFile",
+          "page": "1188773"
+        },
+        {
+          "name": "PageSelect",
+          "page": "1188774"
+        },
+        {
+          "name": "PageSetInt",
+          "page": "1188775"
+        },
+        {
+          "name": "PageSetStr",
+          "page": "1188776"
+        },
+        {
+          "name": "PageSOE",
+          "page": "1188777"
+        },
+        {
+          "name": "PageSummary",
+          "page": "1188778"
+        },
+        {
+          "name": "PageTask",
+          "page": "1188779"
+        },
+        {
+          "name": "PageTransformCoords",
+          "page": "1188780"
+        },
+        {
+          "name": "PageTrend",
+          "page": "1188781"
+        },
+        {
+          "name": "PageTrendEx",
+          "page": "1188782"
+        }
+      ]
+    },
+    {
+      "category": "Plot Functions",
+      "page": "1188843",
+      "functions": [
+        {
+          "name": "PlotClose",
+          "page": "1188844"
+        },
+        {
+          "name": "PlotDraw",
+          "page": "1188845"
+        },
+        {
+          "name": "PlotGetMarker",
+          "page": "1188846"
+        },
+        {
+          "name": "PlotGrid",
+          "page": "1188847"
+        },
+        {
+          "name": "PlotInfo",
+          "page": "1188848"
+        },
+        {
+          "name": "PlotLine",
+          "page": "1188849"
+        },
+        {
+          "name": "PlotMarker",
+          "page": "1188850"
+        },
+        {
+          "name": "PlotOpen",
+          "page": "1188851"
+        },
+        {
+          "name": "PlotScaleMarker",
+          "page": "1188852"
+        },
+        {
+          "name": "PlotSetMarker",
+          "page": "1188853"
+        },
+        {
+          "name": "PlotText",
+          "page": "1188854"
+        },
+        {
+          "name": "PlotXYLine",
+          "page": "1188855"
+        }
+      ]
+    },
+    {
+      "category": "Process Analyst Functions",
+      "page": "1188877",
+      "functions": [
+        {
+          "name": "ProcessAnalystLoadFile",
+          "page": "1188878"
+        },
+        {
+          "name": "ProcessAnalystPopup",
+          "page": "1188879"
+        },
+        {
+          "name": "ProcessAnalystSelect",
+          "page": "1188880"
+        },
+        {
+          "name": "ProcessAnalystSetPen",
+          "page": "1188881"
+        },
+        {
+          "name": "ProcessAnalystWin",
+          "page": "1188882"
+        }
+      ]
+    },
+    {
+      "category": "Quality Functions",
+      "page": "1189264",
+      "functions": [
+        {
+          "name": "QualityCreate",
+          "page": "1189265"
+        },
+        {
+          "name": "QualityGetPart",
+          "page": "1189266"
+        },
+        {
+          "name": "QualityIsBad",
+          "page": "1189268"
+        },
+        {
+          "name": "QualityIsGood",
+          "page": "1189269"
+        },
+        {
+          "name": "QualityIsUncertain",
+          "page": "1189271"
+        },
+        {
+          "name": "QualitySetPart",
+          "page": "1189272"
+        },
+        {
+          "name": "QualityIsOverrride",
+          "page": "1189270"
+        },
+        {
+          "name": "QualityIsControlInhibit",
+          "page": "1189267"
+        },
+        {
+          "name": "QualityToStr",
+          "page": "1189273"
+        },
+        {
+          "name": "VariableQuality",
+          "page": "1189274"
+        }
+      ]
+    },
+    {
+      "category": "Report Functions",
+      "page": "1189288",
+      "functions": [
+        {
+          "name": "RepGetCluster",
+          "page": "1189289"
+        },
+        {
+          "name": "RepGetControl",
+          "page": "1189290"
+        },
+        {
+          "name": "Report",
+          "page": "1189291"
+        },
+        {
+          "name": "RepSetControl",
+          "page": "1189292"
+        }
+      ]
+    },
+    {
+      "category": "Scheduler Functions",
+      "page": "1189300",
+      "functions": [
+        {
+          "name": "SchdClose",
+          "page": "1189301"
+        },
+        {
+          "name": "SchdConfigClose",
+          "page": "1189302"
+        },
+        {
+          "name": "SchdConfigFirst",
+          "page": "1189303"
+        },
+        {
+          "name": "SchdConfigGetField",
+          "page": "1189304"
+        },
+        {
+          "name": "SchdConfigNext",
+          "page": "1189305"
+        },
+        {
+          "name": "SchdConfigNumRecords",
+          "page": "1189306"
+        },
+        {
+          "name": "SchdConfigOpen",
+          "page": "1189307"
+        },
+        {
+          "name": "SchdConfigPrev",
+          "page": "1189308"
+        },
+        {
+          "name": "SchdFirst",
+          "page": "1189309"
+        },
+        {
+          "name": "SchdGetField",
+          "page": "1189310"
+        },
+        {
+          "name": "SchdNext",
+          "page": "1189311"
+        },
+        {
+          "name": "SchdNumRecords",
+          "page": "1189312"
+        },
+        {
+          "name": "SchdOpen",
+          "page": "1189313"
+        },
+        {
+          "name": "SchdPrev",
+          "page": "1189314"
+        },
+        {
+          "name": "ScheduleItemAdd",
+          "page": "1189337"
+        },
+        {
+          "name": "ScheduleItemDelete",
+          "page": "1189338"
+        },
+        {
+          "name": "ScheduleItemModify",
+          "page": "1189339"
+        },
+        {
+          "name": "ScheduleItemSetRepeat",
+          "page": "1189340"
+        },
+        {
+          "name": "SchdSpecialAdd",
+          "page": "1189315"
+        },
+        {
+          "name": "SchdSpecialClose",
+          "page": "1189316"
+        },
+        {
+          "name": "SchdSpecialDelete",
+          "page": "1190689"
+        },
+        {
+          "name": "SchdSpecialFirst",
+          "page": "1189317"
+        },
+        {
+          "name": "SchdSpecialGetField",
+          "page": "1189318"
+        },
+        {
+          "name": "SchdSpecialItemAdd",
+          "page": "1189319"
+        },
+        {
+          "name": "SchdSpecialItemAddRange",
+          "page": "1189320"
+        },
+        {
+          "name": "SchdSpecialItemClose",
+          "page": "1189321"
+        },
+        {
+          "name": "SchdSpecialItemDelete",
+          "page": "1189322"
+        },
+        {
+          "name": "SchdSpecialItemDeleteRange",
+          "page": "1189323"
+        },
+        {
+          "name": "SchdSpecialItemFirst",
+          "page": "1189324"
+        },
+        {
+          "name": "SchdSpecialItemGetField",
+          "page": "1189325"
+        },
+        {
+          "name": "SchdSpecialItemModify",
+          "page": "1189326"
+        },
+        {
+          "name": "SchdSpecialItemModifyRange",
+          "page": "1189327"
+        },
+        {
+          "name": "SchdSpecialItemNext",
+          "page": "1189328"
+        },
+        {
+          "name": "SchdSpecialItemNumRecords",
+          "page": "1189329"
+        },
+        {
+          "name": "SchdSpecialItemOpen",
+          "page": "1189330"
+        },
+        {
+          "name": "SchdSpecialItemPrev",
+          "page": "1189331"
+        },
+        {
+          "name": "SchdSpecialModify",
+          "page": "1189332"
+        },
+        {
+          "name": "SchdSpecialNext",
+          "page": "1189333"
+        },
+        {
+          "name": "SchdSpecialNumRecords",
+          "page": "1189334"
+        },
+        {
+          "name": "SchdSpecialOpen",
+          "page": "1189335"
+        },
+        {
+          "name": "SchdSpecialPrev",
+          "page": "1189336"
+        }
+      ]
+    },
+    {
+      "category": "Screen Profile Functions",
+      "page": "1192245",
+      "functions": [
+        {
+          "name": "ResetScreenProfile",
+          "page": "1192246"
+        }
+      ]
+    },
+    {
+      "category": "Security Functions",
+      "page": "1192336",
+      "functions": [
+        {
+          "name": "FullName",
+          "page": "1192337"
+        },
+        {
+          "name": "GetLanguage",
+          "page": "1192338"
+        },
+        {
+          "name": "GetPriv",
+          "page": "1192339"
+        },
+        {
+          "name": "Login",
+          "page": "1192340"
+        },
+        {
+          "name": "LoginForm",
+          "page": "1192341"
+        },
+        {
+          "name": "Logout",
+          "page": "1192342"
+        },
+        {
+          "name": "LogoutIdle",
+          "page": "1192343"
+        },
+        {
+          "name": "MultiSignatureForm",
+          "page": "1192344"
+        },
+        {
+          "name": "MultiSignatureTagWrite",
+          "page": "1192345"
+        },
+        {
+          "name": "Name",
+          "page": "1192346"
+        },
+        {
+          "name": "UserCreate",
+          "page": "1192347"
+        },
+        {
+          "name": "UserCreateByRole",
+          "page": "1192348"
+        },
+        {
+          "name": "UserCreateForm",
+          "page": "1192349"
+        },
+        {
+          "name": "UserDelete",
+          "page": "1192350"
+        },
+        {
+          "name": "UserEditForm",
+          "page": "1192351"
+        },
+        {
+          "name": "UserInfo",
+          "page": "1192352"
+        },
+        {
+          "name": "UserLogin",
+          "page": "1192353"
+        },
+        {
+          "name": "UserPassword",
+          "page": "1192354"
+        },
+        {
+          "name": "UserPasswordExpiryDays",
+          "page": "1192355"
+        },
+        {
+          "name": "UserPasswordForm",
+          "page": "1192356"
+        },
+        {
+          "name": "UserSetStr",
+          "page": "1192357"
+        },
+        {
+          "name": "UserUpdateRecord",
+          "page": "1192358"
+        },
+        {
+          "name": "UserVerify",
+          "page": "1192359"
+        },
+        {
+          "name": "VerifyPrivilegeForm",
+          "page": "1192360"
+        },
+        {
+          "name": "VerifyPrivilegeTagWrite",
+          "page": "1192361"
+        },
+        {
+          "name": "WhoAmI",
+          "page": "1192362"
+        }
+      ]
+    },
+    {
+      "category": "Sequence of Events (SOE) Functions",
+      "page": "1192395",
+      "functions": [
+        {
+          "name": "SOEEventAdd",
+          "page": "1192398"
+        },
+        {
+          "name": "SOEArchive",
+          "page": "1192396"
+        },
+        {
+          "name": "SOEMount",
+          "page": "1192399"
+        },
+        {
+          "name": "SOEDismount",
+          "page": "1192397"
+        }
+      ]
+    },
+    {
+      "category": "Server Functions",
+      "page": "1192407",
+      "functions": [
+        {
+          "name": "ServerBrowseClose",
+          "page": "1192408"
+        },
+        {
+          "name": "ServerBrowseFirst",
+          "page": "1192410"
+        },
+        {
+          "name": "ServerBrowseGetField",
+          "page": "1192413"
+        },
+        {
+          "name": "ServerBrowseNext",
+          "page": "1192411"
+        },
+        {
+          "name": "ServerBrowseNumRecords",
+          "page": "1192414"
+        },
+        {
+          "name": "ServerBrowseOpen",
+          "page": "1192409"
+        },
+        {
+          "name": "ServerBrowsePrev",
+          "page": "1192412"
+        },
+        {
+          "name": "ServerGetProperty",
+          "page": "1192415"
+        },
+        {
+          "name": "ServerInfo",
+          "page": "1192416"
+        },
+        {
+          "name": "ServerInfoEx",
+          "page": "1192417"
+        },
+        {
+          "name": "ServerIsOnline",
+          "page": "1192418"
+        },
+        {
+          "name": "ServerReload",
+          "page": "1192419"
+        },
+        {
+          "name": "ServerRestart",
+          "page": "1192420"
+        },
+        {
+          "name": "ServerRPC",
+          "page": "1193662"
+        }
+      ]
+    },
+    {
+      "category": "SPC Functions",
+      "page": "1192534",
+      "functions": [
+        {
+          "name": "SPCAlarms",
+          "page": "1192535"
+        },
+        {
+          "name": "SPCClientInfo",
+          "page": "1192536"
+        },
+        {
+          "name": "SPCGetHistogramTable",
+          "page": "1192537"
+        },
+        {
+          "name": "SPCGetSubgroupTable",
+          "page": "1192538"
+        },
+        {
+          "name": "SPCPlot",
+          "page": "1192539"
+        },
+        {
+          "name": "SPCProcessXRSGet",
+          "page": "1192540"
+        },
+        {
+          "name": "SPCProcessXRSSet",
+          "page": "1192541"
+        },
+        {
+          "name": "SPCSetLimit",
+          "page": "1192542"
+        },
+        {
+          "name": "SPCSpecLimitGet",
+          "page": "1192543"
+        },
+        {
+          "name": "SPCSpecLimitSet",
+          "page": "1192544"
+        },
+        {
+          "name": "SPCSubgroupSizeGet",
+          "page": "1192545"
+        },
+        {
+          "name": "SPCSubgroupSizeSet",
+          "page": "1192546"
+        }
+      ]
+    },
+    {
+      "category": "SQL Functions",
+      "page": "1192456",
+      "functions": [
+        {
+          "name": "ExecuteDTSPkg",
+          "page": "1192457"
+        },
+        {
+          "name": "SQLClose",
+          "page": "1192462"
+        },
+        {
+          "name": "SQLConnect",
+          "page": "1192464"
+        },
+        {
+          "name": "SQLCreate",
+          "page": "1192465"
+        },
+        {
+          "name": "SQLDisconnect",
+          "page": "1192466"
+        },
+        {
+          "name": "SQLDispose",
+          "page": "1192467"
+        },
+        {
+          "name": "SQLInfo",
+          "page": "1192475"
+        },
+        {
+          "name": "SQLOpen",
+          "page": "1192481"
+        },
+        {
+          "name": "SQLBeginTran",
+          "page": "1192459"
+        },
+        {
+          "name": "SQLCommit",
+          "page": "1192463"
+        },
+        {
+          "name": "SQLRollBack",
+          "page": "1192489"
+        },
+        {
+          "name": "SQLAppend",
+          "page": "1192458"
+        },
+        {
+          "name": "SQLCall",
+          "page": "1192460"
+        },
+        {
+          "name": "SQLEnd",
+          "page": "1192468"
+        },
+        {
+          "name": "SQLExec",
+          "page": "1192470"
+        },
+        {
+          "name": "SQLGetRecordset",
+          "page": "1192473"
+        },
+        {
+          "name": "SQLGetScalar",
+          "page": "1192474"
+        },
+        {
+          "name": "SQLSet",
+          "page": "1192491"
+        },
+        {
+          "name": "SQLQueryCreate",
+          "page": "1192487"
+        },
+        {
+          "name": "SQLQueryDispose",
+          "page": "1192488"
+        },
+        {
+          "name": "SQLCancel",
+          "page": "1192461"
+        },
+        {
+          "name": "SQLFieldInfo",
+          "page": "1192471"
+        },
+        {
+          "name": "SQLGetField",
+          "page": "1192472"
+        },
+        {
+          "name": "SQLIsNullField",
+          "page": "1192476"
+        },
+        {
+          "name": "SQLNext",
+          "page": "1192477"
+        },
+        {
+          "name": "SQLNoFields",
+          "page": "1192478"
+        },
+        {
+          "name": "SQLNumChange",
+          "page": "1192479"
+        },
+        {
+          "name": "SQLNumFields",
+          "page": "1192480"
+        },
+        {
+          "name": "SQLPrev",
+          "page": "1192486"
+        },
+        {
+          "name": "SQLRowCount",
+          "page": "1192490"
+        },
+        {
+          "name": "SQLErrMsg",
+          "page": "1192469"
+        },
+        {
+          "name": "SQLTraceOff",
+          "page": "1192492"
+        },
+        {
+          "name": "SQLTraceOn",
+          "page": "1192493"
+        },
+        {
+          "name": "SQLParamsClearAll",
+          "page": "1192482"
+        },
+        {
+          "name": "SQLParamsSetAsInt",
+          "page": "1192483"
+        },
+        {
+          "name": "SQLParamsSetAsReal",
+          "page": "1192484"
+        },
+        {
+          "name": "SQLParamsSetAsString",
+          "page": "1192485"
+        }
+      ]
+    },
+    {
+      "category": "String Functions",
+      "page": "1192562",
+      "functions": [
+        {
+          "name": "CharToStr",
+          "page": "1192563"
+        },
+        {
+          "name": "HexToStr",
+          "page": "1192564"
+        },
+        {
+          "name": "IntToStr",
+          "page": "1192565"
+        },
+        {
+          "name": "PathToStr",
+          "page": "1192566"
+        },
+        {
+          "name": "RealToStr",
+          "page": "1192567"
+        },
+        {
+          "name": "StrCalcWidth",
+          "page": "1192568"
+        },
+        {
+          "name": "StrClean",
+          "page": "1192569"
+        },
+        {
+          "name": "StrEndsWith",
+          "page": "1192570"
+        },
+        {
+          "name": "StrFill",
+          "page": "1192571"
+        },
+        {
+          "name": "StrFormat",
+          "page": "1192572"
+        },
+        {
+          "name": "StrGetChar",
+          "page": "1192573"
+        },
+        {
+          "name": "StrLeft",
+          "page": "1192574"
+        },
+        {
+          "name": "StrLength",
+          "page": "1192575"
+        },
+        {
+          "name": "StrListContainsItem",
+          "page": "1192576"
+        },
+        {
+          "name": "StrLower",
+          "page": "1192577"
+        },
+        {
+          "name": "StrMid",
+          "page": "1192578"
+        },
+        {
+          "name": "StrPad",
+          "page": "1192579"
+        },
+        {
+          "name": "StrReplace",
+          "page": "1192580"
+        },
+        {
+          "name": "StrRight",
+          "page": "1192581"
+        },
+        {
+          "name": "StrSearch",
+          "page": "1192582"
+        },
+        {
+          "name": "StrSetChar",
+          "page": "1192583"
+        },
+        {
+          "name": "StrSplit",
+          "page": "1192584"
+        },
+        {
+          "name": "StrToBool",
+          "page": "1192585"
+        },
+        {
+          "name": "StrToChar",
+          "page": "1192586"
+        },
+        {
+          "name": "StrToDate",
+          "page": "1192587"
+        },
+        {
+          "name": "StrToFmt",
+          "page": "1192588"
+        },
+        {
+          "name": "StrToGrp",
+          "page": "1192589"
+        },
+        {
+          "name": "StrToHex",
+          "page": "1192590"
+        },
+        {
+          "name": "StrToInt",
+          "page": "1192591"
+        },
+        {
+          "name": "StrToLines",
+          "page": "1192592"
+        },
+        {
+          "name": "StrToLocalText",
+          "page": "1192593"
+        },
+        {
+          "name": "StrToPeriod",
+          "page": "1192594"
+        },
+        {
+          "name": "StrToReal",
+          "page": "1192595"
+        },
+        {
+          "name": "StrToTime",
+          "page": "1192596"
+        },
+        {
+          "name": "StrToValue",
+          "page": "1192597"
+        },
+        {
+          "name": "StrTrim",
+          "page": "1192598"
+        },
+        {
+          "name": "StrTruncFont",
+          "page": "1192599"
+        },
+        {
+          "name": "StrTruncFontHnd",
+          "page": "1192600"
+        },
+        {
+          "name": "StrTruncFontTooltip",
+          "page": "1192601"
+        },
+        {
+          "name": "StrUpper",
+          "page": "1192602"
+        },
+        {
+          "name": "StrWord",
+          "page": "1192603"
+        }
+      ]
+    },
+    {
+      "category": "Super Genie Functions",
+      "page": "1192654",
+      "functions": [
+        {
+          "name": "Ass",
+          "page": "1192655"
+        },
+        {
+          "name": "AssChain",
+          "page": "1192656"
+        },
+        {
+          "name": "AssChainPage",
+          "page": "1192657"
+        },
+        {
+          "name": "AssChainPopUp",
+          "page": "1192658"
+        },
+        {
+          "name": "AssChainWin",
+          "page": "1192659"
+        },
+        {
+          "name": "AssChainWinFree",
+          "page": "1192660"
+        },
+        {
+          "name": "AssEquipParameters",
+          "page": "1192661"
+        },
+        {
+          "name": "AssEquipReferences",
+          "page": "1192662"
+        },
+        {
+          "name": "AssGetProperty",
+          "page": "1192663"
+        },
+        {
+          "name": "AssGetScale",
+          "page": "1192664"
+        },
+        {
+          "name": "AssInfo",
+          "page": "1192665"
+        },
+        {
+          "name": "AssInfoEx",
+          "page": "1192666"
+        },
+        {
+          "name": "AssMetadata",
+          "page": "1192667"
+        },
+        {
+          "name": "AssMetadataPage",
+          "page": "1192668"
+        },
+        {
+          "name": "AssMetadataPopUp",
+          "page": "1192669"
+        },
+        {
+          "name": "AssMetadataWin",
+          "page": "1192670"
+        },
+        {
+          "name": "AssPage",
+          "page": "1192671"
+        },
+        {
+          "name": "AssPopUp",
+          "page": "1192672"
+        },
+        {
+          "name": "AssScaleStr",
+          "page": "1192673"
+        },
+        {
+          "name": "AssTag",
+          "page": "1192674"
+        },
+        {
+          "name": "AssTitle",
+          "page": "1192675"
+        },
+        {
+          "name": "AssVarTags",
+          "page": "1192676"
+        },
+        {
+          "name": "AssWin",
+          "page": "1192677"
+        },
+        {
+          "name": "AssWinReplace",
+          "page": "1192678"
+        }
+      ]
+    },
+    {
+      "category": "Table (Array) Functions",
+      "page": "1192707",
+      "functions": [
+        {
+          "name": "TableLookup",
+          "page": "1192708"
+        },
+        {
+          "name": "TableMath",
+          "page": "1192709"
+        },
+        {
+          "name": "TableShift",
+          "page": "1192710"
+        }
+      ]
+    },
+    {
+      "category": "Tag Functions",
+      "page": "1192718",
+      "functions": [
+        {
+          "name": "SubscriptionAddCallback",
+          "page": "1192719"
+        },
+        {
+          "name": "SubscriptionGetAttribute",
+          "page": "1192720"
+        },
+        {
+          "name": "SubscriptionGetInfo",
+          "page": "1192721"
+        },
+        {
+          "name": "SubscriptionGetQuality",
+          "page": "1192722"
+        },
+        {
+          "name": "SubscriptionGetTag",
+          "page": "1192723"
+        },
+        {
+          "name": "SubscriptionGetTimestamp",
+          "page": "1192724"
+        },
+        {
+          "name": "SubscriptionGetValue",
+          "page": "1192725"
+        },
+        {
+          "name": "SubscriptionRemoveCallback",
+          "page": "1192726"
+        },
+        {
+          "name": "TagBrowseClose",
+          "page": "1192727"
+        },
+        {
+          "name": "TagBrowseFirst",
+          "page": "1192728"
+        },
+        {
+          "name": "TagBrowseGetField",
+          "page": "1192729"
+        },
+        {
+          "name": "TagBrowseNext",
+          "page": "1192730"
+        },
+        {
+          "name": "TagBrowseNumRecords",
+          "page": "1192731"
+        },
+        {
+          "name": "TagBrowseOpen",
+          "page": "1192732"
+        },
+        {
+          "name": "TagBrowsePrev",
+          "page": "1192733"
+        },
+        {
+          "name": "TagDebug",
+          "page": "1192734"
+        },
+        {
+          "name": "TagDebugForm",
+          "page": "1192735"
+        },
+        {
+          "name": "TagEventFormat",
+          "page": "1192736"
+        },
+        {
+          "name": "TagEventQueue",
+          "page": "1192737"
+        },
+        {
+          "name": "TagGetProperty",
+          "page": "1192738"
+        },
+        {
+          "name": "TagGetScale",
+          "page": "1192739"
+        },
+        {
+          "name": "TagGetValue",
+          "page": "1192740"
+        },
+        {
+          "name": "TagInfo",
+          "page": "1192741"
+        },
+        {
+          "name": "TagInfoEx",
+          "page": "1192742"
+        },
+        {
+          "name": "TagRamp",
+          "page": "1192743"
+        },
+        {
+          "name": "TagRDBReload",
+          "page": "1192744"
+        },
+        {
+          "name": "TagRead",
+          "page": "1192745"
+        },
+        {
+          "name": "TagReadEx",
+          "page": "1192746"
+        },
+        {
+          "name": "TagResolve",
+          "page": "1192747"
+        },
+        {
+          "name": "TagScaleStr",
+          "page": "1192748"
+        },
+        {
+          "name": "TagSetOverrideBad",
+          "page": "1192749"
+        },
+        {
+          "name": "TagSetOverrideGood",
+          "page": "1192750"
+        },
+        {
+          "name": "TagSetOverrideUncertain",
+          "page": "1192752"
+        },
+        {
+          "name": "TagSetOverrideQuality",
+          "page": "1192751"
+        },
+        {
+          "name": "TagSubscribe",
+          "page": "1192753"
+        },
+        {
+          "name": "TagUnsubscribe",
+          "page": "1192755"
+        },
+        {
+          "name": "TagUnresolve",
+          "page": "1192754"
+        },
+        {
+          "name": "TagWrite",
+          "page": "1192756"
+        },
+        {
+          "name": "TagWriteEventQue",
+          "page": "1192757"
+        },
+        {
+          "name": "TagWriteIntArray",
+          "page": "1192758"
+        },
+        {
+          "name": "TagWriteRealArray",
+          "page": "1192759"
+        }
+      ]
+    },
+    {
+      "category": "Task Functions",
+      "page": "1193638",
+      "functions": [
+        {
+          "name": "CodeSetMode",
+          "page": "1193639"
+        },
+        {
+          "name": "EnterCriticalSection",
+          "page": "1193640"
+        },
+        {
+          "name": "Halt",
+          "page": "1193641"
+        },
+        {
+          "name": "LeaveCriticalSection",
+          "page": "1193642"
+        },
+        {
+          "name": "MsgBrdcst",
+          "page": "1193643"
+        },
+        {
+          "name": "MsgClose",
+          "page": "1193644"
+        },
+        {
+          "name": "MsgGetCurr",
+          "page": "1193645"
+        },
+        {
+          "name": "MsgOpen",
+          "page": "1193646"
+        },
+        {
+          "name": "MsgRead",
+          "page": "1193647"
+        },
+        {
+          "name": "MsgRPC",
+          "page": "1193648"
+        },
+        {
+          "name": "MsgState",
+          "page": "1193649"
+        },
+        {
+          "name": "MsgWrite",
+          "page": "1193650"
+        },
+        {
+          "name": "QueClose",
+          "page": "1193651"
+        },
+        {
+          "name": "QueLength",
+          "page": "1193652"
+        },
+        {
+          "name": "QueOpen",
+          "page": "1193653"
+        },
+        {
+          "name": "QuePeek",
+          "page": "1193654"
+        },
+        {
+          "name": "QueRead",
+          "page": "1193655"
+        },
+        {
+          "name": "QueWrite",
+          "page": "1193656"
+        },
+        {
+          "name": "ReRead",
+          "page": "1193657"
+        },
+        {
+          "name": "SemClose",
+          "page": "1193658"
+        },
+        {
+          "name": "SemOpen",
+          "page": "1193659"
+        },
+        {
+          "name": "SemSignal",
+          "page": "1193660"
+        },
+        {
+          "name": "SemWait",
+          "page": "1193661"
+        },
+        {
+          "name": "ServerRPC",
+          "page": "1193662"
+        },
+        {
+          "name": "Sleep",
+          "page": "1193663"
+        },
+        {
+          "name": "SleepMS",
+          "page": "1193664"
+        },
+        {
+          "name": "TaskCall",
+          "page": "1194741"
+        },
+        {
+          "name": "TaskCluster",
+          "page": "1193665"
+        },
+        {
+          "name": "TaskGetSignal",
+          "page": "1193666"
+        },
+        {
+          "name": "TaskHnd",
+          "page": "1193667"
+        },
+        {
+          "name": "TaskKill",
+          "page": "1193668"
+        },
+        {
+          "name": "TaskNew",
+          "page": "1193669"
+        },
+        {
+          "name": "TaskNew",
+          "page": "1193669"
+        },
+        {
+          "name": "TaskResume",
+          "page": "1193671"
+        },
+        {
+          "name": "TaskSetSignal",
+          "page": "1193672"
+        },
+        {
+          "name": "TaskSuspend",
+          "page": "1193673"
+        }
+      ]
+    },
+    {
+      "category": "Time and Date Functions",
+      "page": "1193715",
+      "functions": [
+        {
+          "name": "Date",
+          "page": "1193716"
+        },
+        {
+          "name": "DateAdd",
+          "page": "1193717"
+        },
+        {
+          "name": "DateDay",
+          "page": "1193718"
+        },
+        {
+          "name": "DateInfo",
+          "page": "1193719"
+        },
+        {
+          "name": "DateMonth",
+          "page": "1193720"
+        },
+        {
+          "name": "DateSub",
+          "page": "1193721"
+        },
+        {
+          "name": "DateWeekDay",
+          "page": "1193722"
+        },
+        {
+          "name": "DateYear",
+          "page": "1193723"
+        },
+        {
+          "name": "OLEDateToTime",
+          "page": "1193724"
+        },
+        {
+          "name": "SysTime",
+          "page": "1193725"
+        },
+        {
+          "name": "SysTimeDelta",
+          "page": "1193726"
+        },
+        {
+          "name": "Time",
+          "page": "1193727"
+        },
+        {
+          "name": "TimeCurrent",
+          "page": "1193728"
+        },
+        {
+          "name": "TimeHour",
+          "page": "1193729"
+        },
+        {
+          "name": "TimeInfo",
+          "page": "1193730"
+        },
+        {
+          "name": "TimeMidNight",
+          "page": "1193731"
+        },
+        {
+          "name": "TimeMin",
+          "page": "1193732"
+        },
+        {
+          "name": "TimeSec",
+          "page": "1193733"
+        },
+        {
+          "name": "TimeSet",
+          "page": "1193734"
+        },
+        {
+          "name": "TimeToOLEDate",
+          "page": "1193735"
+        },
+        {
+          "name": "TimeToStr",
+          "page": "1193736"
+        },
+        {
+          "name": "TimeUTCOffset",
+          "page": "1193737"
+        }
+      ]
+    },
+    {
+      "category": "Timestamp Functions",
+      "page": "1193763",
+      "functions": [
+        {
+          "name": "StrToTimestamp",
+          "page": "1193764"
+        },
+        {
+          "name": "TimestampAdd",
+          "page": "1193766"
+        },
+        {
+          "name": "TimestampCreate",
+          "page": "1193768"
+        },
+        {
+          "name": "TimestampToStr",
+          "page": "1193773"
+        },
+        {
+          "name": "TimestampDifference",
+          "page": "1193769"
+        },
+        {
+          "name": "TimestampCurrent",
+          "page": "1193767"
+        },
+        {
+          "name": "TimestampFormat",
+          "page": "1193770"
+        },
+        {
+          "name": "TimestampGetPart",
+          "page": "1193771"
+        },
+        {
+          "name": "TimeIntToTimestamp",
+          "page": "1193765"
+        },
+        {
+          "name": "TimestampSub",
+          "page": "1193772"
+        },
+        {
+          "name": "TimestampToTimeInt",
+          "page": "1193774"
+        },
+        {
+          "name": "VariableTimestamp",
+          "page": "1193775"
+        }
+      ]
+    },
+    {
+      "category": "Trend Functions",
+      "page": "1193791",
+      "functions": [
+        {
+          "name": "TrnAddHistory",
+          "page": "1193807"
+        },
+        {
+          "name": "TrnBrowseClose",
+          "page": "1193808"
+        },
+        {
+          "name": "TrnBrowseFirst",
+          "page": "1193809"
+        },
+        {
+          "name": "TrnBrowseGetField",
+          "page": "1193810"
+        },
+        {
+          "name": "TrnBrowseNext",
+          "page": "1193811"
+        },
+        {
+          "name": "TrnBrowseNumRecords",
+          "page": "1193812"
+        },
+        {
+          "name": "TrnBrowseOpen",
+          "page": "1193813"
+        },
+        {
+          "name": "TrnBrowsePrev",
+          "page": "1193814"
+        },
+        {
+          "name": "TrnClientInfo",
+          "page": "1193815"
+        },
+        {
+          "name": "TrnComparePlot",
+          "page": "1193816"
+        },
+        {
+          "name": "TrnDelete",
+          "page": "1193817"
+        },
+        {
+          "name": "TrnDelHistory",
+          "page": "1193818"
+        },
+        {
+          "name": "TrnEcho",
+          "page": "1193819"
+        },
+        {
+          "name": "TrnEventGetTable",
+          "page": "1193820"
+        },
+        {
+          "name": "TrnEventGetTableMS",
+          "page": "1193821"
+        },
+        {
+          "name": "TrnEventSetTable",
+          "page": "1193822"
+        },
+        {
+          "name": "TrnEventSetTableMS",
+          "page": "1193823"
+        },
+        {
+          "name": "TrnExportClip",
+          "page": "1193824"
+        },
+        {
+          "name": "TrnExportCSV",
+          "page": "1193825"
+        },
+        {
+          "name": "TrnExportDBF",
+          "page": "1193826"
+        },
+        {
+          "name": "TrnExportDDE",
+          "page": "1193827"
+        },
+        {
+          "name": "TrnFlush",
+          "page": "1193828"
+        },
+        {
+          "name": "TrnGetBufEvent",
+          "page": "1193829"
+        },
+        {
+          "name": "TrnGetBufTime",
+          "page": "1193830"
+        },
+        {
+          "name": "TrnGetBufMSTime",
+          "page": "1193791"
+        },
+        {
+          "name": "TrnGetBufValue",
+          "page": "1193831"
+        },
+        {
+          "name": "TrnGetCluster",
+          "page": "1193832"
+        },
+        {
+          "name": "TrnGetCursorEvent",
+          "page": "1193833"
+        },
+        {
+          "name": "TrnGetCursorMSTime",
+          "page": "1193834"
+        },
+        {
+          "name": "TrnGetCursorPos",
+          "page": "1193835"
+        },
+        {
+          "name": "TrnGetCursorTime",
+          "page": "1193836"
+        },
+        {
+          "name": "TrnGetCursorValue",
+          "page": "1193837"
+        },
+        {
+          "name": "TrnGetCursorValueStr",
+          "page": "1193838"
+        },
+        {
+          "name": "TrnGetDefScale",
+          "page": "1193839"
+        },
+        {
+          "name": "TrnGetDisplayMode",
+          "page": "1193840"
+        },
+        {
+          "name": "TrnGetEvent",
+          "page": "1193841"
+        },
+        {
+          "name": "TrnGetFormat",
+          "page": "1193842"
+        },
+        {
+          "name": "TrnGetGatedValue",
+          "page": "1193843"
+        },
+        {
+          "name": "TrnGetInvalidValue",
+          "page": "1193844"
+        },
+        {
+          "name": "TrnGetMode",
+          "page": "1193845"
+        },
+        {
+          "name": "TrnGetMSTime",
+          "page": "1193846"
+        },
+        {
+          "name": "TrnGetPen",
+          "page": "1193847"
+        },
+        {
+          "name": "TrnGetPenComment",
+          "page": "1193848"
+        },
+        {
+          "name": "TrnGetPenFocus",
+          "page": "1193849"
+        },
+        {
+          "name": "TrnGetPenNo",
+          "page": "1193850"
+        },
+        {
+          "name": "TrnGetPeriod",
+          "page": "1193851"
+        },
+        {
+          "name": "TrnGetScale",
+          "page": "1193852"
+        },
+        {
+          "name": "TrnGetScaleStr",
+          "page": "1193853"
+        },
+        {
+          "name": "TrnGetSpan",
+          "page": "1193854"
+        },
+        {
+          "name": "TrnGetTable",
+          "page": "1193855"
+        },
+        {
+          "name": "TrnGetTime",
+          "page": "1193856"
+        },
+        {
+          "name": "TrnGetUnits",
+          "page": "1193857"
+        },
+        {
+          "name": "TrnInfo",
+          "page": "1193858"
+        },
+        {
+          "name": "TrnIsValidValue",
+          "page": "1193859"
+        },
+        {
+          "name": "TrnNew",
+          "page": "1193860"
+        },
+        {
+          "name": "TrnPlot",
+          "page": "1193861"
+        },
+        {
+          "name": "TrnPrint",
+          "page": "1193862"
+        },
+        {
+          "name": "TrnSamplesConfigured",
+          "page": "1193863"
+        },
+        {
+          "name": "TrnScroll",
+          "page": "1193864"
+        },
+        {
+          "name": "TrnSelect",
+          "page": "1193865"
+        },
+        {
+          "name": "TrnSetCursor",
+          "page": "1193866"
+        },
+        {
+          "name": "TrnSetCursorPos",
+          "page": "1193867"
+        },
+        {
+          "name": "TrnSetDisplayMode",
+          "page": "1193868"
+        },
+        {
+          "name": "TrnSetEvent",
+          "page": "1193869"
+        },
+        {
+          "name": "TrnSetPen",
+          "page": "1193870"
+        },
+        {
+          "name": "TrnSetPenFocus",
+          "page": "1193871"
+        },
+        {
+          "name": "TrnSetPeriod",
+          "page": "1193872"
+        },
+        {
+          "name": "TrnSetScale",
+          "page": "1193873"
+        },
+        {
+          "name": "TrnSetSpan",
+          "page": "1193874"
+        },
+        {
+          "name": "TrnSetTable",
+          "page": "1193875"
+        },
+        {
+          "name": "TrnSetTime",
+          "page": "1193876"
+        },
+        {
+          "name": "TrendDspCursorComment",
+          "page": "1193792"
+        },
+        {
+          "name": "TrendDspCursorScale",
+          "page": "1193793"
+        },
+        {
+          "name": "TrendDspCursorTag",
+          "page": "1193794"
+        },
+        {
+          "name": "TrendDspCursorTime",
+          "page": "1193795"
+        },
+        {
+          "name": "TrendDspCursorValue",
+          "page": "1193796"
+        },
+        {
+          "name": "TrendGetAn",
+          "page": "1193797"
+        },
+        {
+          "name": "TrendPopUp",
+          "page": "1193798"
+        },
+        {
+          "name": "TrendRun",
+          "page": "1193799"
+        },
+        {
+          "name": "TrendSetDate",
+          "page": "1193800"
+        },
+        {
+          "name": "TrendSetScale",
+          "page": "1193801"
+        },
+        {
+          "name": "TrendSetSpan",
+          "page": "1193802"
+        },
+        {
+          "name": "TrendSetTime",
+          "page": "1193803"
+        },
+        {
+          "name": "TrendSetTimebase",
+          "page": "1193804"
+        },
+        {
+          "name": "TrendWin",
+          "page": "1193805"
+        },
+        {
+          "name": "TrendZoom",
+          "page": "1193806"
+        }
+      ]
+    },
+    {
+      "category": "Window Functions",
+      "page": "1193971",
+      "functions": [
+        {
+          "name": "GetWinTitle",
+          "page": "1193972"
+        },
+        {
+          "name": "HtmlHelp",
+          "page": "1305325"
+        },
+        {
+          "name": "MultiMonitorStart",
+          "page": "1193973"
+        },
+        {
+          "name": "WinCopy",
+          "page": "1193974"
+        },
+        {
+          "name": "WinFile",
+          "page": "1193975"
+        },
+        {
+          "name": "WinFree",
+          "page": "1193977"
+        },
+        {
+          "name": "WinFreeEx",
+          "page": "1193978"
+        },
+        {
+          "name": "WinGetClicked",
+          "page": "1193979"
+        },
+        {
+          "name": "WinGetFirstChild",
+          "page": "1193976"
+        },
+        {
+          "name": "WinGetFocus",
+          "page": "1193980"
+        },
+        {
+          "name": "WinGetName",
+          "page": "1193981"
+        },
+        {
+          "name": "WinGetNextChild",
+          "page": "1193982"
+        },
+        {
+          "name": "WinGetParent",
+          "page": "1193983"
+        },
+        {
+          "name": "WinGetWndHnd",
+          "page": "1193984"
+        },
+        {
+          "name": "WinGoto",
+          "page": "1193985"
+        },
+        {
+          "name": "WinMode",
+          "page": "1193986"
+        },
+        {
+          "name": "WinMove",
+          "page": "1193987"
+        },
+        {
+          "name": "WinNew",
+          "page": "1193988"
+        },
+        {
+          "name": "WinNewAt",
+          "page": "1193989"
+        },
+        {
+          "name": "WinNewPinAt",
+          "page": "1193990"
+        },
+        {
+          "name": "WinNext",
+          "page": "1193991"
+        },
+        {
+          "name": "WinNumber",
+          "page": "1193992"
+        },
+        {
+          "name": "WinPos",
+          "page": "1193993"
+        },
+        {
+          "name": "WinPrev",
+          "page": "1193994"
+        },
+        {
+          "name": "WinPrint",
+          "page": "1193995"
+        },
+        {
+          "name": "WinPrintFile",
+          "page": "1193996"
+        },
+        {
+          "name": "WinSelect",
+          "page": "1193997"
+        },
+        {
+          "name": "WinSetName",
+          "page": "1193998"
+        },
+        {
+          "name": "WinSize",
+          "page": "1193999"
+        },
+        {
+          "name": "WinStyle",
+          "page": "1194000"
+        },
+        {
+          "name": "WinTitle",
+          "page": "1194001"
+        },
+        {
+          "name": "WndFind",
+          "page": "1194002"
+        },
+        {
+          "name": "WndGetFileProfile",
+          "page": "1194003"
+        },
+        {
+          "name": "WndInfo",
+          "page": "1194005"
+        },
+        {
+          "name": "WndMonitorInfo",
+          "page": "1194006"
+        },
+        {
+          "name": "WndMonitorInfoEx",
+          "page": "1194007"
+        },
+        {
+          "name": "WndPutFileProfile",
+          "page": "1194008"
+        },
+        {
+          "name": "WndShow",
+          "page": "1194009"
+        }
+      ]
+    },
+    {
+      "category": "XML Functions",
+      "page": "1194054",
+      "functions": [
+        {
+          "name": "XMLClose",
+          "page": "1194055"
+        },
+        {
+          "name": "XMLCreate",
+          "page": "1194056"
+        },
+        {
+          "name": "XMLGetAttribute",
+          "page": "1194057"
+        },
+        {
+          "name": "XMLGetAttributeCount",
+          "page": "1194058"
+        },
+        {
+          "name": "XMLGetAttributeName",
+          "page": "1194059"
+        },
+        {
+          "name": "XMLGetAttributeValue",
+          "page": "1194060"
+        },
+        {
+          "name": "XMLGetChild",
+          "page": "1194061"
+        },
+        {
+          "name": "XMLGetChildCount",
+          "page": "1194062"
+        },
+        {
+          "name": "XMLGetParent",
+          "page": "1194063"
+        },
+        {
+          "name": "XMLGetRoot",
+          "page": "1194064"
+        },
+        {
+          "name": "XMLNodeAddChild",
+          "page": "1194065"
+        },
+        {
+          "name": "XMLNodeFind",
+          "page": "1194066"
+        },
+        {
+          "name": "XMLNodeGetName",
+          "page": "1194067"
+        },
+        {
+          "name": "XMLNodeGetValue",
+          "page": "1194068"
+        },
+        {
+          "name": "XMLNodeRemove",
+          "page": "1194069"
+        },
+        {
+          "name": "XMLNodeSetValue",
+          "page": "1194070"
+        },
+        {
+          "name": "XMLOpen",
+          "page": "1194071"
+        },
+        {
+          "name": "XMLSave",
+          "page": "1194072"
+        },
+        {
+          "name": "XMLSetAttribute",
+          "page": "1194073"
+        }
+      ]
+    }
+  ]
+}

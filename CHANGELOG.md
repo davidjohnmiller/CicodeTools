@@ -1,0 +1,39 @@
+# Changelog
+
+## Unreleased
+
+## 0.3.0 - 2026-11-06
+
+- Added project-specific symbol resolution from `MASTER.DBF` and nested
+  `include.DBF` relationships, including refreshes when project metadata
+  changes.
+- Scoped navigation, completion, references, rename, function help, semantic
+  classification, and cross-file diagnostics to the current project and its
+  included projects. Workspace-symbol search remains workspace-wide.
+- Added workspace-wide diagnostics, including conservative cross-file function
+  argument-count checks and refreshes for indexed file changes.
+- Added a safe quick fix for a sole trailing opening delimiter.
+- Added LSP document formatting and routed the VS Code formatter through the
+  language server; `cicode-fmt` remains available on the command line.
+- Made formatting more opinionated by normalizing recognized keywords and
+  built-in types to uppercase and separating top-level functions.
+
+## 0.2.0
+
+- Added workspace-aware safe rename and a validated unmatched-delimiter quick
+  fix.
+- Improved completion ranking and added conservative project and standard
+  function call snippets.
+- Added hover and signature help for supported project-defined functions.
+- Added semantic highlighting for supported Cicode lexical and symbol
+  categories.
+- Improved workspace indexing freshness, parser tolerance, and selected
+  diagnostics.
+- Documented supported features, boundaries, configuration, troubleshooting,
+  and release smoke testing.
+
+## 0.1.0
+
+- Initial Cicode formatter and VS Code language-server integration.
+- Added project symbols, navigation, completion, offline standard-function
+  help, and structural diagnostics.
