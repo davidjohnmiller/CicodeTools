@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Added LSP call hierarchy for prepared function declarations, incoming callers,
+  and outgoing callee groups based on parsed project source references. Call
+  results are scoped to the current project's visible include closure and
+  respect file-local `PRIVATE` functions.
+
 ## 0.3.0 - 2026-11-06
 
 - Added project-specific symbol resolution from `MASTER.DBF` and nested
