@@ -1,4 +1,6 @@
-/samples/**
+samples/**
+editors/vscode/node_modules/**
+editors/vscode/out/**
 plan.md
 *.exe
 *.vsix
