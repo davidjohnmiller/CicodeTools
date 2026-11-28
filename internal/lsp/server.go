@@ -12,7 +12,7 @@ import (
 	"strings"
 	"sync"
 
-	"cicodetools/internal/cicode"
+	"github.com/davidjohnmiller/CicodeTools/internal/cicode"
 
 	"github.com/tliron/glsp"
 	protocol "github.com/tliron/glsp/protocol_3_16"
@@ -1002,6 +1002,12 @@ func (s *Server) publishWorkspaceDiagnostics(ctx *glsp.Context) {
 func (s *Server) diagnosticsForDocument(document *sourceDocument) []cicode.Diagnostic {
 	var projectFunctions []cicode.FunctionDeclaration
 	knownNames := StandardFunctionNames()
+	standardParameterTypes := make(map[string][]string)
+	for name := range knownNames {
+		if parameterTypes, ok := StandardFunctionParameterTypes(name); ok {
+			standardParameterTypes[name] = parameterTypes
+		}
+	}
 	if s.isWorkspaceDocument(document) {
 		for _, candidate := range s.projectDocuments(document.uri) {
 			if candidate.uri != document.uri && s.isWorkspaceDocument(candidate) {
@@ -1017,12 +1023,13 @@ func (s *Server) diagnosticsForDocument(document *sourceDocument) []cicode.Diagn
 	typeChecking := s.typeChecking
 	s.mu.RUnlock()
 	return cicode.ValidateWithOptions(document.text, cicode.ValidationOptions{
-		ProjectFunctions:  projectFunctions,
-		ObsoleteFunctions: ObsoleteStandardFunctions(),
-		KnownNames:        knownNames,
-		UnusedVariables:   true,
-		UndeclaredNames:   undeclaredNames,
-		TypeChecking:      typeChecking,
+		ProjectFunctions:               projectFunctions,
+		ObsoleteFunctions:              ObsoleteStandardFunctions(),
+		StandardFunctionParameterTypes: standardParameterTypes,
+		KnownNames:                     knownNames,
+		UnusedVariables:                true,
+		UndeclaredNames:                undeclaredNames,
+		TypeChecking:                   typeChecking,
 	})
 }
 

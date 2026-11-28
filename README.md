@@ -75,7 +75,7 @@ conservative identifier diagnostics for names not resolved to source declaration
 standard functions, or visible project DBF metadata. Dotted chains are treated as
 metadata/property paths and are not split into independent undeclared names.
 `-types` enables conservative assignment-type warnings for clear mismatches such as
-string literals assigned to numeric variables.
+string literals assigned to numeric variables, plus typed project/standard call arguments.
 `-style` enables optional
 warnings for mixed indentation, overlong lines, keyword case, and nesting
 depth; use `-max-line-length` and `-max-nesting-depth` to adjust their limits.

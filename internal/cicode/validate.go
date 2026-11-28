@@ -22,16 +22,17 @@ const (
 )
 
 type ValidationOptions struct {
-	ProjectFunctions  []FunctionDeclaration
-	ObsoleteFunctions map[string]string
-	KnownNames        map[string]struct{}
-	UnusedVariables   bool
-	UndeclaredNames   bool
-	TypeChecking      bool
-	StrictTypes       bool
-	StyleChecks       bool
-	MaxLineLength     int
-	MaxNestingDepth   int
+	ProjectFunctions               []FunctionDeclaration
+	ObsoleteFunctions              map[string]string
+	StandardFunctionParameterTypes map[string][]string
+	KnownNames                     map[string]struct{}
+	UnusedVariables                bool
+	UndeclaredNames                bool
+	TypeChecking                   bool
+	StrictTypes                    bool
+	StyleChecks                    bool
+	MaxLineLength                  int
+	MaxNestingDepth                int
 }
 
 type syntaxToken = token
@@ -268,6 +269,19 @@ func validateFunctionCalls(document Document, tokens []token, options Validation
 		argumentCount, complete := callArgumentCount(tokens, index+1)
 		if !complete {
 			continue
+		}
+		if options.TypeChecking {
+			arguments, splitComplete := callArgumentTypes(tokens, index+1)
+			if splitComplete {
+				if len(functions) == 1 && functions[0].Complete &&
+					len(functions[0].ParameterTypes) == functions[0].Parameters {
+					appendCallTypeDiagnostics(&diagnostics, document, arguments, functions[0].ParameterTypes, functions[0].Name)
+				} else if len(functions) == 0 {
+					if parameterTypes := options.StandardFunctionParameterTypes[name]; len(parameterTypes) > 0 {
+						appendCallTypeDiagnostics(&diagnostics, document, arguments, parameterTypes, item.text)
+					}
+				}
+			}
 		}
 		if len(functions) == 0 {
 			if obsoleteMessage, obsolete := options.ObsoleteFunctions[name]; obsolete {
@@ -723,6 +737,70 @@ func validateStyle(source string, options ValidationOptions) []Diagnostic {
 		lineStart = lineEnd + 1
 	}
 	return diagnostics
+}
+
+func callArgumentTypes(tokens []token, openIndex int) ([][]token, bool) {
+	arguments := make([][]token, 0)
+	current := make([]token, 0)
+	depth := 1
+	for index := openIndex + 1; index < len(tokens); index++ {
+		item := tokens[index]
+		if item.kind != tokenString {
+			switch item.text {
+			case "(", "[", "{":
+				depth++
+			case ")", "]", "}":
+				if item.text == ")" && depth == 1 {
+					if len(current) > 0 {
+						arguments = append(arguments, current)
+					}
+					return arguments, true
+				}
+				depth--
+			case ",":
+				if depth == 1 {
+					if len(current) == 0 {
+						return nil, false
+					}
+					arguments = append(arguments, current)
+					current = make([]token, 0)
+					continue
+				}
+			}
+		}
+		if index > openIndex {
+			current = append(current, item)
+		}
+	}
+	return nil, false
+}
+
+func appendCallTypeDiagnostics(diagnostics *[]Diagnostic, document Document, arguments [][]token, parameterTypes []string, functionName string) {
+	functionTypes := make(map[string][]string)
+	for _, function := range document.Functions {
+		if function.Type != "" {
+			functionTypes[toUpperASCII(function.Name)] = append(functionTypes[toUpperASCII(function.Name)], toUpperASCII(function.Type))
+		}
+	}
+	for index, argument := range arguments {
+		if index >= len(parameterTypes) {
+			break
+		}
+		rightType, known := inferExpressionType(argument, document, functionTypes)
+		if !known || !assignmentTypeMismatch(toUpperASCII(parameterTypes[index]), rightType) {
+			continue
+		}
+		span := Span{}
+		if len(argument) > 0 {
+			span = argument[0].span
+		}
+		*diagnostics = append(*diagnostics, Diagnostic{
+			Message:  "argument " + fmt.Sprintf("%d", index+1) + " to " + functionName + " has incompatible " + rightType + " type for " + toUpperASCII(parameterTypes[index]),
+			Span:     span,
+			Code:     "cicode.type.argument",
+			Severity: DiagnosticWarning,
+		})
+	}
 }
 
 func callArgumentCount(tokens []token, openIndex int) (int, bool) {

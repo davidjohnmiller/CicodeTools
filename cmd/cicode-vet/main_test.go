@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"cicodetools/internal/cicode"
+	"github.com/davidjohnmiller/CicodeTools/internal/cicode"
 )
 
 type testDBFColumn struct {
@@ -108,6 +108,27 @@ END`
 	}
 	if stderr.Len() != 0 {
 		t.Fatalf("unexpected stderr: %q", stderr.String())
+	}
+}
+
+func TestRunOptionalProjectCallArgumentTypeCheck(t *testing.T) {
+	directory := t.TempDir()
+	library := filepath.Join(directory, "Library.ci")
+	caller := filepath.Join(directory, "Caller.ci")
+	if err := os.WriteFile(library, []byte("FUNCTION Configure(STRING name, INT count)\nEND\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(caller, []byte("FUNCTION Main()\nConfigure(42, \"four\");\nEND\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	var stdout, stderr bytes.Buffer
+	status := runWithOptions([]string{directory}, &stdout, &stderr, cicode.ValidationOptions{TypeChecking: true})
+	if status == 0 {
+		t.Fatal("runWithOptions() returned success for incompatible call arguments")
+	}
+	if !strings.Contains(stdout.String(), "argument 1 to Configure has incompatible NUMBER type for STRING") ||
+		!strings.Contains(stdout.String(), "argument 2 to Configure has incompatible STRING type for INT") {
+		t.Fatalf("missing call argument type diagnostics: %q", stdout.String())
 	}
 }
 

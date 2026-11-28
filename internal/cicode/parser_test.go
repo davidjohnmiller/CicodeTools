@@ -22,6 +22,11 @@ func TestParseRetainsDeclarationAndFunctionTypes(t *testing.T) {
 	if len(document.Functions) != 1 || document.Functions[0].Type != "STRING" {
 		t.Fatalf("function return type was not retained: %#v", document.Functions)
 	}
+	if len(document.Functions[0].ParameterTypes) != 2 ||
+		document.Functions[0].ParameterTypes[0] != "OBJECT" ||
+		document.Functions[0].ParameterTypes[1] != "INT" {
+		t.Fatalf("function parameter types were not retained: %#v", document.Functions[0].ParameterTypes)
+	}
 }
 
 func TestParseDeclarationsAndReferences(t *testing.T) {

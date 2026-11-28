@@ -12,8 +12,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"cicodetools/internal/cicode"
-	"cicodetools/internal/lsp"
+	"github.com/davidjohnmiller/CicodeTools/internal/cicode"
+	"github.com/davidjohnmiller/CicodeTools/internal/lsp"
 )
 
 type sourceFile struct {
@@ -85,6 +85,14 @@ func runWithOptions(paths []string, stdout, stderr io.Writer, options cicode.Val
 		fileOptions := options
 		fileOptions.ProjectFunctions = projectFunctions
 		fileOptions.ObsoleteFunctions = lsp.ObsoleteStandardFunctions()
+		if options.TypeChecking {
+			fileOptions.StandardFunctionParameterTypes = make(map[string][]string)
+			for name := range lsp.StandardFunctionNames() {
+				if parameterTypes, ok := lsp.StandardFunctionParameterTypes(name); ok {
+					fileOptions.StandardFunctionParameterTypes[name] = parameterTypes
+				}
+			}
+		}
 		if options.UndeclaredNames {
 			fileOptions.KnownNames = lsp.StandardFunctionNames()
 			for name := range server.ProjectSymbols(file.path) {

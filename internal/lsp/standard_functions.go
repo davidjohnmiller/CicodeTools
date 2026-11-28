@@ -64,6 +64,70 @@ func StandardFunctionNames() map[string]struct{} {
 	return names
 }
 
+// StandardFunctionParameterTypes returns typed parameter positions parsed from documented signatures.
+func StandardFunctionParameterTypes(name string) ([]string, bool) {
+	function, ok := cicodeFunctionDetailsByName[strings.ToUpper(name)]
+	if !ok {
+		return nil, false
+	}
+	open := strings.Index(function.Signature, "(")
+	close := strings.LastIndex(function.Signature, ")")
+	if open < 0 || close <= open {
+		return nil, false
+	}
+	body := function.Signature[open+1 : close]
+	depth := 0
+	start := 0
+	parameters := make([]string, 0)
+	for index := 0; index <= len(body); index++ {
+		atEnd := index == len(body)
+		if !atEnd {
+			switch body[index] {
+			case '[', '(':
+				depth++
+			case ']', ')':
+				depth--
+			case ',':
+				if depth == 0 {
+					segment := strings.TrimSpace(body[start:index])
+					if parameterType, ok := documentedParameterType(segment); ok {
+						parameters = append(parameters, parameterType)
+					} else {
+						return nil, false
+					}
+					start = index + 1
+				}
+			}
+		} else {
+			segment := strings.TrimSpace(body[start:])
+			if segment != "" {
+				if parameterType, ok := documentedParameterType(segment); ok {
+					parameters = append(parameters, parameterType)
+				} else {
+					return nil, false
+				}
+			}
+		}
+	}
+	return parameters, len(parameters) > 0
+}
+
+func documentedParameterType(segment string) (string, bool) {
+	segment = strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(segment), "["))
+	segment = strings.TrimSpace(strings.TrimSuffix(segment, "]"))
+	fields := strings.Fields(segment)
+	if len(fields) == 0 {
+		return "", false
+	}
+	switch strings.ToUpper(fields[0]) {
+	case "BOOL", "INT", "LONG", "OBJECT", "QUALITY", "REAL", "STRING", "TIME",
+		"TIMESTAMP", "UINT", "ULONG", "VAR", "WORD":
+		return strings.ToUpper(fields[0]), true
+	default:
+		return "", false
+	}
+}
+
 // ObsoleteStandardFunctions returns the offline metadata for obsolete built-ins.
 func ObsoleteStandardFunctions() map[string]string {
 	functions := make(map[string]string, len(obsoleteCicodeFunctionDetails))

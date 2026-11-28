@@ -46,6 +46,7 @@ type FunctionDeclaration struct {
 	Parameters         int
 	RequiredParameters int
 	ParameterLabels    []string
+	ParameterTypes     []string
 	HasParameterList   bool
 	Complete           bool
 	Private            bool
@@ -276,7 +277,41 @@ func appendFunctionParameter(tokens []token, function *FunctionDeclaration, requ
 	} else {
 		function.ParameterLabels = nil
 	}
+	if len(function.ParameterTypes) == function.Parameters-1 {
+		if parameterType, ok := functionParameterType(tokens); ok {
+			function.ParameterTypes = append(function.ParameterTypes, parameterType)
+		} else {
+			function.ParameterTypes = nil
+		}
+	}
 	return true
+}
+
+func functionParameterType(tokens []token) (string, bool) {
+	end := len(tokens)
+	depth := 0
+	for index, item := range tokens {
+		switch item.text {
+		case "(", "[":
+			depth++
+		case ")", "]":
+			if depth > 0 {
+				depth--
+			}
+		case "=", ":=":
+			if depth == 0 {
+				end = index
+			}
+		}
+		if end != len(tokens) {
+			break
+		}
+	}
+	declaration := tokens[:end]
+	if len(declaration) < 1 || !declaration[0].ident || !isTypeName(toUpperASCII(declaration[0].text)) {
+		return "", false
+	}
+	return toUpperASCII(declaration[0].text), true
 }
 
 func functionParameterLabel(tokens []token) (string, bool) {

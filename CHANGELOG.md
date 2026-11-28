@@ -4,7 +4,8 @@
 
 - Added opt-in assignment-type checking for clearly incompatible Cicode
   declarations and literal assignments through `cicode-vet -types` and
-  `cicode.diagnostics.typeChecking`.
+  `cicode.diagnostics.typeChecking`, including project and typed standard-function
+  call arguments.
 - Added opt-in undeclared-name diagnostics for Cicode source in `cicode-vet`
   (`-undeclared`) and the VS Code language server
   (`cicode.diagnostics.undeclaredNames`). Resolution includes source
