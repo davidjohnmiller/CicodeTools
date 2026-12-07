@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- Added opt-in assignment-type checking for clearly incompatible Cicode
+  declarations and literal assignments through `cicode-vet -types` and
+  `cicode.diagnostics.typeChecking`, including project and typed standard-function
+  call arguments.
+- Added opt-in undeclared-name diagnostics for Cicode source in `cicode-vet`
+  (`-undeclared`) and the VS Code language server
+  (`cicode.diagnostics.undeclaredNames`). Resolution includes source
+  declarations, standard functions, and visible project DBF metadata while
+  preserving dotted equipment/tag chains.
+- Added LSP call hierarchy for prepared function declarations, incoming callers,
+  and outgoing callee groups based on parsed project source references. Call
+  results are scoped to the current project's visible include closure and
+  respect file-local `PRIVATE` functions.
+
 ## 0.3.0 - 2026-11-06
 
 - Added project-specific symbol resolution from `MASTER.DBF` and nested

@@ -4,10 +4,7 @@ CicodeTools provides Cicode language support and command-line tooling for Plant 
 
 It includes:
 
-- **cicode-lsp**: completion, hover, signature help, navigation, diagnostics, formatting, rename, and workspace symbols for editors that support the Language Server Protocol
-- **cicode-fmt**: a command-line Cicode formatter
-- **cicode-vet**: structural and cross-file checks for Cicode source
-- **Cicode Tools for VS Code**: a ready-to-use VS Code extension
+**cicode-lsp** is a Go-based language server that uses the Language Server Protocol over standard input/output and currently provides document and workspace symbols, document highlights, go-to-definition, find-references, call hierarchy, safe rename, workspace-wide diagnostics, validated delimiter quick fixes, LSP document formatting, context-ranked completion with verified function-call snippets, hover and signature help for project-defined and documented standard functions, function-reference CodeLens, and folding ranges. The VS Code extension adds parameter-name inlay hints and commands for function documentation skeletons and standard-function help. Workspace symbol search lets VS Code find project-level Cicode functions, variables, and labels with **Go to Symbol in Workspace** (`Ctrl+T`).
 
 ## Quick start
 
@@ -159,9 +156,30 @@ Examples:
 ```powershell
 go run ./cmd/cicode-vet -unmatched samples
 go run ./cmd/cicode-vet -style -strict-types path\to\project
+go run ./cmd/cicode-vet -undeclared path\to\project
+go run ./cmd/cicode-vet -types path\to\project
 ```
 
-`-unmatched` is exploratory: a name may be supplied by a library or runtime system that is not present in the indexed source or project DBFs.
+Directory scans skip hidden directories, `bin`, and `obj`, matching workspace
+indexing behavior. The optional `-unmatched` mode lists references without a
+matching parsed declaration, grouped by name with occurrence counts and the
+first location. It excludes documented standard functions and symbols found
+in the current project's visible DBF metadata, including variables, labels,
+equipment names, and equipment items. It remains an exploratory diagnostic,
+not a validation failure; unmatched names may still be supplied by libraries
+or runtime systems outside the indexed source and project metadata.
+Unused local-variable warnings are enabled by default. `-undeclared` enables
+conservative identifier diagnostics for names not resolved to source declarations,
+standard functions, or visible project DBF metadata. Dotted chains are treated as
+metadata/property paths and are not split into independent undeclared names.
+`-types` enables conservative assignment-type warnings for clear mismatches such as
+string literals assigned to numeric variables, plus typed project/standard call arguments.
+`-style` enables optional
+warnings for mixed indentation, overlong lines, keyword case, and nesting
+depth; use `-max-line-length` and `-max-nesting-depth` to adjust their limits.
+`-strict-types` opts into heuristic warnings for unrecognized declaration
+types, which may include project-specific types. The LSP does not enable these
+heuristic/style checks or undeclared-name analysis by default.
 
 ## Build and test
 
@@ -205,36 +223,4 @@ The VSIX contains the extension client but not the Go executables. Build and dis
 
 CicodeTools uses an intentionally tolerant, navigation-focused parser rather than a complete Cicode grammar or compiler.
 
-- It does not cover every Cicode statement and expression.
-- Diagnostics, rename, quick fixes, and call checks are conservative.
-- Project metadata must be readable and unambiguous for a symbol to be resolved uniquely.
-- Standard-function help is based on embedded Plant SCADA metadata and works offline. Standard-function links may require an internet connection.
-- Legacy-only signatures and external runtime symbols are not inferred.
-- Optional vet heuristics can report project-specific types or external symbols.
-
-These checks and formatting behavior are useful development aids, but they do not replace the AVEVA/Plant SCADA or CitectSCADA compiler.
-
-## Troubleshooting
-
-| Problem | Check |
-| --- | --- |
-| The language server does not start | Run `cicode-lsp.exe` from a terminal. Set `cicode.languageServer.path` to the executable's absolute path if it is not on `PATH`. |
-| The extension does not activate | Confirm the file uses `.ci` and VS Code 1.90 or later is installed. |
-| Formatting does not run | Confirm `cicode-lsp` starts and Cicode Tools is the default formatter for Cicode files. |
-| Workspace symbols are missing | Open the workspace/project root, save `.ci` files, and wait for indexing. Hidden directories, `bin`, and `obj` are skipped. |
-| Project symbols are missing | Open the collection or project root, verify `MASTER.DBF`/`include.DBF`, and inspect the language-server output. |
-| Completion appears inside comments or strings | Completion should be suppressed inside comments and quoted strings; report a reproducible example if it occurs elsewhere. |
-
-Server startup and metadata messages appear under **View → Output → Cicode Language Server**.
-
-## Repository layout
-
-- `internal/cicode`: lexer, parser, validator, and formatter shared by the tools
-- `internal/lsp`: language-server implementation and project metadata handling
-- `cmd/cicode-lsp`: language-server executable
-- `cmd/cicode-fmt`: command-line formatter
-- `cmd/cicode-vet`: command-line vet tool
-- `editors/vscode`: VS Code extension source
-- `samples`: example Cicode project files
-
-Release history is available in [CHANGELOG.md](CHANGELOG.md). Documentation for the VS Code extension is in [editors/vscode/README.md](editors/vscode/README.md).
+This is not a complete Cicode parser or compiler. Syntax diagnostics check unterminated strings/comments, delimiter matching, control-block structure and required headers, plus supported expressions in `IF`/`WHILE`, `ELSIF`, assignment, and `RETURN` statements. The LSP additionally warns about unused local variables, duplicate functions, calls to inaccessible project `PRIVATE` functions, obsolete built-ins, and argument-count mismatches for unambiguous complete signatures. Call hierarchy prepare, incoming, and outgoing results are limited to the current project's visible include closure and do not expose file-local `PRIVATE` functions across source files. Obsolete built-in data comes from embedded Plant SCADA metadata, and a replacement quick fix is offered only when that metadata names one explicitly. Incomplete and ambiguous declarations are not guessed. The command-line vet tool also offers opt-in style and strict-type heuristics; undeclared-name analysis remains opt-in via `-unmatched` because project tags, external libraries, and runtime symbols may not be indexed. When project metadata is available, project features resolve declarations only in the current project and its transitively included projects, plus the system `Include` project when present in the same `MASTER.DBF` collection. `MASTER.DBF` supplies project names and paths; each project's `include.DBF` supplies included project names. Deleted DBF records are ignored, project names are matched case-insensitively, and unresolved or cyclic includes are reported in the language-server log. Project variables are loaded from `variable.DBF` and `locvar.DBF` records with valid Cicode identifiers; their type, address, unit, format, and comment are shown when available. Project alarm tags are loaded from the `TAG` fields of `advalm.DBF`, `anaalm.DBF`, `digalm.DBF`, `hresalm.DBF`, `dbptalm.DBF`, and `hardalm.DBF`; supported alarm-property suffixes such as `.High`, `.L`, and `.LL` resolve to their base alarm tag for hover, references, and DBF navigation. Project labels are loaded from `labels.DBF` records with valid Cicode identifiers; their compile-time expression and comment are shown when available. Equipment paths and `EQUIP`/`ITEM` variable metadata from `equip.DBF` and `variable.DBF` support dotted equipment completion, hover, references, and DBF navigation; tag element suffixes such as `.v`, `.vt`, `.q`, `.raw`, and `.status` resolve to their base tag and are identified in hover. Variables and labels participate in completion, hover, references, and workspace-symbol search, but do not support go-to-definition or rename because the DBF row is not a Cicode source declaration. Ambiguous same-name project metadata symbols are not assigned arbitrary hover or reference results. Without usable project metadata, symbol resolution retains workspace-wide behavior. Workspace-symbol search always remains workspace-wide. Semantic highlighting classifies supported lexical and parsed symbol categories; unresolved identifiers and unsupported syntax are left unclassified. Project-function signatures and call snippets are provided only when the complete parameter list has reliably parsed typed parameter names. Standard-function snippets use the embedded documented signatures. Quick fixes remove a uniquely diagnosed unmatched closing delimiter or insert a matching closer for a sole trailing opening delimiter; mismatched, nested, and ambiguous delimiters are not auto-fixed. Rename is limited to uniquely resolved source project symbols, respects function-local scope and case-insensitive names, and rejects invalid, reserved, ambiguous, or colliding targets. The formatter uppercases recognized Cicode keywords and built-in types, separates top-level functions with one blank line, normalizes line endings and spacing, and preserves identifier spelling and string/comment contents. These checks are regression-tested against the included `.ci` samples, but statement and expression grammar is not fully validated, so this is not a replacement for the Plant SCADA/Citect compiler. Standard-function metadata follows Plant SCADA 2023 R2; legacy-specific signatures are not included. The VS Code extension is in `editors/vscode`. Navigation and project-symbol completion use declarations found in open documents and indexed `.ci` workspace files.

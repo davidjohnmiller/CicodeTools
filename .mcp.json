@@ -1,8 +1,0 @@
-{
-	"mcpServers": {
-		"gopls": {
-			"url": "http://localhost:8092",
-			"type": "http"
-		}
-	}
-}

@@ -5,6 +5,30 @@ import (
 	"testing"
 )
 
+func TestParseRetainsDeclarationAndFunctionTypes(t *testing.T) {
+	document := Parse("PRIVATE STRING FUNCTION CreateMeter(OBJECT meter, INT count)\nSTRING text = \"ready\";\nEND")
+	if document.Symbols[0].Kind != Function || document.Symbols[0].Type != "" {
+		t.Fatalf("unexpected function symbol type metadata: %#v", document.Symbols[0])
+	}
+	if document.Symbols[1].Name != "meter" || document.Symbols[1].Type != "OBJECT" {
+		t.Fatalf("parameter type was not retained: %#v", document.Symbols[1])
+	}
+	if document.Symbols[2].Name != "count" || document.Symbols[2].Type != "INT" {
+		t.Fatalf("parameter type was not retained: %#v", document.Symbols[2])
+	}
+	if document.Symbols[3].Name != "text" || document.Symbols[3].Type != "STRING" {
+		t.Fatalf("local variable type was not retained: %#v", document.Symbols[3])
+	}
+	if len(document.Functions) != 1 || document.Functions[0].Type != "STRING" {
+		t.Fatalf("function return type was not retained: %#v", document.Functions)
+	}
+	if len(document.Functions[0].ParameterTypes) != 2 ||
+		document.Functions[0].ParameterTypes[0] != "OBJECT" ||
+		document.Functions[0].ParameterTypes[1] != "INT" {
+		t.Fatalf("function parameter types were not retained: %#v", document.Functions[0].ParameterTypes)
+	}
+}
+
 func TestParseDeclarationsAndReferences(t *testing.T) {
 	source := `FUNCTION StartTask(INT nCount)
 INT nIndex;

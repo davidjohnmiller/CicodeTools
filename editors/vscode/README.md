@@ -45,6 +45,8 @@ exercise project indexing and navigation.
 | `cicode.languageServer.args` | `[]` | Arguments passed to the language server. |
 | `cicode.inlayHints.enabled` | `true` | Show parameter-name hints for calls with an unambiguous parsed project signature. Hints use currently open Cicode documents. |
 | `cicode.documentation.template` | `/**\n * ${function}\n *\n * ${parameters}\n */` | Template used by **Cicode: Insert Function Documentation Comment**. Supports `${function}` and `${parameters}` placeholders. |
+| `cicode.diagnostics.undeclaredNames` | `false` | Warn about identifiers that cannot be resolved to source declarations, standard functions, or visible project metadata. |
+| `cicode.diagnostics.typeChecking` | `false` | Warn about clear assignment-type mismatches between declarations and literals. |
 
 Use an absolute path for `cicode.languageServer.path` when the language server
 is not on `PATH`. The `cicode-fmt` executable remains available as a standalone

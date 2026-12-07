@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"cicodetools/internal/cicode"
+	"github.com/davidjohnmiller/CicodeTools/internal/cicode"
 )
 
 func main() {

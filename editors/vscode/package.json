@@ -11,9 +11,6 @@
     "Programming Languages",
     "Formatters"
   ],
-  "activationEvents": [
-    "onLanguage:cicode"
-  ],
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
@@ -71,6 +68,16 @@
           "type": "string",
           "default": "/**\n * ${function}\n *\n * ${parameters}\n */",
           "description": "Template for generated function documentation comments. Supports ${function} and ${parameters} placeholders."
+        },
+        "cicode.diagnostics.undeclaredNames": {
+          "type": "boolean",
+          "default": false,
+          "description": "Warn about identifier references that cannot be resolved to a source declaration, standard function, or visible project metadata."
+        },
+        "cicode.diagnostics.typeChecking": {
+          "type": "boolean",
+          "default": false,
+          "description": "Warn about clearly incompatible Cicode assignment types."
         }
       }
     },

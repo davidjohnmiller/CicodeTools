@@ -5,7 +5,7 @@ import (
 	"sort"
 	"strings"
 
-	"cicodetools/internal/cicode"
+	"github.com/davidjohnmiller/CicodeTools/internal/cicode"
 
 	"github.com/tliron/glsp"
 	protocol "github.com/tliron/glsp/protocol_3_16"
@@ -176,7 +176,7 @@ func commentFoldingRanges(source string, tokens []cicode.LexicalToken) []protoco
 			ranges = append(ranges, protocol.FoldingRange{
 				StartLine: protocol.UInteger(startLine),
 				EndLine:   protocol.UInteger(endLine),
-				Kind:      stringPointer(string(protocol.FoldingRangeKindComment)),
+				Kind:      new(string(protocol.FoldingRangeKindComment)),
 			})
 		}
 	}
@@ -372,9 +372,4 @@ func numericArgument(value any) (int, bool) {
 	default:
 		return 0, false
 	}
-}
-
-//go:fix inline
-func stringPointer(value string) *string {
-	return new(value)
 }

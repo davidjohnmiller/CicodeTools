@@ -1,4 +1,4 @@
-module cicodetools
+module github.com/davidjohnmiller/CicodeTools
 
 go 1.27.0
 

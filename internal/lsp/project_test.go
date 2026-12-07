@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"cicodetools/internal/cicode"
+	"github.com/davidjohnmiller/CicodeTools/internal/cicode"
 
 	"github.com/tliron/glsp"
 	protocol "github.com/tliron/glsp/protocol_3_16"
@@ -430,6 +430,9 @@ func TestSampleProjectIncludesResolveFromMasterDBF(t *testing.T) {
 	samplesRoot, err := filepath.Abs(filepath.Join("..", "..", "samples"))
 	if err != nil {
 		t.Fatal(err)
+	}
+	if _, err := os.Stat(filepath.Join(samplesRoot, "MASTER.DBF")); os.IsNotExist(err) {
+		t.Skip("sample corpus is not included in this checkout")
 	}
 	rootURI := pathToURI(samplesRoot)
 	server := NewServer()

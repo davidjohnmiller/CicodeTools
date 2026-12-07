@@ -43,6 +43,10 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   };
   const clientOptions: LanguageClientOptions = {
     documentSelector: [{ scheme: 'file', language: 'cicode' }],
+    initializationOptions: {
+      undeclaredNames: configuration.get<boolean>('diagnostics.undeclaredNames', false),
+      typeChecking: configuration.get<boolean>('diagnostics.typeChecking', false),
+    },
   };
 
   client = new LanguageClient('cicode', 'Cicode Language Server', serverOptions, clientOptions);
@@ -70,6 +74,36 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     vscode.workspace.onDidChangeConfiguration((event) => {
       if (event.affectsConfiguration('cicode.inlayHints.enabled')) {
         inlayHints.refresh();
+      }
+      if (event.affectsConfiguration('cicode.diagnostics.undeclaredNames') && client) {
+        const undeclaredNames = vscode.workspace
+          .getConfiguration('cicode')
+          .get<boolean>('diagnostics.undeclaredNames', false);
+        const typeChecking = vscode.workspace
+          .getConfiguration('cicode')
+          .get<boolean>('diagnostics.typeChecking', false);
+        void client.sendNotification('workspace/didChangeConfiguration', {
+          settings: {
+            cicode: {
+              diagnostics: { undeclaredNames, typeChecking },
+            },
+          },
+        });
+      }
+      if (event.affectsConfiguration('cicode.diagnostics.typeChecking') && client) {
+        const undeclaredNames = vscode.workspace
+          .getConfiguration('cicode')
+          .get<boolean>('diagnostics.undeclaredNames', false);
+        const typeChecking = vscode.workspace
+          .getConfiguration('cicode')
+          .get<boolean>('diagnostics.typeChecking', false);
+        void client.sendNotification('workspace/didChangeConfiguration', {
+          settings: {
+            cicode: {
+              diagnostics: { undeclaredNames, typeChecking },
+            },
+          },
+        });
       }
     }),
     vscode.commands.registerCommand('cicode.insertDocComment', insertDocComment),

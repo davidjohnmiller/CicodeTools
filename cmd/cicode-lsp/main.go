@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"cicodetools/internal/lsp"
+	"github.com/davidjohnmiller/CicodeTools/internal/lsp"
 )
 
 func main() {

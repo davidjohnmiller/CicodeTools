@@ -22,13 +22,17 @@ const (
 )
 
 type ValidationOptions struct {
-	ProjectFunctions  []FunctionDeclaration
-	ObsoleteFunctions map[string]string
-	UnusedVariables   bool
-	StrictTypes       bool
-	StyleChecks       bool
-	MaxLineLength     int
-	MaxNestingDepth   int
+	ProjectFunctions               []FunctionDeclaration
+	ObsoleteFunctions              map[string]string
+	StandardFunctionParameterTypes map[string][]string
+	KnownNames                     map[string]struct{}
+	UnusedVariables                bool
+	UndeclaredNames                bool
+	TypeChecking                   bool
+	StrictTypes                    bool
+	StyleChecks                    bool
+	MaxLineLength                  int
+	MaxNestingDepth                int
 }
 
 type syntaxToken = token
@@ -195,9 +199,15 @@ func ValidateWithOptions(source string, options ValidationOptions) []Diagnostic 
 	if options.UnusedVariables {
 		diagnostics = append(diagnostics, validateUnusedVariables(document)...)
 	}
+	if options.TypeChecking {
+		diagnostics = append(diagnostics, validateAssignmentTypes(allTokens, document, options.ProjectFunctions)...)
+	}
 	diagnostics = append(diagnostics, validateDuplicateVariables(document)...)
 	diagnostics = append(diagnostics, validateDuplicateFunctions(document, options.ProjectFunctions)...)
 	diagnostics = append(diagnostics, validateFunctionCalls(document, tokens, options)...)
+	if options.UndeclaredNames {
+		diagnostics = append(diagnostics, validateUndeclaredNames(source, document, options)...)
+	}
 	if options.StrictTypes {
 		diagnostics = append(diagnostics, validateUnknownDeclarationTypes(source, tokens)...)
 	}
@@ -260,6 +270,19 @@ func validateFunctionCalls(document Document, tokens []token, options Validation
 		if !complete {
 			continue
 		}
+		if options.TypeChecking {
+			arguments, splitComplete := callArgumentTypes(tokens, index+1)
+			if splitComplete {
+				if len(functions) == 1 && functions[0].Complete &&
+					len(functions[0].ParameterTypes) == functions[0].Parameters {
+					appendCallTypeDiagnostics(&diagnostics, document, arguments, functions[0].ParameterTypes, functions[0].Name)
+				} else if len(functions) == 0 {
+					if parameterTypes := options.StandardFunctionParameterTypes[name]; len(parameterTypes) > 0 {
+						appendCallTypeDiagnostics(&diagnostics, document, arguments, parameterTypes, item.text)
+					}
+				}
+			}
+		}
 		if len(functions) == 0 {
 			if obsoleteMessage, obsolete := options.ObsoleteFunctions[name]; obsolete {
 				diagnostics = append(diagnostics, Diagnostic{
@@ -300,6 +323,239 @@ func validateFunctionCalls(document Document, tokens []token, options Validation
 		})
 	}
 	return diagnostics
+}
+
+func validateUndeclaredNames(source string, document Document, options ValidationOptions) []Diagnostic {
+	known := make(map[string]struct{}, len(options.KnownNames)+len(document.Symbols)+len(document.Functions)+len(options.ProjectFunctions))
+	for name := range options.KnownNames {
+		known[toUpperASCII(name)] = struct{}{}
+	}
+	for _, function := range document.Functions {
+		known[toUpperASCII(function.Name)] = struct{}{}
+	}
+	for _, function := range options.ProjectFunctions {
+		known[toUpperASCII(function.Name)] = struct{}{}
+	}
+	globals := make(map[string]struct{})
+	locals := make(map[string]map[string]struct{})
+	for _, symbol := range document.Symbols {
+		if symbol.Kind != Variable {
+			continue
+		}
+		name := toUpperASCII(symbol.Name)
+		if symbol.Scope == "" {
+			globals[name] = struct{}{}
+		} else {
+			scope := toUpperASCII(symbol.Scope)
+			if locals[scope] == nil {
+				locals[scope] = make(map[string]struct{})
+			}
+			locals[scope][name] = struct{}{}
+		}
+	}
+
+	dotted := make([]DottedIdentifier, 0)
+	for _, identifier := range DottedIdentifiers(source) {
+		dotted = append(dotted, identifier)
+	}
+
+	diagnostics := make([]Diagnostic, 0)
+	seen := make(map[Span]struct{})
+	for _, reference := range document.References {
+		if _, duplicate := seen[reference.Span]; duplicate {
+			continue
+		}
+		seen[reference.Span] = struct{}{}
+		insideDottedChain := false
+		for _, identifier := range dotted {
+			if reference.Span.Start >= identifier.Span.Start && reference.Span.End <= identifier.Span.End {
+				insideDottedChain = true
+				break
+			}
+		}
+		if insideDottedChain {
+			continue
+		}
+		name := toUpperASCII(reference.Name)
+		if _, found := known[name]; found {
+			continue
+		}
+		if _, found := globals[name]; found {
+			continue
+		}
+		if reference.Scope != "" {
+			if _, found := locals[toUpperASCII(reference.Scope)][name]; found {
+				continue
+			}
+		}
+		diagnostics = append(diagnostics, Diagnostic{
+			Message:  "undeclared identifier " + reference.Name,
+			Span:     reference.Span,
+			Code:     "cicode.symbol.undeclared",
+			Severity: DiagnosticWarning,
+		})
+	}
+	return diagnostics
+}
+
+func validateAssignmentTypes(sourceTokens []token, document Document, projectFunctions []FunctionDeclaration) []Diagnostic {
+	typeInfo := make(map[scopedIdentifier]string)
+	for _, symbol := range document.Symbols {
+		if symbol.Kind == Variable && symbol.Type != "" {
+			typeInfo[scopedIdentifier{
+				scope: toUpperASCII(symbol.Scope),
+				name:  toUpperASCII(symbol.Name),
+			}] = toUpperASCII(symbol.Type)
+		}
+	}
+	functionTypes := make(map[string][]string)
+	for _, function := range append(slices.Clone(document.Functions), projectFunctions...) {
+		if function.Type != "" {
+			key := toUpperASCII(function.Name)
+			functionTypes[key] = append(functionTypes[key], toUpperASCII(function.Type))
+		}
+	}
+
+	diagnostics := make([]Diagnostic, 0)
+	for _, statement := range splitStatements(sourceTokens) {
+		assignment := topLevelAssignment(statement.tokens)
+		if assignment <= 0 {
+			continue
+		}
+		leftName := ""
+		leftSpan := Span{}
+		leftScope := ""
+		for index := assignment - 1; index >= 0; index-- {
+			item := statement.tokens[index]
+			if item.ident {
+				leftName = item.text
+				leftSpan = item.span
+				break
+			}
+		}
+		if leftName == "" {
+			continue
+		}
+		key := scopedIdentifier{scope: "", name: toUpperASCII(leftName)}
+		targetType, found := typeInfo[key]
+		if !found {
+			for _, symbol := range document.Symbols {
+				if symbol.Kind == Variable && symbol.Type != "" &&
+					strings.EqualFold(symbol.Name, leftName) &&
+					symbol.Span.Start <= leftSpan.Start && symbol.Span.End >= leftSpan.End {
+					targetType = toUpperASCII(symbol.Type)
+					found = true
+					leftScope = toUpperASCII(symbol.Scope)
+					break
+				}
+			}
+		}
+		if !found {
+			for _, reference := range document.References {
+				if reference.Span == leftSpan {
+					leftScope = toUpperASCII(reference.Scope)
+					break
+				}
+			}
+			targetType, found = typeInfo[scopedIdentifier{
+				scope: leftScope,
+				name:  toUpperASCII(leftName),
+			}]
+		}
+		if !found {
+			targetType, found = typeInfo[scopedIdentifier{
+				scope: "",
+				name:  toUpperASCII(leftName),
+			}]
+		}
+		if !found {
+			continue
+		}
+		rightType, known := inferExpressionType(statement.tokens[assignment+1:], document, functionTypes)
+		if !known || !assignmentTypeMismatch(targetType, rightType) {
+			continue
+		}
+		diagnostics = append(diagnostics, Diagnostic{
+			Message:  "cannot assign " + rightType + " expression to " + targetType + " variable " + leftName,
+			Span:     leftSpan,
+			Code:     "cicode.type.assignment",
+			Severity: DiagnosticWarning,
+		})
+	}
+	return diagnostics
+}
+
+func inferExpressionType(tokens []token, document Document, functionTypes map[string][]string) (string, bool) {
+	meaningful := significantTokens(tokens)
+	if len(meaningful) == 0 {
+		return "", false
+	}
+	hasString := false
+	hasNumber := false
+	hasBoolOperator := false
+	for _, item := range meaningful {
+		if item.kind == tokenString {
+			hasString = true
+		} else if item.kind == tokenNumber {
+			hasNumber = true
+		} else if item.ident {
+			name := toUpperASCII(item.text)
+			for _, symbol := range document.Symbols {
+				if symbol.Kind == Variable && symbol.Type != "" && toUpperASCII(symbol.Name) == name {
+					if toUpperASCII(symbol.Type) == "STRING" {
+						hasString = true
+					} else if isNumericType(toUpperASCII(symbol.Type)) {
+						hasNumber = true
+					}
+				}
+			}
+			if types := functionTypes[name]; len(types) == 1 {
+				if types[0] == "STRING" {
+					hasString = true
+				} else if isNumericType(types[0]) {
+					hasNumber = true
+				}
+			}
+		}
+		operator := toUpperASCII(item.text)
+		if operator == "AND" || operator == "OR" || operator == "NOT" ||
+			operator == "==" || operator == "!=" || operator == "<>" ||
+			operator == "<" || operator == ">" || operator == "<=" || operator == ">=" {
+			hasBoolOperator = true
+		}
+	}
+	if hasBoolOperator {
+		return "BOOL", true
+	}
+	if hasString {
+		return "STRING", true
+	}
+	if hasNumber {
+		return "NUMBER", true
+	}
+	return "", false
+}
+
+func isNumericType(name string) bool {
+	switch name {
+	case "INT", "LONG", "REAL", "UINT", "ULONG", "WORD", "TIME", "TIMESTAMP", "OBJECT", "QUALITY":
+		return true
+	default:
+		return false
+	}
+}
+
+func assignmentTypeMismatch(target, right string) bool {
+	switch target {
+	case "STRING":
+		return right == "NUMBER" || right == "BOOL"
+	case "BOOL":
+		return right == "STRING"
+	case "INT", "LONG", "REAL", "UINT", "ULONG", "WORD", "TIME", "TIMESTAMP", "OBJECT", "QUALITY":
+		return right == "STRING"
+	default:
+		return false
+	}
 }
 
 func validateUnusedVariables(document Document) []Diagnostic {
@@ -481,6 +737,70 @@ func validateStyle(source string, options ValidationOptions) []Diagnostic {
 		lineStart = lineEnd + 1
 	}
 	return diagnostics
+}
+
+func callArgumentTypes(tokens []token, openIndex int) ([][]token, bool) {
+	arguments := make([][]token, 0)
+	current := make([]token, 0)
+	depth := 1
+	for index := openIndex + 1; index < len(tokens); index++ {
+		item := tokens[index]
+		if item.kind != tokenString {
+			switch item.text {
+			case "(", "[", "{":
+				depth++
+			case ")", "]", "}":
+				if item.text == ")" && depth == 1 {
+					if len(current) > 0 {
+						arguments = append(arguments, current)
+					}
+					return arguments, true
+				}
+				depth--
+			case ",":
+				if depth == 1 {
+					if len(current) == 0 {
+						return nil, false
+					}
+					arguments = append(arguments, current)
+					current = make([]token, 0)
+					continue
+				}
+			}
+		}
+		if index > openIndex {
+			current = append(current, item)
+		}
+	}
+	return nil, false
+}
+
+func appendCallTypeDiagnostics(diagnostics *[]Diagnostic, document Document, arguments [][]token, parameterTypes []string, functionName string) {
+	functionTypes := make(map[string][]string)
+	for _, function := range document.Functions {
+		if function.Type != "" {
+			functionTypes[toUpperASCII(function.Name)] = append(functionTypes[toUpperASCII(function.Name)], toUpperASCII(function.Type))
+		}
+	}
+	for index, argument := range arguments {
+		if index >= len(parameterTypes) {
+			break
+		}
+		rightType, known := inferExpressionType(argument, document, functionTypes)
+		if !known || !assignmentTypeMismatch(toUpperASCII(parameterTypes[index]), rightType) {
+			continue
+		}
+		span := Span{}
+		if len(argument) > 0 {
+			span = argument[0].span
+		}
+		*diagnostics = append(*diagnostics, Diagnostic{
+			Message:  "argument " + fmt.Sprintf("%d", index+1) + " to " + functionName + " has incompatible " + rightType + " type for " + toUpperASCII(parameterTypes[index]),
+			Span:     span,
+			Code:     "cicode.type.argument",
+			Severity: DiagnosticWarning,
+		})
+	}
 }
 
 func callArgumentCount(tokens []token, openIndex int) (int, bool) {

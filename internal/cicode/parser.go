@@ -24,6 +24,7 @@ type Symbol struct {
 	Kind  SymbolKind
 	Span  Span
 	Scope string
+	Type  string
 }
 
 type Reference struct {
@@ -41,9 +42,11 @@ type DottedIdentifier struct {
 type FunctionDeclaration struct {
 	Name               string
 	Span               Span
+	Type               string
 	Parameters         int
 	RequiredParameters int
 	ParameterLabels    []string
+	ParameterTypes     []string
 	HasParameterList   bool
 	Complete           bool
 	Private            bool
@@ -187,6 +190,15 @@ func parseFunctionDeclaration(tokens []token, nameSpan Span) FunctionDeclaration
 		return FunctionDeclaration{}
 	}
 	function := FunctionDeclaration{Name: tokens[nameIndex].text, Span: nameSpan}
+	for index := nameIndex - 1; index >= 0; index-- {
+		if isTypeName(toUpperASCII(tokens[index].text)) {
+			function.Type = toUpperASCII(tokens[index].text)
+			break
+		}
+		if tokens[index].text == ";" {
+			break
+		}
+	}
 	openIndex := nameIndex + 1
 	if openIndex >= len(tokens) || tokens[openIndex].text != "(" {
 		return function
@@ -265,7 +277,41 @@ func appendFunctionParameter(tokens []token, function *FunctionDeclaration, requ
 	} else {
 		function.ParameterLabels = nil
 	}
+	if len(function.ParameterTypes) == function.Parameters-1 {
+		if parameterType, ok := functionParameterType(tokens); ok {
+			function.ParameterTypes = append(function.ParameterTypes, parameterType)
+		} else {
+			function.ParameterTypes = nil
+		}
+	}
 	return true
+}
+
+func functionParameterType(tokens []token) (string, bool) {
+	end := len(tokens)
+	depth := 0
+	for index, item := range tokens {
+		switch item.text {
+		case "(", "[":
+			depth++
+		case ")", "]":
+			if depth > 0 {
+				depth--
+			}
+		case "=", ":=":
+			if depth == 0 {
+				end = index
+			}
+		}
+		if end != len(tokens) {
+			break
+		}
+	}
+	declaration := tokens[:end]
+	if len(declaration) < 1 || !declaration[0].ident || !isTypeName(toUpperASCII(declaration[0].text)) {
+		return "", false
+	}
+	return toUpperASCII(declaration[0].text), true
 }
 
 func functionParameterLabel(tokens []token) (string, bool) {
@@ -361,6 +407,7 @@ func functionNameIndex(tokens []token, index int) (int, bool) {
 }
 
 func declareTypedVariables(source string, tokens []token, typeIndex int, currentScope string, document *Document, declared map[int]struct{}) {
+	variableType := toUpperASCII(tokens[typeIndex].text)
 	nameIndex := typeIndex + 1
 	if nameIndex < len(tokens) && tokens[nameIndex].text == "*" {
 		nameIndex++
@@ -377,7 +424,7 @@ func declareTypedVariables(source string, tokens []token, typeIndex int, current
 			return
 		}
 		document.Symbols = append(document.Symbols, Symbol{
-			Name: item.text, Kind: Variable, Span: item.span, Scope: currentScope,
+			Name: item.text, Kind: Variable, Span: item.span, Scope: currentScope, Type: variableType,
 		})
 		declared[nameIndex] = struct{}{}
 		nameIndex = skipInitializer(tokens, skipArrayBounds(tokens, nameIndex+1), source)

@@ -12,8 +12,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"cicodetools/internal/cicode"
-	"cicodetools/internal/lsp"
+	"github.com/davidjohnmiller/CicodeTools/internal/cicode"
+	"github.com/davidjohnmiller/CicodeTools/internal/lsp"
 )
 
 type sourceFile struct {
@@ -23,6 +23,8 @@ type sourceFile struct {
 
 func main() {
 	unmatched := flag.Bool("unmatched", false, "list references without a matching parsed declaration")
+	undeclared := flag.Bool("undeclared", false, "warn about references not resolved to declarations or project metadata")
+	typeChecking := flag.Bool("types", false, "warn about clearly incompatible assignment types")
 	styleChecks := flag.Bool("style", false, "enable optional style diagnostics")
 	strictTypes := flag.Bool("strict-types", false, "warn about unrecognized declaration types")
 	maxLineLength := flag.Int("max-line-length", 120, "maximum line length when -style is enabled")
@@ -39,6 +41,8 @@ func main() {
 		StyleChecks:     *styleChecks,
 		StrictTypes:     *strictTypes,
 		UnusedVariables: true,
+		UndeclaredNames: *undeclared,
+		TypeChecking:    *typeChecking,
 		MaxLineLength:   *maxLineLength,
 		MaxNestingDepth: *maxNestingDepth,
 	}))
@@ -50,6 +54,20 @@ func run(paths []string, stdout, stderr io.Writer) int {
 
 func runWithOptions(paths []string, stdout, stderr io.Writer, options cicode.ValidationOptions) int {
 	files, failed := readSourceFiles(paths, stderr)
+	server := lsp.NewServer()
+	if options.UndeclaredNames {
+		roots, err := workspaceRoots(files)
+		if err != nil {
+			fmt.Fprintf(stderr, "cicode-vet: %v\n", err)
+			failed = true
+		}
+		for _, root := range roots {
+			if err := server.IndexWorkspace(root); err != nil {
+				fmt.Fprintf(stderr, "cicode-vet: indexing %s: %v\n", root, err)
+				failed = true
+			}
+		}
+	}
 	functions := make([][]cicode.FunctionDeclaration, len(files))
 	var allFunctions []cicode.FunctionDeclaration
 	for index, file := range files {
@@ -67,6 +85,20 @@ func runWithOptions(paths []string, stdout, stderr io.Writer, options cicode.Val
 		fileOptions := options
 		fileOptions.ProjectFunctions = projectFunctions
 		fileOptions.ObsoleteFunctions = lsp.ObsoleteStandardFunctions()
+		if options.TypeChecking {
+			fileOptions.StandardFunctionParameterTypes = make(map[string][]string)
+			for name := range lsp.StandardFunctionNames() {
+				if parameterTypes, ok := lsp.StandardFunctionParameterTypes(name); ok {
+					fileOptions.StandardFunctionParameterTypes[name] = parameterTypes
+				}
+			}
+		}
+		if options.UndeclaredNames {
+			fileOptions.KnownNames = lsp.StandardFunctionNames()
+			for name := range server.ProjectSymbols(file.path) {
+				fileOptions.KnownNames[name] = struct{}{}
+			}
+		}
 		for _, diagnostic := range cicode.ValidateWithOptions(file.source, fileOptions) {
 			line, column := sourcePosition(file.source, diagnostic.Span.Start)
 			if diagnostic.Severity == cicode.DiagnosticWarning {

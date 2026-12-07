@@ -12,7 +12,7 @@ import (
 	"strings"
 	"sync"
 
-	"cicodetools/internal/cicode"
+	"github.com/davidjohnmiller/CicodeTools/internal/cicode"
 
 	"github.com/tliron/glsp"
 	protocol "github.com/tliron/glsp/protocol_3_16"
@@ -36,6 +36,8 @@ type Server struct {
 	projectRoots       map[string]string
 	projectMasterPaths map[string]string
 	watchFiles         bool
+	undeclaredNames    bool
+	typeChecking       bool
 	allDocsCache       []*sourceDocument
 }
 
@@ -55,6 +57,7 @@ func (s *Server) Handler() *protocol.Handler {
 		Initialize:                         s.initialize,
 		Initialized:                        s.initialized,
 		Shutdown:                           s.shutdown,
+		WorkspaceDidChangeConfiguration:    s.didChangeConfiguration,
 		WorkspaceDidChangeWorkspaceFolders: s.didChangeWorkspaceFolders,
 		WorkspaceDidChangeWatchedFiles:     s.didChangeWatchedFiles,
 		TextDocumentDidOpen:                s.didOpen,
@@ -67,6 +70,9 @@ func (s *Server) Handler() *protocol.Handler {
 		TextDocumentDocumentHighlight:      s.documentHighlights,
 		TextDocumentDefinition:             s.definition,
 		TextDocumentReferences:             s.references,
+		TextDocumentPrepareCallHierarchy:   s.prepareCallHierarchy,
+		CallHierarchyIncomingCalls:         s.callHierarchyIncomingCalls,
+		CallHierarchyOutgoingCalls:         s.callHierarchyOutgoingCalls,
 		TextDocumentRename:                 s.rename,
 		TextDocumentCodeAction:             s.codeActions,
 		TextDocumentCodeLens:               s.codeLens,
@@ -106,7 +112,48 @@ func (s *Server) initialized(ctx *glsp.Context, _ *protocol.InitializedParams) e
 	return nil
 }
 
+func (s *Server) applyInitializationOptions(options any) {
+	root, ok := options.(map[string]any)
+	if !ok {
+		return
+	}
+	if enabled, ok := root["undeclaredNames"].(bool); ok {
+		s.mu.Lock()
+		s.undeclaredNames = enabled
+		s.mu.Unlock()
+	}
+	if enabled, ok := root["typeChecking"].(bool); ok {
+		s.mu.Lock()
+		s.typeChecking = enabled
+		s.mu.Unlock()
+	}
+}
+
+func (s *Server) didChangeConfiguration(ctx *glsp.Context, params *protocol.DidChangeConfigurationParams) error {
+	settings, ok := params.Settings.(map[string]any)
+	if ok {
+		if cicodeSettings, ok := settings["cicode"].(map[string]any); ok {
+			if diagnostics, ok := cicodeSettings["diagnostics"].(map[string]any); ok {
+				if enabled, ok := diagnostics["undeclaredNames"].(bool); ok {
+					s.mu.Lock()
+					s.undeclaredNames = enabled
+					s.mu.Unlock()
+					s.publishWorkspaceDiagnostics(ctx)
+				}
+				if enabled, ok := diagnostics["typeChecking"].(bool); ok {
+					s.mu.Lock()
+					s.typeChecking = enabled
+					s.mu.Unlock()
+					s.publishWorkspaceDiagnostics(ctx)
+				}
+			}
+		}
+	}
+	return nil
+}
+
 func (s *Server) initialize(ctx *glsp.Context, params *protocol.InitializeParams) (any, error) {
+	s.applyInitializationOptions(params.InitializationOptions)
 	var roots []string
 	var indexErrors []error
 	for _, folder := range params.WorkspaceFolders {
@@ -155,6 +202,7 @@ func (s *Server) initialize(ctx *glsp.Context, params *protocol.InitializeParams
 		DefinitionProvider:        true,
 		WorkspaceSymbolProvider:   true,
 		ReferencesProvider:        true,
+		CallHierarchyProvider:     true,
 		RenameProvider:            &protocol.RenameOptions{},
 		CodeLensProvider:          &protocol.CodeLensOptions{},
 		FoldingRangeProvider:      true,
@@ -953,17 +1001,35 @@ func (s *Server) publishWorkspaceDiagnostics(ctx *glsp.Context) {
 
 func (s *Server) diagnosticsForDocument(document *sourceDocument) []cicode.Diagnostic {
 	var projectFunctions []cicode.FunctionDeclaration
+	knownNames := StandardFunctionNames()
+	standardParameterTypes := make(map[string][]string)
+	for name := range knownNames {
+		if parameterTypes, ok := StandardFunctionParameterTypes(name); ok {
+			standardParameterTypes[name] = parameterTypes
+		}
+	}
 	if s.isWorkspaceDocument(document) {
 		for _, candidate := range s.projectDocuments(document.uri) {
 			if candidate.uri != document.uri && s.isWorkspaceDocument(candidate) {
 				projectFunctions = append(projectFunctions, candidate.parsed.Functions...)
 			}
 		}
+		for name := range s.ProjectSymbols(document.path) {
+			knownNames[name] = struct{}{}
+		}
 	}
+	s.mu.RLock()
+	undeclaredNames := s.undeclaredNames
+	typeChecking := s.typeChecking
+	s.mu.RUnlock()
 	return cicode.ValidateWithOptions(document.text, cicode.ValidationOptions{
-		ProjectFunctions:  projectFunctions,
-		ObsoleteFunctions: ObsoleteStandardFunctions(),
-		UnusedVariables:   true,
+		ProjectFunctions:               projectFunctions,
+		ObsoleteFunctions:              ObsoleteStandardFunctions(),
+		StandardFunctionParameterTypes: standardParameterTypes,
+		KnownNames:                     knownNames,
+		UnusedVariables:                true,
+		UndeclaredNames:                undeclaredNames,
+		TypeChecking:                   typeChecking,
 	})
 }
 

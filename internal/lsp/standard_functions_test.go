@@ -45,6 +45,16 @@ func TestOfflineCatalogIncludesMissingSampleFunctions(t *testing.T) {
 	}
 }
 
+func TestStandardFunctionParameterTypes(t *testing.T) {
+	types, ok := StandardFunctionParameterTypes("DllClassCreate")
+	if !ok || len(types) != 2 || types[0] != "STRING" || types[1] != "STRING" {
+		t.Fatalf("unexpected DllClassCreate parameter types: %#v, %v", types, ok)
+	}
+	if types, ok := StandardFunctionParameterTypes("WinFreeEx"); ok {
+		t.Fatalf("untyped standard signature unexpectedly returned types: %#v, %v", types, ok)
+	}
+}
+
 func TestObsoleteStandardFunctionMetadataIsAvailableForDiagnostics(t *testing.T) {
 	functions := ObsoleteStandardFunctions()
 	for _, name := range []string{"ClusterGetName", "DspCol", "ReRead", "UserCreate"} {

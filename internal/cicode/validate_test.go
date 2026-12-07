@@ -335,6 +335,62 @@ func TestValidateChecksELSIFCondition(t *testing.T) {
 	}
 }
 
+func TestValidateCallArgumentTypesReportsProjectMismatch(t *testing.T) {
+	functions := Parse("FUNCTION Configure(STRING name, INT count)\nEND").Functions
+	diagnostics := ValidateWithOptions("FUNCTION Main()\nConfigure(42, \"four\");\nEND",
+		ValidationOptions{
+			ProjectFunctions: functions,
+			TypeChecking:     true,
+		})
+	if !hasDiagnostic(diagnostics, "argument 1 to Configure has incompatible NUMBER type for STRING") ||
+		!hasDiagnostic(diagnostics, "argument 2 to Configure has incompatible STRING type for INT") {
+		t.Fatalf("missing project call argument type diagnostics: %#v", diagnostics)
+	}
+}
+
+func TestValidateAssignmentTypesReportsClearMismatches(t *testing.T) {
+	source := `FUNCTION Main()
+STRING text = 42;
+INT count = "four";
+STRING okay = "ready";
+count = 3;
+END`
+	diagnostics := ValidateWithOptions(source, ValidationOptions{TypeChecking: true})
+	if len(diagnostics) != 2 {
+		t.Fatalf("got %#v, want two assignment type warnings", diagnostics)
+	}
+	if !hasDiagnostic(diagnostics, "cannot assign NUMBER expression to STRING variable text") ||
+		!hasDiagnostic(diagnostics, "cannot assign STRING expression to INT variable count") {
+		t.Fatalf("missing assignment type diagnostics: %#v", diagnostics)
+	}
+}
+
+func TestValidateUndeclaredNamesUsesLocalProjectAndDottedScope(t *testing.T) {
+	source := `FUNCTION Main()
+INT localValue;
+localValue;
+ProjectTag.v;
+KnownCall();
+END
+`
+	options := ValidationOptions{
+		UndeclaredNames: true,
+		KnownNames: map[string]struct{}{
+			"PROJECTTAG": {},
+			"KNOWNCALL":  {},
+		},
+	}
+	diagnostics := ValidateWithOptions(source, options)
+	if hasDiagnostic(diagnostics, "undeclared identifier") {
+		t.Fatalf("known local or dotted names were reported as undeclared: %#v", diagnostics)
+	}
+
+	diagnostics = ValidateWithOptions("FUNCTION Main()\nMissingName;\nEND\n", options)
+	if !hasDiagnostic(diagnostics, "undeclared identifier MissingName") {
+		t.Fatalf("missing undeclared-name diagnostic: %#v", diagnostics)
+	}
+}
+
 func hasDiagnostic(diagnostics []Diagnostic, message string) bool {
 	for _, diagnostic := range diagnostics {
 		if strings.Contains(diagnostic.Message, message) {
@@ -346,6 +402,10 @@ func hasDiagnostic(diagnostics []Diagnostic, message string) bool {
 
 func TestValidateSampleCorpus(t *testing.T) {
 	root := filepath.Join("..", "..", "samples")
+	sampleFiles, _ := filepath.Glob(filepath.Join(root, "*", "*.ci"))
+	if len(sampleFiles) == 0 {
+		t.Skip("sample corpus is not included in this checkout")
+	}
 	failures := make([]string, 0)
 	err := filepath.WalkDir(root, func(path string, entry fs.DirEntry, err error) error {
 		if err != nil {
