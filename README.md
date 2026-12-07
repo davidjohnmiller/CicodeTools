@@ -73,6 +73,22 @@ Directory scans find `.ci` files recursively while skipping hidden directories, 
 
 The vet tool exits with a nonzero status when it finds diagnostics or cannot read an input.
 
+### Apply safe fixes
+
+Preview supported automatic fixes without changing files:
+
+```powershell
+go run ./cmd/cicode-fix path\to\project
+```
+
+Apply the fixes:
+
+```powershell
+go run ./cmd/cicode-fix -w path\to\project
+```
+
+The fixer currently replaces obsolete built-in calls when a replacement is known and the call is not shadowed by a project function or variable. It skips other diagnostics and does not replace occurrences in comments or strings.
+
 ## VS Code features
 
 With Cicode Tools installed and `cicode-lsp` available, `.ci` files gain:
@@ -155,6 +171,7 @@ Build all executables:
 go build -o cicode-lsp.exe ./cmd/cicode-lsp
 go build -o cicode-fmt.exe ./cmd/cicode-fmt
 go build -o cicode-vet.exe ./cmd/cicode-vet
+go build -o cicode-fix.exe ./cmd/cicode-fix
 ```
 
 Run the Go test suite:
