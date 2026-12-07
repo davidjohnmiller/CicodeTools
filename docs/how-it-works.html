@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>How CicodeTools Works</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --page: #f5f7fb;
+      --surface: #fff;
+      --ink: #1d2735;
+      --muted: #536174;
+      --line: #d7dfeb;
+      --accent: #1769aa;
+      --accent-soft: #e8f3fc;
+      --code: #eef2f7;
+      --shadow: 0 8px 26px rgb(34 51 84 / 7%);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #10151d;
+        --surface: #19212c;
+        --ink: #e8edf5;
+        --muted: #a9b5c5;
+        --line: #354253;
+        --accent: #7bc0ff;
+        --accent-soft: #1d3448;
+        --code: #111923;
+        --shadow: 0 8px 26px rgb(0 0 0 / 20%);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    a { color: var(--accent); }
+    a:hover { text-decoration-thickness: 2px; }
+
+    .hero {
+      padding: 3.5rem max(1.25rem, calc((100% - 1040px) / 2)) 3rem;
+      background: linear-gradient(125deg, #123f67, #1769aa 58%, #358bb4);
+      color: #fff;
+    }
+
+    .hero .eyebrow {
+      margin: 0 0 .4rem;
+      color: #c9e6ff;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 800px;
+      margin: 0;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      letter-spacing: -.045em;
+      line-height: 1.08;
+    }
+
+    .hero .lede {
+      max-width: 760px;
+      margin: 1.2rem 0 0;
+      color: #e7f4ff;
+      font-size: 1.15rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 780px);
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 2.2rem auto 5rem;
+      padding: 0 1.25rem;
+      align-items: start;
+    }
+
+    nav {
+      position: sticky;
+      top: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    nav strong { display: block; margin-bottom: .45rem; }
+    nav a { display: block; padding: .2rem 0; font-size: .92rem; }
+
+    main { min-width: 0; }
+
+    section {
+      margin: 0 0 1.35rem;
+      padding: clamp(1.1rem, 3vw, 2rem);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      scroll-margin-top: 1rem;
+    }
+
+    h2 {
+      margin: 0 0 .65rem;
+      font-size: 1.65rem;
+      letter-spacing: -.025em;
+      line-height: 1.25;
+    }
+
+    h3 { margin: 1.5rem 0 .35rem; font-size: 1.12rem; }
+    p { margin: .65rem 0; }
+    li + li { margin-top: .35rem; }
+
+    .callout {
+      margin: 1rem 0;
+      padding: .85rem 1rem;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      background: var(--accent-soft);
+    }
+
+    .diagram {
+      margin: 1.25rem 0;
+      padding: .8rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--page);
+      overflow-x: auto;
+    }
+
+    .diagram svg { display: block; width: 100%; min-width: 620px; height: auto; }
+    .diagram figcaption { margin: .65rem .25rem 0; color: var(--muted); font-size: .9rem; }
+    svg text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
+    svg .box { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+    svg .focus { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+    svg .arrow { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+    svg .label { font-size: 15px; font-weight: 650; }
+    svg .sub { font-size: 12px; fill: var(--muted); }
+
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: .91em;
+    }
+
+    code {
+      padding: .1em .3em;
+      border-radius: 4px;
+      background: var(--code);
+      overflow-wrap: anywhere;
+    }
+
+    pre {
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--code);
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    pre code { padding: 0; background: transparent; }
+
+    table {
+      width: 100%;
+      margin: 1rem 0;
+      border-collapse: collapse;
+      font-size: .95rem;
+    }
+
+    th, td {
+      padding: .65rem .7rem;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { color: var(--muted); font-size: .86rem; }
+
+    .tag {
+      display: inline-block;
+      margin: .15rem .2rem .15rem 0;
+      padding: .14rem .5rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    footer {
+      padding: 0 1.25rem 2rem;
+      color: var(--muted);
+      text-align: center;
+      font-size: .9rem;
+    }
+
+    @media (max-width: 800px) {
+      .layout { display: block; margin-top: 1rem; }
+      nav { position: static; margin-bottom: 1rem; }
+      nav a { display: inline-block; margin-right: .8rem; }
+    }
+
+    @media print {
+      :root { color-scheme: light; }
+      body { background: white; }
+      .hero { padding: 2rem; background: #1769aa !important; print-color-adjust: exact; }
+      .layout { display: block; margin: 1rem auto; }
+      nav { display: none; }
+      section { box-shadow: none; break-inside: avoid; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">A guided tour for Go developers</p>
+    <h1>How CicodeTools Works</h1>
+    <p class="lede">
+      Follow a <code>.ci</code> file from bytes on disk to tokens, symbols, diagnostics,
+      editor features, and formatted output. The project is a practical language-tool
+      pipeline—not a full Cicode compiler.
+    </p>
+  </header>
+
+  <div class="layout">
+    <nav aria-label="On this page">
+      <strong>On this page</strong>
+      <a href="#overview">Big picture</a>
+      <a href="#pipeline">Read and understand source</a>
+      <a href="#lexer">Lexer and parser</a>
+      <a href="#tools">The three Go tools</a>
+      <a href="#lsp">LSP and VS Code</a>
+      <a href="#projects">Projects and DBF metadata</a>
+      <a href="#limits">Scope and limitations</a>
+      <a href="#tour">Where to read next</a>
+    </nav>
+
+    <main>
+      <section id="overview">
+        <h2>1. The big picture</h2>
+        <p>
+          CicodeTools is a Go module with a shared language package and two consumers
+          of that package: command-line programs and a language server. A small
+          TypeScript extension connects the server to VS Code.
+        </p>
+        <figure class="diagram">
+          <svg viewBox="0 0 760 250" role="img" aria-labelledby="overview-title overview-desc">
+            <title id="overview-title">CicodeTools architecture</title>
+            <desc id="overview-desc">Cicode source passes through shared language infrastructure to CLI tools or a language server, which communicates with VS Code.</desc>
+            <defs>
+              <marker id="arrow-a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+                <path d="M0,0 L10,4 L0,8 Z" fill="#1769aa"/>
+              </marker>
+            </defs>
+            <rect class="box" x="20" y="82" width="130" height="74" rx="10"/>
+            <text class="label" x="85" y="111" text-anchor="middle">Cicode source</text>
+            <text class="sub" x="85" y="134" text-anchor="middle">.ci files + DBFs</text>
+
+            <rect class="focus" x="205" y="55" width="190" height="128" rx="12"/>
+            <text class="label" x="300" y="89" text-anchor="middle">internal/cicode</text>
+            <text class="sub" x="300" y="114" text-anchor="middle">lexer · parser · validator</text>
+            <text class="sub" x="300" y="136" text-anchor="middle">formatter · positions</text>
+            <text class="sub" x="300" y="158" text-anchor="middle">shared language logic</text>
+
+            <rect class="box" x="470" y="25" width="125" height="67" rx="10"/>
+            <text class="label" x="532" y="54" text-anchor="middle">CLI tools</text>
+            <text class="sub" x="532" y="75" text-anchor="middle">fmt · vet</text>
+
+            <rect class="box" x="470" y="145" width="125" height="67" rx="10"/>
+            <text class="label" x="532" y="174" text-anchor="middle">internal/lsp</text>
+            <text class="sub" x="532" y="195" text-anchor="middle">workspace + features</text>
+
+            <rect class="box" x="640" y="145" width="100" height="67" rx="10"/>
+            <text class="label" x="690" y="174" text-anchor="middle">VS Code</text>
+            <text class="sub" x="690" y="195" text-anchor="middle">TS client</text>
+
+            <path class="arrow" marker-end="url(#arrow-a)" d="M150 119 H198"/>
+            <path class="arrow" marker-end="url(#arrow-a)" d="M395 88 C425 88 430 58 463 58"/>
+            <path class="arrow" marker-end="url(#arrow-a)" d="M395 150 H463"/>
+            <path class="arrow" marker-end="url(#arrow-a)" d="M595 178 H633"/>
+          </svg>
+          <figcaption>
+            The shared package defines how source is tokenized and interpreted. The language
+            server adds project-wide context and speaks the editor protocol.
+          </figcaption>
+        </figure>
+        <p>
+          The main Go packages are <a href="../internal/cicode/">internal/cicode</a>,
+          <a href="../internal/lsp/">internal/lsp</a>, and the entry points under
+          <a href="../cmd/">cmd</a>. The VS Code client is under
+          <a href="../editors/vscode/">editors/vscode</a>.
+        </p>
+      </section>
+
+      <section id="pipeline">
+        <h2>2. How source becomes useful</h2>
+        <p>
+          A useful mental model is a staged pipeline. Each stage adds just enough
+          structure for editor navigation or checks; it does not attempt to understand
+          every rule that the vendor compiler understands.
+        </p>
+        <figure class="diagram">
+          <svg viewBox="0 0 760 235" role="img" aria-labelledby="pipeline-title pipeline-desc">
+            <title id="pipeline-title">Source processing pipeline</title>
+            <desc id="pipeline-desc">Source text is lexed into tokens, scanned for declarations and references, optionally validated, then used by editor features or formatting.</desc>
+            <defs>
+              <marker id="arrow-b" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+                <path d="M0,0 L10,4 L0,8 Z" fill="#1769aa"/>
+              </marker>
+            </defs>
+            <g>
+              <rect class="box" x="12" y="69" width="120" height="75" rx="9"/>
+              <text class="label" x="72" y="98" text-anchor="middle">Source text</text>
+              <text class="sub" x="72" y="120" text-anchor="middle">bytes + positions</text>
+
+              <rect class="focus" x="163" y="69" width="120" height="75" rx="9"/>
+              <text class="label" x="223" y="98" text-anchor="middle">Lexer</text>
+              <text class="sub" x="223" y="120" text-anchor="middle">tokens + spans</text>
+
+              <rect class="focus" x="314" y="69" width="135" height="75" rx="9"/>
+              <text class="label" x="381" y="98" text-anchor="middle">Tolerant parser</text>
+              <text class="sub" x="381" y="120" text-anchor="middle">symbols + references</text>
+
+              <rect class="box" x="480" y="69" width="118" height="75" rx="9"/>
+              <text class="label" x="539" y="98" text-anchor="middle">Consumers</text>
+              <text class="sub" x="539" y="120" text-anchor="middle">LSP · vet · fmt</text>
+
+              <rect class="box" x="629" y="69" width="118" height="75" rx="9"/>
+              <text class="label" x="688" y="98" text-anchor="middle">Results</text>
+              <text class="sub" x="688" y="120" text-anchor="middle">navigation · checks</text>
+            </g>
+            <path class="arrow" marker-end="url(#arrow-b)" d="M132 106 H156"/>
+            <path class="arrow" marker-end="url(#arrow-b)" d="M283 106 H307"/>
+            <path class="arrow" marker-end="url(#arrow-b)" d="M449 106 H473"/>
+            <path class="arrow" marker-end="url(#arrow-b)" d="M598 106 H622"/>
+            <text class="sub" x="380" y="190" text-anchor="middle">Validation is a separate pass over tokens and extracted symbols; formatting is another consumer.</text>
+          </svg>
+          <figcaption>
+            This is not a compiler pipeline that produces an abstract syntax tree and
+            machine code. It is a lightweight source-analysis pipeline.
+          </figcaption>
+        </figure>
+        <div class="callout">
+          <strong>Why tolerate incomplete code?</strong> Editors ask questions while a
+          developer is midway through typing. The parser is designed to still discover
+          useful names in unfinished source instead of rejecting the whole file.
+        </div>
+      </section>
+
+      <section id="lexer">
+        <h2>3. Lexer, parser, and spans—in plain terms</h2>
+        <h3>The lexer marks boundaries</h3>
+        <p>
+          The lexer reads UTF-8 source and emits tokens for identifiers, numbers,
+          strings, comments, whitespace, operators, and punctuation. It also keeps the
+          original text and a <em>span</em>: a half-open byte range
+          <code>[Start, End)</code> into the original Go string. That lets later code
+          point to the exact identifier without copying or re-parsing source.
+        </p>
+        <pre><code>FUNCTION PumpStart(STRING sPump)
+    INT nState
+    nState := TagRead(sPump)
+END</code></pre>
+        <p>Conceptually, a small portion of this input becomes:</p>
+        <table>
+          <thead><tr><th>Text</th><th>Token kind</th><th>Why it matters</th></tr></thead>
+          <tbody>
+            <tr><td><code>FUNCTION</code></td><td>identifier / keyword</td><td>Starts a function declaration.</td></tr>
+            <tr><td><code>PumpStart</code></td><td>identifier</td><td>Becomes a function symbol.</td></tr>
+            <tr><td><code>STRING</code>, <code>sPump</code></td><td>identifiers</td><td>Typed parameter spelling can be used for signature help.</td></tr>
+            <tr><td><code>nState</code></td><td>identifier</td><td>Recognized as a typed variable declaration.</td></tr>
+            <tr><td><code>TagRead</code></td><td>identifier</td><td>Recorded as a reference, unless it is a keyword/type.</td></tr>
+          </tbody>
+        </table>
+        <p>
+          Comments and strings are kept as distinct tokens so that identifiers inside
+          them are not mistaken for code. LSP positions use zero-based UTF-16 line and
+          character coordinates, as required by the protocol; conversion helpers map
+          those positions to and from internal byte offsets.
+        </p>
+        <p>
+          Implementation: <a href="../internal/cicode/lexer.go">lexer.go</a>.
+        </p>
+
+        <h3>The parser extracts, it does not build a full syntax tree</h3>
+        <p>
+          <code>Parse</code> scans code tokens, recognizes function declarations and
+          typed variables, tracks which function contains each token, and collects
+          remaining identifier references. The result is a compact
+          <code>Document</code> containing symbols, references, and function signatures.
+          It is optimized for navigation and completion—not for representing every
+          statement as nested syntax nodes.
+        </p>
+        <p>
+          Cicode names are compared case-insensitively while retaining their original
+          spelling for display. A typed variable inside a function carries that
+          function's name as its scope, which helps avoid confusing a local
+          <code>nState</code> with a global one.
+        </p>
+        <p>
+          For example, from the sample function, the parser can return a function
+          symbol <code>PumpStart</code>, a local variable <code>nState</code>, a
+          parameter/signature description, and references to <code>TagRead</code> and
+          <code>sPump</code>. It does not need to understand the body as a complete
+          formal grammar to support useful navigation.
+        </p>
+        <p>
+          Implementation: <a href="../internal/cicode/parser.go">parser.go</a>.
+        </p>
+
+        <h3>Validation is a different pass</h3>
+        <p>
+          <code>ValidateWithOptions</code> uses tokens to check selected structural
+          rules (such as block and delimiter matching), selected expressions, duplicate
+          declarations, unused locals, and some function-call conditions. Its options
+          enable additional checks such as style and strict types. A diagnostic has a
+          source span, message, optional code, and severity.
+        </p>
+        <p>
+          Implementation: <a href="../internal/cicode/validate.go">validate.go</a>
+          and <a href="../internal/cicode/expression.go">expression.go</a>.
+        </p>
+      </section>
+
+      <section id="tools">
+        <h2>4. Three Go executables, three jobs</h2>
+        <table>
+          <thead><tr><th>Executable</th><th>What it does</th><th>Starting point</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><code>cicode-lsp</code></td>
+              <td>Starts the Language Server Protocol (LSP) process on standard input/output.</td>
+              <td><a href="../cmd/cicode-lsp/main.go">cmd/cicode-lsp/main.go</a></td>
+            </tr>
+            <tr>
+              <td><code>cicode-fmt</code></td>
+              <td>Formats one or more files; prints to stdout by default or writes in place with <code>-w</code>.</td>
+              <td><a href="../cmd/cicode-fmt/main.go">cmd/cicode-fmt/main.go</a></td>
+            </tr>
+            <tr>
+              <td><code>cicode-vet</code></td>
+              <td>Runs structural checks across files/directories, with optional unmatched-name and style/type checks.</td>
+              <td><a href="../cmd/cicode-vet/main.go">cmd/cicode-vet/main.go</a></td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Formatting</h3>
+        <p>
+          <code>Format</code> consumes lexer tokens and rebuilds source with normalized
+          spacing, indentation, and block layout. It preserves string and comment text.
+          The formatter is intentionally shared: the command-line formatter calls
+          <code>cicode.Format</code>, and the LSP's document-formatting handler calls
+          that same function and returns a text edit to the client.
+        </p>
+        <p>
+          Implementation: <a href="../internal/cicode/format.go">format.go</a> and
+          <a href="../internal/lsp/formatting.go">formatting.go</a>.
+        </p>
+        <h3>Vet</h3>
+        <p>
+          <code>cicode-vet</code> reads the requested files, parses function declarations
+          across them, and validates each file with knowledge of those project
+          functions. Directories are walked recursively, excluding hidden directories,
+          <code>bin</code>, and <code>obj</code>. The optional <code>-unmatched</code>
+          mode uses workspace/project information to list references without a known
+          declaration; treat those as investigation candidates, not proof of errors.
+        </p>
+      </section>
+
+      <section id="lsp">
+        <h2>5. What “language server” means here</h2>
+        <p>
+          LSP is a standard request/notification protocol between an editor and a
+          separate process. VS Code starts <code>cicode-lsp</code> and connects its
+          standard input/output. Messages are JSON-RPC 2.0 framed with a
+          <code>Content-Length</code> header. The server advertises which operations it
+          supports during initialization.
+        </p>
+        <figure class="diagram">
+          <svg viewBox="0 0 760 255" role="img" aria-labelledby="lsp-title lsp-desc">
+            <title id="lsp-title">An editor request through the language server</title>
+            <desc id="lsp-desc">VS Code sends document changes to the LSP server, which chooses current text, parses and resolves symbols, and sends a result such as completion or diagnostics back.</desc>
+            <defs>
+              <marker id="arrow-c" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+                <path d="M0,0 L10,4 L0,8 Z" fill="#1769aa"/>
+              </marker>
+            </defs>
+            <rect class="box" x="18" y="79" width="145" height="85" rx="10"/>
+            <text class="label" x="90" y="108" text-anchor="middle">VS Code client</text>
+            <text class="sub" x="90" y="132" text-anchor="middle">open / edit / request</text>
+            <text class="sub" x="90" y="150" text-anchor="middle">completion, hover...</text>
+
+            <rect class="focus" x="205" y="48" width="180" height="148" rx="12"/>
+            <text class="label" x="295" y="80" text-anchor="middle">LSP server</text>
+            <text class="sub" x="295" y="105" text-anchor="middle">document store</text>
+            <text class="sub" x="295" y="126" text-anchor="middle">parsed symbols</text>
+            <text class="sub" x="295" y="147" text-anchor="middle">project-aware lookup</text>
+            <text class="sub" x="295" y="168" text-anchor="middle">feature handlers</text>
+
+            <rect class="box" x="430" y="30" width="145" height="72" rx="10"/>
+            <text class="label" x="502" y="59" text-anchor="middle">Open buffers</text>
+            <text class="sub" x="502" y="82" text-anchor="middle">unsaved text wins</text>
+            <rect class="box" x="430" y="139" width="145" height="72" rx="10"/>
+            <text class="label" x="502" y="168" text-anchor="middle">Workspace index</text>
+            <text class="sub" x="502" y="191" text-anchor="middle">disk .ci + DBFs</text>
+
+            <rect class="box" x="621" y="79" width="120" height="85" rx="10"/>
+            <text class="label" x="681" y="108" text-anchor="middle">Editor result</text>
+            <text class="sub" x="681" y="132" text-anchor="middle">locations / edits</text>
+            <text class="sub" x="681" y="150" text-anchor="middle">diagnostics / items</text>
+
+            <path class="arrow" marker-end="url(#arrow-c)" d="M163 100 H198"/>
+            <path class="arrow" marker-end="url(#arrow-c)" d="M198 144 H163"/>
+            <path class="arrow" marker-end="url(#arrow-c)" d="M385 91 H423"/>
+            <path class="arrow" marker-end="url(#arrow-c)" d="M385 157 H423"/>
+            <path class="arrow" marker-end="url(#arrow-c)" d="M575 111 H614"/>
+            <path class="arrow" marker-end="url(#arrow-c)" d="M614 145 H575"/>
+          </svg>
+          <figcaption>
+            Text changes update the server's document cache. Requests use the open
+            document's current text and combine it with indexed workspace/project data.
+          </figcaption>
+        </figure>
+        <p>
+          When a document opens or changes, the server stores its text and parsed
+          document. If an open buffer differs from disk, the open version is authoritative.
+          Closed workspace files are indexed from disk. Workspace indexing skips hidden
+          folders, <code>bin</code>, and <code>obj</code>.
+        </p>
+        <p>
+          The server maps LSP line/character positions to byte spans in source and back
+          again for results. That is why the span and UTF-16 conversion code in
+          <a href="../internal/cicode/parser.go">parser.go</a> is foundational to
+          navigation, diagnostics, and edits.
+        </p>
+        <h3>Features are handlers over shared data</h3>
+        <p>
+          Completion gathers candidate names from parsed source symbols, visible project
+          metadata, embedded standard-function catalogs, keywords, and types. Definition
+          and references resolve a name in context. Rename applies only when resolution
+          is sufficiently unique. Diagnostics run the validator and publish its results.
+          Formatting delegates to the common formatter.
+        </p>
+        <p>
+          The TypeScript extension starts the server and registers a few client-side
+          features. For instance, parameter-name inlay hints are computed from currently
+          open documents in <a href="../editors/vscode/src/productivity.ts">productivity.ts</a>;
+          the main LSP client setup is in
+          <a href="../editors/vscode/src/extension.ts">extension.ts</a>.
+        </p>
+        <p>
+          The transport and server handler wiring are in
+          <a href="../internal/lsp/transport.go">transport.go</a> and
+          <a href="../internal/lsp/server.go">server.go</a>.
+        </p>
+      </section>
+
+      <section id="projects">
+        <h2>6. Project symbols: source plus DBF metadata</h2>
+        <p>
+          A Cicode project can define names outside <code>.ci</code> files. When the
+          workspace contains project metadata, the language server reads
+          <code>MASTER.DBF</code> to identify projects, then reads each project's
+          <code>include.DBF</code> to determine what it includes. It follows that
+          include graph to build the set of visible projects for a file.
+        </p>
+        <figure class="diagram">
+          <svg viewBox="0 0 760 240" role="img" aria-labelledby="project-title project-desc">
+            <title id="project-title">Project metadata visibility</title>
+            <desc id="project-desc">MASTER.DBF lists projects. A current project's include.DBF links to nested includes. Variables, labels, alarms, equipment, and source functions supply visible names.</desc>
+            <defs>
+              <marker id="arrow-d" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+                <path d="M0,0 L10,4 L0,8 Z" fill="#1769aa"/>
+              </marker>
+            </defs>
+            <rect class="focus" x="18" y="83" width="128" height="70" rx="10"/>
+            <text class="label" x="82" y="112" text-anchor="middle">MASTER.DBF</text>
+            <text class="sub" x="82" y="134" text-anchor="middle">collection → projects</text>
+
+            <rect class="box" x="198" y="42" width="145" height="70" rx="10"/>
+            <text class="label" x="270" y="71" text-anchor="middle">Project A</text>
+            <text class="sub" x="270" y="93" text-anchor="middle">include.DBF</text>
+            <rect class="box" x="198" y="151" width="145" height="70" rx="10"/>
+            <text class="label" x="270" y="180" text-anchor="middle">Project B</text>
+            <text class="sub" x="270" y="202" text-anchor="middle">nested include</text>
+
+            <rect class="focus" x="405" y="42" width="158" height="179" rx="10"/>
+            <text class="label" x="484" y="74" text-anchor="middle">Visible names</text>
+            <text class="sub" x="484" y="102" text-anchor="middle">Cicode functions</text>
+            <text class="sub" x="484" y="125" text-anchor="middle">variable / locvar</text>
+            <text class="sub" x="484" y="148" text-anchor="middle">labels / alarms</text>
+            <text class="sub" x="484" y="171" text-anchor="middle">equipment / items</text>
+            <text class="sub" x="484" y="194" text-anchor="middle">scoped to include closure</text>
+
+            <rect class="box" x="618" y="83" width="125" height="70" rx="10"/>
+            <text class="label" x="680" y="112" text-anchor="middle">Editor features</text>
+            <text class="sub" x="680" y="134" text-anchor="middle">resolve + complete</text>
+
+            <path class="arrow" marker-end="url(#arrow-d)" d="M146 104 H190"/>
+            <path class="arrow" marker-end="url(#arrow-d)" d="M343 77 H397"/>
+            <path class="arrow" marker-end="url(#arrow-d)" d="M270 112 V144"/>
+            <path class="arrow" marker-end="url(#arrow-d)" d="M563 117 H611"/>
+          </svg>
+          <figcaption>
+            Project metadata is not made globally visible to every file in the workspace.
+            It is resolved relative to the file's project and include relationships.
+          </figcaption>
+        </figure>
+        <p>
+          Supported metadata includes project variables (<code>variable.DBF</code> and
+          <code>locvar.DBF</code>), labels, several alarm tables, and equipment. Equipment
+          and tag references can be dotted chains: the resolver treats the chain as a
+          whole and uses metadata to understand supported properties.
+        </p>
+        <p>
+          If project metadata is absent or unusable, symbol resolution can fall back to
+          indexed source files. Workspace-symbol search is workspace-wide, but regular
+          project lookup follows the current project's visible include closure. Metadata
+          errors and include cycles are logged by the language server.
+        </p>
+        <p>
+          Implementation: <a href="../internal/lsp/project.go">project.go</a>.
+          Project opening/configuration guidance is in
+          <a href="../README.md">README.md</a>.
+        </p>
+      </section>
+
+      <section id="limits">
+        <h2>7. The useful boundaries</h2>
+        <div>
+          <span class="tag">not a full grammar</span>
+          <span class="tag">not a vendor compiler</span>
+          <span class="tag">conservative resolution</span>
+          <span class="tag">metadata-dependent</span>
+        </div>
+        <ul>
+          <li>
+            <strong>Recognition is intentionally partial.</strong> The parser is
+            navigation-focused, and validation checks selected syntax and expressions.
+            Unsupported syntax can be omitted from parsing, highlighting, or diagnostics.
+          </li>
+          <li>
+            <strong>Unknown does not necessarily mean invalid.</strong> A name can come
+            from a runtime, external library, project metadata, or language feature not
+            represented in the local index. This especially matters for
+            <code>cicode-vet -unmatched</code>.
+          </li>
+          <li>
+            <strong>Ambiguity is a reason to be cautious.</strong> Rename and project
+            navigation avoid guessing when several declarations/metadata entries could
+            match.
+          </li>
+          <li>
+            <strong>Metadata quality affects project features.</strong> Open the project
+            or collection root, and check <code>MASTER.DBF</code> and transitive
+            <code>include.DBF</code> entries if project symbols are missing.
+          </li>
+        </ul>
+        <p>
+          Treat diagnostics as development aids and confirm language semantics against
+          the appropriate AVEVA documentation and compiler. The root
+          <a href="../README.md">README</a> describes the supported subset and operational
+          troubleshooting.
+        </p>
+      </section>
+
+      <section id="tour">
+        <h2>8. A good reading order in the repository</h2>
+        <ol>
+          <li><a href="../cmd/cicode-lsp/main.go">cmd/cicode-lsp/main.go</a> — process entry and stdio connection.</li>
+          <li><a href="../internal/lsp/transport.go">internal/lsp/transport.go</a> — LSP message framing and JSON-RPC dispatch.</li>
+          <li><a href="../internal/lsp/server.go">internal/lsp/server.go</a> — capabilities, document lifecycle, indexing, diagnostics, and navigation.</li>
+          <li><a href="../internal/cicode/lexer.go">internal/cicode/lexer.go</a> — token categories and source spans.</li>
+          <li><a href="../internal/cicode/parser.go">internal/cicode/parser.go</a> — symbols, references, scopes, and position conversion.</li>
+          <li><a href="../internal/cicode/validate.go">internal/cicode/validate.go</a> — selected diagnostics and validation options.</li>
+          <li><a href="../internal/lsp/project.go">internal/lsp/project.go</a> — DBF parsing and project/include visibility.</li>
+          <li><a href="../internal/lsp/completion.go">internal/lsp/completion.go</a> — candidate sources and completion ranking.</li>
+          <li><a href="../internal/cicode/format.go">internal/cicode/format.go</a> — shared token-based formatter.</li>
+        </ol>
+        <p>
+          To verify the Go implementation after a change, run
+          <code>go test ./...</code> from the repository root. The VS Code extension
+          source and its additional client-side behavior are documented in
+          <a href="../editors/vscode/README.md">editors/vscode/README.md</a>.
+        </p>
+      </section>
+    </main>
+  </div>
+  <footer>
+    CicodeTools architecture guide · generated from the repository's current implementation
+  </footer>
+</body>
+</html>
