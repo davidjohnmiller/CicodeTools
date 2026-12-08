@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added `cicode-fix` for previewing and applying conservative replacements for
+  obsolete built-in Cicode calls with explicit replacement metadata.
 - Added opt-in assignment-type checking for clearly incompatible Cicode
   declarations and literal assignments through `cicode-vet -types` and
   `cicode.diagnostics.typeChecking`, including project and typed standard-function

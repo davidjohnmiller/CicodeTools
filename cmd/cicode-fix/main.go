@@ -7,12 +7,13 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 	"unicode/utf8"
 
-	"cicodetools/internal/cicode"
-	"cicodetools/internal/lsp"
+	"github.com/davidjohnmiller/CicodeTools/internal/cicode"
+	"github.com/davidjohnmiller/CicodeTools/internal/lsp"
 )
 
 type sourceFile struct {
@@ -53,7 +54,7 @@ func run(paths []string, write bool, stdout, stderr io.Writer) int {
 			}
 		}
 		diagnostics := cicode.ValidateWithOptions(file.source, cicode.ValidationOptions{
-			ProjectFunctions: projectFunctions,
+			ProjectFunctions:  projectFunctions,
 			ObsoleteFunctions: lsp.ObsoleteStandardFunctions(),
 		})
 		replacements := make([]replacement, 0)
@@ -78,8 +79,8 @@ func run(paths []string, write bool, stdout, stderr io.Writer) int {
 			return replacements[i].span.Start < replacements[j].span.Start
 		})
 		updated := file.source
-		for replacementIndex := len(replacements) - 1; replacementIndex >= 0; replacementIndex-- {
-			edit := replacements[replacementIndex]
+		for _, edit := range slices.Backward(replacements) {
+
 			updated = updated[:edit.span.Start] + edit.text + updated[edit.span.End:]
 		}
 

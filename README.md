@@ -15,6 +15,7 @@ It includes:
 
    ```powershell
    go build -o cicode-lsp.exe ./cmd/cicode-lsp
+   go build -o cicode-mcp.exe ./cmd/cicode-mcp
    go build -o cicode-fmt.exe ./cmd/cicode-fmt
    ```
 
@@ -181,12 +182,31 @@ depth; use `-max-line-length` and `-max-nesting-depth` to adjust their limits.
 types, which may include project-specific types. The LSP does not enable these
 heuristic/style checks or undeclared-name analysis by default.
 
+### cicode-mcp
+
+`cicode-mcp` serves MCP over standard input/output. It indexes the configured
+workspace at startup (the current directory by default) and provides tools to
+parse and validate source text, format source text, and list project metadata
+symbols visible from a `.ci` file:
+
+```text
+Usage: cicode-mcp [-workspace directory]
+```
+
+For example, configure an MCP client to launch `cicode-mcp` with
+`-workspace path\to\project`. Its tools are `cicode_analyze_source`,
+`cicode_format_source`, and `cicode_project_symbols`. The project-symbol tool
+only accepts `.ci` files within the configured workspace. Source validation
+reports the supported Cicode subset and is not a replacement for the vendor
+compiler.
+
 ## Build and test
 
 Build all executables:
 
 ```powershell
 go build -o cicode-lsp.exe ./cmd/cicode-lsp
+go build -o cicode-mcp.exe ./cmd/cicode-mcp
 go build -o cicode-fmt.exe ./cmd/cicode-fmt
 go build -o cicode-vet.exe ./cmd/cicode-vet
 go build -o cicode-fix.exe ./cmd/cicode-fix

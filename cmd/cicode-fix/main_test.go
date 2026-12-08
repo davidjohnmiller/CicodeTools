@@ -35,7 +35,7 @@ func TestRunPreviewsAndAppliesSafeReplacements(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := strings.Replace(source, "UserCreate();", "UserCreateByRole();", 1)
+	want := strings.Replace(source, "\r\nUserCreate();\r\nEND\r\n", "\r\nUserCreateByRole();\r\nEND\r\n", 1)
 	if string(got) != want {
 		t.Fatalf("written source = %q, want %q", got, want)
 	}
@@ -67,5 +67,28 @@ func TestRunDoesNotReplaceProjectDefinedFunction(t *testing.T) {
 	}
 	if string(got) != "FUNCTION Main()\nUserCreate();\nEND\n" {
 		t.Fatalf("project call was modified: %q", got)
+	}
+}
+
+func TestRunDoesNotApplyObsoleteFunctionWithoutReplacement(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "Main.ci")
+	source := "FUNCTION Main()\nReRead();\nEND\n"
+	if err := os.WriteFile(path, []byte(source), 0o600); err != nil {
+		t.Fatal(err)
+	}
+
+	var stdout, stderr bytes.Buffer
+	if status := run([]string{path}, true, &stdout, &stderr); status != 0 {
+		t.Fatalf("run() returned %d; stderr: %q", status, stderr.String())
+	}
+	if stdout.Len() != 0 {
+		t.Fatalf("unexpected fix without explicit replacement: %q", stdout.String())
+	}
+	got, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(got) != source {
+		t.Fatalf("source changed without explicit replacement: %q", got)
 	}
 }

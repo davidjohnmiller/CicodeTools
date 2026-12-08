@@ -70,7 +70,7 @@
       "page": "1026235",
       "category": "Accumulator Functions",
       "signature": "LONG AccControl ( sName , nMode [, sClusterName ] )",
-      "summary": "",
+      "summary": "Controls accumulators.",
       "parameters": [
         "sName",
         "nMode",
@@ -2457,7 +2457,7 @@
       "page": "1070592",
       "category": "Cluster Functions",
       "signature": "ClusterGetName ( sPrimary , sStandby , nMode )",
-      "summary": "",
+      "summary": "Deprecated cluster function.",
       "parameters": [
         "sPrimary",
         "sStandby",
@@ -3453,7 +3453,7 @@
       "page": "1104656",
       "category": "Display Functions",
       "signature": "DspCol ( nAN , Color )",
-      "summary": "",
+      "summary": "Deprecated display function.",
       "parameters": [
         "nAN",
         "Color"
@@ -9934,7 +9934,7 @@
       "page": "1192347",
       "category": "Security Functions",
       "signature": "UserCreate ( sName , sFullName , sPassword , sType/sRole )",
-      "summary": "",
+      "summary": "Deprecated. Use UserCreateByRole function instead.",
       "parameters": [
         "sName",
         "sFullName",
@@ -12713,7 +12713,7 @@
       "page": "1193657",
       "category": "Task Functions",
       "signature": "ReRead ( Mode )",
-      "summary": "",
+      "summary": "Deprecated task function.",
       "parameters": [
         "Mode"
       ],

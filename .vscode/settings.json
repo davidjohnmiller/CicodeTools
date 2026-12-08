@@ -2,8 +2,5 @@
     "workbench.browser.enableChatTools": true,
     "cicode.languageServer.path": "C:\\Users\\david\\Projects\\CicodeTools\\publish\\cicode-lsp.exe",
     "cicode.formatter.path": "C:\\Users\\david\\Projects\\CicodeTools\\publish\\cicode-fmt.exe",
-    "go.useLanguageServer": true,
-    "go.languageServerFlags": [
-        "-mcp.listen=localhost:8092"
-    ]
+    "go.useLanguageServer": true
 }
