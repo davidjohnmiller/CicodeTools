@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.4.0 - 2026-12-08
+
 - Added `cicode-fix` for previewing and applying conservative replacements for
   obsolete built-in Cicode calls with explicit replacement metadata.
 - Added opt-in assignment-type checking for clearly incompatible Cicode
@@ -17,6 +19,8 @@
   and outgoing callee groups based on parsed project source references. Call
   results are scoped to the current project's visible include closure and
   respect file-local `PRIVATE` functions.
+- Added the standalone `cicode-mcp` stdio server with Cicode analysis,
+  formatting, and project-symbol tools, plus model guidance via `-instructions`.
 
 ## 0.3.0 - 2026-11-06
 

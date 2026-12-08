@@ -13,7 +13,7 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
-const serverVersion = "0.3.0"
+const serverVersion = "0.4.0"
 
 const instructions = `# Cicode MCP guidance
 

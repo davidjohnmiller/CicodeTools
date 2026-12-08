@@ -2,7 +2,7 @@
   "name": "cicode-tools",
   "displayName": "Cicode Tools",
   "description": "Language support and formatting for Cicode.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "publisher": "cicode-tools",
   "engines": {
     "vscode": "^1.90.0"

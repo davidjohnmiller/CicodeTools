@@ -169,7 +169,7 @@ func TestServeLSPInitializationNavigationAndExit(t *testing.T) {
 		t.Fatal(err)
 	}
 	if initialized.ServerInfo == nil || initialized.ServerInfo.Name != "cicode-lsp" ||
-		initialized.ServerInfo.Version == nil || *initialized.ServerInfo.Version != "0.3.0" {
+		initialized.ServerInfo.Version == nil || *initialized.ServerInfo.Version != "0.4.0" {
 		t.Fatalf("unexpected server version metadata: %#v", initialized.ServerInfo)
 	}
 	if initialized.Capabilities.DocumentSymbolProvider != true || initialized.Capabilities.DocumentHighlightProvider != true || initialized.Capabilities.DefinitionProvider != true || initialized.Capabilities.ReferencesProvider != true || initialized.Capabilities.WorkspaceSymbolProvider != true {

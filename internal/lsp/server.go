@@ -191,7 +191,7 @@ func (s *Server) initialize(ctx *glsp.Context, params *protocol.InitializeParams
 	publishRemovedDocuments(ctx, removedProjectDocuments)
 
 	fullSync := protocol.TextDocumentSyncKindFull
-	version := "0.3.0"
+	version := "0.4.0"
 	capabilities := protocol.ServerCapabilities{
 		TextDocumentSync:          protocol.TextDocumentSyncOptions{OpenClose: &protocol.True, Change: &fullSync},
 		CompletionProvider:        &protocol.CompletionOptions{},
