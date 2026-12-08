@@ -190,7 +190,7 @@ parse and validate source text, format source text, and list project metadata
 symbols visible from a `.ci` file:
 
 ```text
-Usage: cicode-mcp [-workspace directory]
+Usage: cicode-mcp [-workspace directory] [-instructions]
 ```
 
 For example, configure an MCP client to launch `cicode-mcp` with
@@ -198,7 +198,8 @@ For example, configure an MCP client to launch `cicode-mcp` with
 `cicode_format_source`, and `cicode_project_symbols`. The project-symbol tool
 only accepts `.ci` files within the configured workspace. Source validation
 reports the supported Cicode subset and is not a replacement for the vendor
-compiler.
+compiler. Run `cicode-mcp -instructions` to print model-facing guidance and
+exit without starting the MCP stdio server.
 
 ## Build and test
 

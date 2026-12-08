@@ -15,6 +15,19 @@ import (
 
 const serverVersion = "0.3.0"
 
+const instructions = `# Cicode MCP guidance
+
+Use the tools for Cicode source assistance:
+
+- cicode_analyze_source accepts Cicode source text and returns recognized functions, symbols, references, and supported diagnostics.
+- cicode_format_source accepts source text and returns canonical formatted text; it does not modify files.
+- cicode_project_symbols lists project metadata symbols visible from a Cicode file in the indexed workspace. Pass file_path relative to the workspace root or an absolute path within it.
+
+The parser is intentionally tolerant and supports only an initial Cicode subset. Diagnostics are structural checks, not a replacement for the AVEVA compiler. Treat unresolved names as a triage signal: they may come from Cicode built-ins, project includes, DBF metadata, external libraries, or runtime symbols. Project metadata is scoped to the current project's visible include closure; do not assume a symbol is workspace-global.
+
+Cicode names are case-insensitive, but preserve their original spelling. Treat dotted references as complete chains because their segments may represent equipment paths, items, or tag properties rather than independent symbols.
+`
+
 type Server struct {
 	workspaceRoot string
 	lspServer     *lsp.Server
@@ -45,6 +58,10 @@ type projectSymbolsInput struct {
 
 type projectSymbolsOutput struct {
 	Symbols []string `json:"symbols"`
+}
+
+func Instructions() string {
+	return instructions
 }
 
 func NewServer(workspaceRoot string) (*Server, error) {
